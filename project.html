@@ -6,262 +6,2323 @@
     <title>Pratyusha Pal | Content Strategy & Operational Management</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & BASE RESET
+           ========================================================================== */
         :root {
-            --bg-base: #07090e;
-            --bg-surface: #0f141d;
-            --border-subtle: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.15);
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--text-main);
-            background-color: var(--bg-base);
-            margin: 0;
-            padding: 0;
-        }
-        header {
-            background-color: var(--bg-base);
-            padding: 4.5rem 2rem 3rem 2rem;
-            text-align: center;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        h1 { 
-            margin: 0; 
-            font-size: 2.5rem; 
-            font-weight: 600; 
-            letter-spacing: -0.025em;
-        }
-        p.subtitle {
-            color: var(--accent);
-            font-size: 1.15rem;
-            margin-top: 0.75rem;
-            font-weight: 400;
-            letter-spacing: -0.01em;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-        .section-title {
-            font-size: 1.25rem;
-            font-weight: 500;
-            margin-bottom: 1.25rem;
-            color: var(--text-main);
-            border-left: 3px solid var(--accent);
-            padding-left: 0.75rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.75rem;
-            margin-bottom: 3.5rem;
-        }
-        .project-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 2.25rem;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-        }
-        .project-card:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 0 25px var(--accent-glow);
-            transform: translateY(-2px);
-        }
-        .project-card h3 { 
-            margin-top: 0; 
-            font-size: 1.15rem; 
-            font-weight: 500;
-            letter-spacing: -0.01em;
-        }
-        .project-card p { 
-            color: var(--text-muted); 
-            font-size: 0.9rem; 
-            font-weight: 300;
-            line-height: 1.6;
-        }
-        .btn {
-            display: inline-block;
-            background: #f8fafc;
-            color: #090d16;
-            text-decoration: none;
-            padding: 0.65rem 1.25rem;
-            font-weight: 500;
-            font-size: 0.88rem;
-            border-radius: 6px;
-            text-align: center;
-            margin-top: 2rem;
-            transition: background 0.2s, transform 0.1s;
-        }
-        .btn:hover { 
-            background: var(--accent); 
-            color: #000;
+            --bg-paper: #FAF9F4;
+            --bg-card: #FFFFFF;
+            --grid-line: rgba(24, 24, 27, 0.065);
+            --ink: #18181B;
+            --ink-muted: #52525B;
+
+            /* Daisy-inspired Pastel Palette */
+            --pastel-pink: #FFB3E6;
+            --pastel-lime: #CCF782;
+            --pastel-yellow: #FFE66D;
+            --pastel-lavender: #D6B8FF;
+            --pastel-sky: #B3ECFF;
+            --pastel-cream: #FFF7DF;
+
+            /* Neo-brutalist Borders & Shadows */
+            --border-w: 2px;
+            --shadow-sm: 3px 3px 0px var(--ink);
+            --shadow-md: 5px 5px 0px var(--ink);
+            --shadow-lg: 8px 8px 0px var(--ink);
+
+            /* Typography */
+            --font-serif: 'Fraunces', Georgia, serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+            /* Motion */
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Modern Contact Banner Styling */
-        .contact-banner {
-            background: linear-gradient(135deg, rgba(15, 20, 29, 0.9) 0%, rgba(56, 189, 248, 0.05) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 16px;
-            padding: 2.5rem;
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-sans);
+            color: var(--ink);
+            background-color: var(--bg-paper);
+            /* Subtle architectural grid-paper background */
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: top center;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           2. MOTION-GRAPHIC NAVIGATION BAR
+           ========================================================================== */
+        .nav-shell {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.15rem 1.5rem;
+            transition: padding 0.4s var(--ease-smooth);
+            pointer-events: none;
+        }
+
+        .nav-shell.is-scrolled {
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-bar {
+            pointer-events: auto;
+            max-width: 1180px;
+            margin: 0 auto;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            text-align: center;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-            box-shadow: 0 0 40px var(--accent-glow);
+            justify-content: space-between;
+            padding: 0.7rem 1.25rem;
+            border-radius: 16px;
+            background: rgba(250, 249, 244, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: var(--border-w) solid transparent;
+            position: relative;
+            overflow: hidden;
+            transition:
+                max-width 0.45s var(--ease-smooth),
+                background-color 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                border-radius 0.4s var(--ease-smooth);
         }
-        .contact-banner h3 {
-            margin: 0;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-main);
+
+        /* Morphs into a crisp floating neo-brutalist dock on scroll */
+        .nav-shell.is-scrolled .nav-bar {
+            max-width: 960px;
+            background: rgba(255, 255, 255, 0.96);
+            border-color: var(--ink);
+            box-shadow: var(--shadow-sm);
+            border-radius: 999px;
+            padding: 0.55rem 0.9rem 0.55rem 1.15rem;
         }
-        .contact-banner p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            max-width: 600px;
+
+        /* Live reading progress indicator along the bottom of the nav */
+        .nav-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-yellow), var(--pastel-lime));
+            transition: width 0.1s linear;
+            pointer-events: none;
         }
-        .contact-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+
+        /* Brand mark with scroll-reactive blinking AI mini-bot */
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .brand-bot {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            margin-top: 0.5rem;
+            transition: transform 0.35s var(--ease-spring);
+            will-change: transform;
         }
-        .contact-btn {
+
+        .brand:hover .brand-bot {
+            transform: scale(1.14) rotate(-6deg);
+        }
+
+        .bot-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: botBlink 4.2s infinite;
+        }
+
+        @keyframes botBlink {
+            0%, 46%, 50%, 100% { transform: scaleY(1); }
+            48% { transform: scaleY(0.12); }
+        }
+
+        .brand-name {
+            font-family: var(--font-sans);
+            font-weight: 700;
+        }
+
+        /* Center Nav Links + Sliding Pastel Highlighter Pill */
+        .nav-links-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem;
+        }
+
+        .nav-pill {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            height: calc(100% - 8px);
+            border-radius: 999px;
+            background: var(--pastel-yellow);
+            border: 1.5px solid var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateX(0);
+            width: 0;
+            transition:
+                transform 0.38s var(--ease-spring),
+                width 0.38s var(--ease-spring),
+                background-color 0.3s ease,
+                opacity 0.25s ease;
+            z-index: 0;
+        }
+
+        .nav-pill.is-visible {
+            opacity: 1;
+        }
+
+        .nav-link {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 0.48rem 1rem;
+            border-radius: 999px;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: color 0.2s ease;
+        }
+
+        /* Hand-drawn squiggle accent that draws itself under links on hover */
+        .nav-squiggle {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 3px;
+            height: 6px;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .nav-squiggle path {
+            stroke: var(--ink);
+            stroke-width: 1.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 90;
+            stroke-dashoffset: 90;
+            transition: stroke-dashoffset 0.35s var(--ease-smooth);
+        }
+
+        .nav-link:hover .nav-squiggle path {
+            stroke-dashoffset: 0;
+        }
+
+        /* Right CTA Button (Daisy Lime Green) */
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--pastel-lime);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 0.62rem 1.15rem;
+            border-radius: 10px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-shell.is-scrolled .nav-cta {
+            border-radius: 999px;
+        }
+
+        .nav-cta:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--ink);
+            background: #d9ff99;
+        }
+
+        .nav-cta:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
+        .nav-cta .cta-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ink);
+            display: inline-block;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
+        }
+
+        /* Mobile Hamburger Button */
+        .mobile-toggle {
+            display: none;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            border-radius: 10px;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mobile-drawer {
+            display: none;
+            pointer-events: auto;
+            max-width: 960px;
+            margin: 0.65rem auto 0;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-md);
+            border-radius: 18px;
+            padding: 1rem;
+            flex-direction: column;
+            gap: 0.5rem;
+            transform-origin: top center;
+            animation: drawerDrop 0.28s var(--ease-spring);
+        }
+
+        .mobile-drawer.is-open {
+            display: flex;
+        }
+
+        @keyframes drawerDrop {
+            from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .mobile-drawer a {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .mobile-drawer a:hover {
+            background: var(--pastel-yellow);
+            border-color: var(--ink);
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION, OPERATIONAL BOTS LAYER & SCRAPBOOK COLLAGE
+           ========================================================================== */
+        .hero {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 8.5rem 1.5rem 4.5rem;
+            text-align: center;
+        }
+
+        /* Interactive Operational Bot Stage wrapping the Hero Copy */
+        .hero-headline-stage {
+            position: relative;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding-top: 0.5rem;
+        }
+
+        .hero-eyebrow {
+            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--bg-surface);
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
             font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
+            padding: 0.35rem 0.9rem;
+            background: var(--bg-card);
+            border: 1.5px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+            z-index: 3;
         }
+
+        /* Cute mini-bot peeking over the eyebrow pill & toggling the live dot */
+        .pill-peeker-bot {
+            position: absolute;
+            top: -28px;
+            left: 10px;
+            width: 36px;
+            height: 32px;
+            pointer-events: none;
+            animation: peekerBob 3.4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        @keyframes peekerBob {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-3px) rotate(3deg); }
+        }
+
+        .hero-eyebrow span.status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22C55E;
+            border: 1px solid var(--ink);
+            animation: statusOperational 2.4s ease-in-out infinite;
+        }
+
+        @keyframes statusOperational {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); transform: scale(1); }
+            50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); transform: scale(1.15); }
+        }
+
+        /* Ambient Side Operational Bots Layer */
+        .hero-ops-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ops-bot-left,
+        .ops-bot-right {
+            position: absolute;
+            top: 26%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ops-bot-left {
+            left: -10px;
+            animation: opsFloatLeft 4.4s ease-in-out infinite;
+        }
+
+        .ops-bot-right {
+            right: -10px;
+            top: 24%;
+            animation: opsFloatRight 4.2s ease-in-out infinite;
+        }
+
+        .ops-mini-tag {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 600;
+            padding: 0.16rem 0.48rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+
+        .ops-gear-turn {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: slowSpin 5.5s linear infinite;
+        }
+
+        .ops-arm-crank {
+            transform-box: fill-box;
+            transform-origin: left center;
+            animation: crankArm 1.4s ease-in-out infinite alternate;
+        }
+
+        .ops-wand-paint {
+            transform-box: fill-box;
+            transform-origin: bottom right;
+            animation: paintSweep 2.2s ease-in-out infinite;
+        }
+
+        .ops-spark-pop {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparkTwinkle 2.2s ease-in-out infinite;
+        }
+
+        .ops-data-line {
+            stroke-dasharray: 5 5;
+            animation: dataFlow 1.6s linear infinite;
+        }
+
+        @keyframes opsFloatLeft {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
+        }
+
+        @keyframes opsFloatRight {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(-8px) rotate(-1deg); }
+        }
+
+        @keyframes crankArm {
+            from { transform: rotate(-16deg); }
+            to { transform: rotate(16deg); }
+        }
+
+        @keyframes paintSweep {
+            0%, 100% { transform: rotate(0deg) translate(0, 0); }
+            50% { transform: rotate(-14deg) translate(-3px, -2px); }
+        }
+
+        @keyframes sparkTwinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.18) rotate(18deg); }
+        }
+
+        @keyframes dataFlow {
+            from { stroke-dashoffset: 20; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5.5vw, 4.35rem);
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            max-width: 820px;
+            margin: 0 auto 1.35rem;
+            color: var(--ink);
+        }
+
+        /* Daisy Signature Highlighter Swipe */
+        .highlight-pink {
+            display: inline-block;
+            position: relative;
+            padding: 0.02em 0.22em;
+            z-index: 1;
+        }
+
+        .highlight-pink::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            bottom: 0.08em;
+            top: 0.14em;
+            background: var(--pastel-pink);
+            z-index: -1;
+            transform: rotate(-0.6deg);
+            border-radius: 4px;
+        }
+
+        .hero-subtitle {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-mono);
+            font-size: clamp(0.92rem, 1.5vw, 1.06rem);
+            color: var(--ink-muted);
+            max-width: 660px;
+            margin: 0 auto 2.25rem;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.85rem 1.55rem;
+            background: var(--ink);
+            color: #FFFFFF;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-md);
+            background: #27272A;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.85rem 1.55rem;
+            background: var(--bg-card);
+            color: var(--ink);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-md);
+            background: var(--pastel-yellow);
+        }
+
+        /* Tilted Scrapbook Collage (Daisy Hero Visual) */
+        .scrapbook-stage {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 2rem 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .scrap-card {
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 18px;
+            padding: 1.35rem 1.2rem;
+            box-shadow: var(--shadow-md);
+            text-align: left;
+            position: relative;
+            transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), z-index 0.1s;
+            cursor: default;
+        }
+
+        .scrap-card:hover {
+            transform: rotate(0deg) translateY(-10px) scale(1.03) !important;
+            box-shadow: var(--shadow-lg);
+            z-index: 20;
+        }
+
+        .scrap-1 { transform: rotate(-3.5deg) translateY(14px); background: var(--pastel-cream); }
+        .scrap-2 { transform: rotate(2deg) translateY(-8px); background: #FFFFFF; }
+        .scrap-3 { transform: rotate(-1.8deg) translateY(8px); background: #F5F3FF; }
+        .scrap-4 { transform: rotate(3deg) translateY(-4px); background: #F0FDF4; }
+
+        .scrap-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.55rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .scrap-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem;
+            line-height: 1.2;
+        }
+
+        .scrap-card p {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* Mini visual inside scrapbook cards */
+        .mini-visual {
+            margin-top: 1rem;
+            padding: 0.65rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            background: var(--bg-card);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+        }
+
+        .mini-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 40px;
+            padding-top: 6px;
+        }
+
+        .mini-bars span {
+            flex: 1;
+            background: var(--pastel-lime);
+            border: 1.5px solid var(--ink);
+            border-radius: 4px 4px 0 0;
+        }
+
+        /* Floating Prompt Stickers */
+        .sticker-pill {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            font-weight: 500;
+            padding: 0.45rem 0.75rem;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            line-height: 1.3;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .sticker-top-left {
+            top: -12px;
+            left: 16%;
+            background: var(--pastel-yellow);
+            transform: rotate(-4deg);
+        }
+
+        .sticker-bottom-right {
+            bottom: -16px;
+            right: 12%;
+            background: var(--pastel-lavender);
+            transform: rotate(3deg);
+        }
+
+        /* Rotating Circular Stamp Sticker */
+        .stamp-badge {
+            position: absolute;
+            top: -28px;
+            right: 2%;
+            width: 92px;
+            height: 92px;
+            z-index: 18;
+            pointer-events: none;
+        }
+
+        .stamp-spin {
+            animation: slowSpin 18s linear infinite;
+            transform-origin: center;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           4. MAIN CONTENT SECTIONS
+           ========================================================================== */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        section.content-section {
+            margin-bottom: 5.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.65rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin: 0;
+            line-height: 1.15;
+        }
+
+        .section-count {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        /* 3-Column Card Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring);
+        }
+
+        .card:hover {
+            transform: translate(-3px, -5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.7rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* ==========================================================================
+           4B. CLEAN INLINE SERVICE CARD AI BOTS (SUBTLE & TASTEFUL)
+           ========================================================================== */
+        .card-bot-badge {
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .card-bot-svg {
+            width: 48px;
+            height: 48px;
+            overflow: visible;
+        }
+
+        .bot-face-work {
+            transition: opacity 0.25s ease;
+        }
+
+        .bot-face-happy {
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .bot-pop-reward {
+            opacity: 0;
+            transform: scale(0.4) translateY(4px);
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: opacity 0.3s ease, transform 0.38s var(--ease-spring);
+        }
+
+        .bot-body-bounce {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            transition: transform 0.35s var(--ease-spring);
+        }
+
+        .bot-scan-tool {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: subtleScan 3.4s infinite ease-in-out;
+        }
+
+        .bot-gear-spin {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: slowSpin 7s linear infinite;
+        }
+
+        /* On card hover, the bot "finds / verifies" and celebrates cleanly */
+        .card:hover .bot-face-work {
+            opacity: 0;
+        }
+
+        .card:hover .bot-face-happy {
+            opacity: 1;
+        }
+
+        .card:hover .bot-pop-reward {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .card:hover .bot-body-bounce {
+            transform: translateY(-3px);
+        }
+
+        @keyframes subtleScan {
+            0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+            50% { transform: translate(2px, -2px) rotate(6deg); }
+        }
+
+        /* ==========================================================================
+           4C. MINIMAL FLOATING WALKTHROUGH BUDDY BOT
+           ========================================================================== */
+        .walkthrough-buddy {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 950;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.6rem;
+            pointer-events: none;
+        }
+
+        .buddy-bubble {
+            pointer-events: auto;
+            position: relative;
+            max-width: 220px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--ink);
+            border-radius: 14px 14px 4px 14px;
+            box-shadow: 2px 2px 0px var(--ink);
+            padding: 0.55rem 1.65rem 0.55rem 0.8rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            line-height: 1.4;
+            color: var(--ink);
+            transition: opacity 0.25s ease, transform 0.3s var(--ease-spring), background-color 0.3s ease;
+        }
+
+        .buddy-bubble.is-hidden {
+            opacity: 0;
+            transform: translateY(8px) scale(0.92);
+            pointer-events: none;
+        }
+
+        .buddy-bubble-close {
+            position: absolute;
+            top: 4px;
+            right: 5px;
+            width: 18px;
+            height: 18px;
+            border: none;
+            background: transparent;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            cursor: pointer;
+            line-height: 1;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buddy-bubble-close:hover {
+            background: rgba(24, 24, 27, 0.08);
+            color: var(--ink);
+        }
+
+        .buddy-btn {
+            pointer-events: auto;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            width: 54px;
+            height: 58px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(2px 2px 0px var(--ink));
+            transition: transform 0.25s var(--ease-spring);
+        }
+
+        .buddy-btn:hover {
+            transform: translateY(-3px) scale(1.06);
+        }
+
+        .buddy-leg-l, .buddy-leg-r {
+            transform-box: fill-box;
+            transform-origin: top center;
+        }
+
+        .walkthrough-buddy.is-walking .buddy-btn {
+            animation: buddyWalkBob 0.34s infinite alternate ease-in-out;
+        }
+
+        .walkthrough-buddy.is-walking .buddy-leg-l {
+            animation: legSwingL 0.34s infinite alternate ease-in-out;
+        }
+
+        .walkthrough-buddy.is-walking .buddy-leg-r {
+            animation: legSwingR 0.34s infinite alternate ease-in-out;
+        }
+
+        .walkthrough-buddy.is-happy-hop .buddy-btn {
+            animation: buddyJoyHop 0.5s var(--ease-spring) 2;
+        }
+
+        .buddy-eyes-happy {
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+
+        .walkthrough-buddy.is-happy-hop .buddy-eyes-normal {
+            opacity: 0;
+        }
+
+        .walkthrough-buddy.is-happy-hop .buddy-eyes-happy {
+            opacity: 1;
+        }
+
+        @keyframes buddyWalkBob {
+            from { transform: translateY(0) rotate(-3deg); }
+            to { transform: translateY(-4px) rotate(3deg); }
+        }
+
+        @keyframes legSwingL {
+            from { transform: rotate(-20deg); }
+            to { transform: rotate(20deg); }
+        }
+
+        @keyframes legSwingR {
+            from { transform: rotate(20deg); }
+            to { transform: rotate(-20deg); }
+        }
+
+        @keyframes buddyJoyHop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-10px) scale(1.06); }
+        }
+
+        .card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin: 0 0 0.75rem;
+            line-height: 1.22;
+            letter-spacing: -0.015em;
+        }
+
+        .card p {
+            font-size: 0.94rem;
+            color: var(--ink-muted);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .card-btn {
+            margin-top: 1.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.75rem 1.15rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--bg-paper);
+            color: var(--ink);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+        }
+
+        .card-btn .arrow {
+            display: inline-block;
+            transition: transform 0.25s var(--ease-spring);
+        }
+
+        .card-btn:hover {
+            background: var(--pastel-lime);
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .card-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .card-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* ==========================================================================
+           5. WRITING SAMPLES — EDITORIAL FEATURE CARD
+           ========================================================================== */
+        .editorial-feature {
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 22px;
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr;
+            overflow: hidden;
+            transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+        }
+
+        .editorial-feature:hover {
+            transform: translate(-3px, -4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .editorial-body {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .topic-pill {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+        }
+
+        .editorial-body h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+            font-weight: 600;
+            margin: 0 0 1rem;
+            line-height: 1.18;
+        }
+
+        .editorial-body p {
+            color: var(--ink-muted);
+            font-size: 0.98rem;
+            margin: 0 0 1.75rem;
+            max-width: 560px;
+        }
+
+        .editorial-visual {
+            background: var(--pastel-cream);
+            border-left: var(--border-w) solid var(--ink);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .zine-mockup {
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            padding: 1.35rem;
+            width: 100%;
+            max-width: 280px;
+            transform: rotate(2.5deg);
+            transition: transform 0.35s var(--ease-spring);
+        }
+
+        .editorial-feature:hover .zine-mockup {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .zine-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            border-bottom: 1.5px solid var(--ink);
+            padding-bottom: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .zine-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin: 0 0 0.75rem;
+        }
+
+        .zine-lines span {
+            display: block;
+            height: 7px;
+            background: #E4E4E7;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        /* ==========================================================================
+           6. TRIAL PROJECTS — TACTILE TOOL CARDS
+           ========================================================================== */
+        .tool-number {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .tool-live-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.6rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--bg-paper);
+        }
+
+        .tool-live-tag::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22C55E;
+            border: 1px solid var(--ink);
+        }
+
+        /* ==========================================================================
+           7. CONTACT BANNER & FOOTER
+           ========================================================================== */
+        .contact-banner {
+            background: var(--pastel-pink);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 3.25rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle grid overlay inside contact card */
+        .contact-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .contact-banner h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+            font-weight: 600;
+            margin: 0 0 0.85rem;
+            line-height: 1.15;
+        }
+
+        .contact-banner p {
+            font-size: 1rem;
+            color: var(--ink);
+            opacity: 0.85;
+            margin: 0 auto 2rem;
+            max-width: 580px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: var(--bg-card);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 0.85rem 1.35rem;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+        }
+
         .contact-btn:hover {
-            border-color: var(--accent);
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
+            transform: translate(-2px, -3px);
+            box-shadow: var(--shadow-md);
+            background: var(--pastel-yellow);
+        }
+
+        .contact-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
         }
 
         footer {
-            text-align: center;
-            padding: 2.5rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.85rem;
-            font-weight: 300;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-top: var(--border-w) solid var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        /* ==========================================================================
+           8. SCROLL REVEAL UTILITIES
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           9. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 960px) {
+            .hero-ops-layer {
+                display: none;
+            }
+            .scrapbook-stage {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .editorial-feature {
+                grid-template-columns: 1fr;
+            }
+            .editorial-visual {
+                border-left: none;
+                border-top: var(--border-w) solid var(--ink);
+                padding: 2.25rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links-wrap,
+            .nav-cta {
+                display: none;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+            .hero {
+                padding: 7.25rem 1.25rem 3.5rem;
+            }
+            .sticker-pill,
+            .stamp-badge {
+                display: none;
+            }
+            .scrap-1, .scrap-2, .scrap-3, .scrap-4 {
+                transform: rotate(0deg) translateY(0);
+            }
+            .walkthrough-buddy {
+                right: 12px;
+                bottom: 12px;
+            }
+            .buddy-bubble {
+                max-width: 185px;
+                font-size: 0.68rem;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .scrapbook-stage {
+                grid-template-columns: 1fr;
+            }
+            .editorial-body {
+                padding: 1.65rem;
+            }
+            .contact-banner {
+                padding: 2.5rem 1.25rem;
+            }
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>Pratyusha Pal</h1>
-    <p class="subtitle">Content Strategy & Operational Management</p>
-</header>
+    <!-- ======================================================================
+         MOTION-GRAPHIC NAVIGATION BAR
+         ====================================================================== -->
+    <div class="nav-shell" id="navShell">
+        <nav class="nav-bar" aria-label="Primary Navigation">
+            <!-- Brand + Scroll-Reactive Blinking AI Mini-Bot -->
+            <a href="#top" class="brand" aria-label="Pratyusha Pal Home">
+                <span class="brand-bot" id="brandBot" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                        <line x1="20" y1="4" x2="20" y2="10" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="20" cy="4" r="2.8" fill="#FFB3E6" stroke="#18181B" stroke-width="1.8"/>
+                        <rect x="6" y="10" width="28" height="23" rx="8" fill="#CCF782" stroke="#18181B" stroke-width="2.2"/>
+                        <rect x="10.5" y="15" width="19" height="12.5" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <circle class="bot-eye-blink" cx="16.5" cy="20.5" r="2" fill="#18181B"/>
+                        <circle class="bot-eye-blink" cx="23.5" cy="20.5" r="2" fill="#18181B"/>
+                        <path d="M17.5 24.5C18.8 26 21.2 26 22.5 24.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Pratyusha Pal</span>
+            </a>
 
-<div class="container">
-    <!-- Core Professional Services -->
-    <div class="section-title">Core Professional Services & Frameworks</div>
-    <div class="grid">
-        <div class="project-card">
-            <div>
-                <h3>SEO Content Strategy</h3>
-                <p>Architecting high-ranking search engine strategies, geotargeted local landing pages, and authoritative educational blogs.</p>
-            </div>
-            <a href="seo.html" class="btn">View Service Profile &rarr;</a>
-        </div>
+            <!-- Center Links with Gliding Pastel Pill & Self-Drawing SVG Squiggles -->
+            <div class="nav-links-wrap" id="navLinksWrap">
+                <div class="nav-pill" id="navPill" aria-hidden="true"></div>
 
-        <div class="project-card">
-            <div>
-                <h3>Compliance & Operations</h3>
-                <p>Managing end-to-end candidate compliance portfolios, vocational assignments, and structured MCQ test frameworks.</p>
-            </div>
-            <a href="compliance.html" class="btn">View Service Profile &rarr;</a>
-        </div>
+                <a href="#services" class="nav-link" data-section="services" data-color="#FFE66D">
+                    Services
+                    <svg class="nav-squiggle" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 5 Q 12 1, 22 5 T 42 5 T 62 5 T 78 5"/>
+                    </svg>
+                </a>
 
-        <div class="project-card">
-            <div>
-                <h3>Workflow Automation & Systems</h3>
-                <p>Eliminating operational bottlenecks by engineering tracking workflows, AI-driven asset generation, and communication protocols.</p>
+                <a href="#writing" class="nav-link" data-section="writing" data-color="#FFB3E6">
+                    Writing
+                    <svg class="nav-squiggle" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 5 Q 12 1, 22 5 T 42 5 T 62 5 T 78 5"/>
+                    </svg>
+                </a>
+
+                <a href="#projects" class="nav-link" data-section="projects" data-color="#D6B8FF">
+                    Trial Tools
+                    <svg class="nav-squiggle" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 5 Q 12 1, 22 5 T 42 5 T 62 5 T 78 5"/>
+                    </svg>
+                </a>
             </div>
-            <a href="automation.html" class="btn">View Service Profile &rarr;</a>
+
+            <!-- Right Tactile CTA -->
+            <a href="#contact" class="nav-cta">
+                <span class="cta-dot" aria-hidden="true"></span>
+                Let's Connect
+            </a>
+
+            <!-- Mobile Drawer Toggle -->
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+
+            <!-- Live Reading Progress Bar -->
+            <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+        </nav>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#services">01. Services &amp; Frameworks</a>
+            <a href="#writing">02. Writing Samples</a>
+            <a href="#projects">03. Trial Projects (AI Tools)</a>
+            <a href="#contact" style="background: var(--pastel-lime); border-color: var(--ink); font-weight: 600;">Let's Connect &rarr;</a>
         </div>
     </div>
 
-    <!-- Writing Samples Section -->
-    <div class="section-title">Writing Samples</div>
-    <div class="grid">
-        <div class="project-card">
-            <div>
-                <h3>Modern Search Strategy & Thought Leadership</h3>
-                <p>Explore thought-leadership pieces breaking down modern discovery frameworks, covering the synergy between SEO, AEO, and GEO.</p>
+    <!-- ======================================================================
+         HERO SECTION & SCRAPBOOK COLLAGE
+         ====================================================================== -->
+    <header class="hero" id="top">
+        <div class="hero-headline-stage">
+            <!-- Operational Playful Bots Layer (Left Gear Bot & Right Glow-Painter Bot) -->
+            <div class="hero-ops-layer" aria-hidden="true">
+                <!-- Left Bot: Cranking operations gear & pulsing data sparks -->
+                <div class="ops-bot-left">
+                    <svg viewBox="0 0 112 96" width="108" height="92" fill="none">
+                        <!-- Dotted operational data stream shooting toward headline -->
+                        <path class="ops-data-line" d="M74 34 Q 94 22, 108 32" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle class="ops-spark-pop" cx="105" cy="30" r="3.5" fill="#CCF782" stroke="#18181B" stroke-width="1.5"/>
+
+                        <!-- Spinning Gear being cranked -->
+                        <g class="ops-gear-turn">
+                            <circle cx="76" cy="56" r="12" fill="#FFE66D" stroke="#18181B" stroke-width="2" stroke-dasharray="4.5 2.8"/>
+                            <circle cx="76" cy="56" r="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        </g>
+
+                        <!-- Cute Ops Bot -->
+                        <line x1="36" y1="12" x2="36" y2="21" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="36" cy="10" r="3.8" fill="#FFB3E6" stroke="#18181B" stroke-width="2"/>
+                        <rect x="14" y="21" width="44" height="36" rx="12" fill="#CCF782" stroke="#18181B" stroke-width="2.2"/>
+                        <rect x="20" y="28" width="32" height="20" rx="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <!-- Focused Blinking Eyes -->
+                        <circle class="bot-eye-blink" cx="30" cy="37" r="2.2" fill="#18181B"/>
+                        <circle class="bot-eye-blink" cx="42" cy="37" r="2.2" fill="#18181B"/>
+                        <circle cx="25.5" cy="41" r="1.8" fill="#FFB3E6"/>
+                        <circle cx="46.5" cy="41" r="1.8" fill="#FFB3E6"/>
+                        <path d="M32.5 41.5C34.2 43.8 37.8 43.8 39.5 41.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+
+                        <!-- Cranking Arm -->
+                        <path class="ops-arm-crank" d="M56 44 L71 53" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Little Legs -->
+                        <rect x="24" y="57" width="8" height="10" rx="4" fill="#18181B"/>
+                        <rect x="40" y="57" width="8" height="10" rx="4" fill="#18181B"/>
+                    </svg>
+                    <span class="ops-mini-tag" style="background: var(--pastel-yellow);">ops: live</span>
+                </div>
+
+                <!-- Right Bot: Painting the strategic pink glow with sparkles -->
+                <div class="ops-bot-right">
+                    <svg viewBox="0 0 112 96" width="108" height="92" fill="none">
+                        <!-- Dotted sparkle trail toward the pink highlight -->
+                        <path class="ops-data-line" d="M38 42 Q 18 32, 6 44" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- Floating Sparkles -->
+                        <path class="ops-spark-pop" d="M12 22 L14 27 L19 29 L14 31 L12 36 L10 31 L5 29 L10 27 Z" fill="#FFB3E6" stroke="#18181B" stroke-width="1.4" stroke-linejoin="round"/>
+                        <circle class="ops-spark-pop" cx="26" cy="18" r="2.8" fill="#FFE66D" stroke="#18181B" stroke-width="1.4"/>
+
+                        <!-- Highlighter Wand -->
+                        <g class="ops-wand-paint">
+                            <rect x="24" y="43" width="22" height="8" rx="3" transform="rotate(-24 24 43)" fill="#FFB3E6" stroke="#18181B" stroke-width="2"/>
+                            <rect x="19" y="45" width="7" height="8" rx="2" transform="rotate(-24 19 45)" fill="#18181B"/>
+                        </g>
+
+                        <!-- Cute Painter Bot -->
+                        <line x1="74" y1="12" x2="74" y2="21" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="74" cy="10" r="3.8" fill="#B3ECFF" stroke="#18181B" stroke-width="2"/>
+                        <rect x="52" y="21" width="44" height="36" rx="12" fill="#D6B8FF" stroke="#18181B" stroke-width="2.2"/>
+                        <rect x="58" y="28" width="32" height="20" rx="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <!-- Happy Painter Eyes (^ ^) -->
+                        <path d="M64.5 38C65.8 35 69 35 70.3 38" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M77.7 38C79 35 82.2 35 83.5 38" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="63.5" cy="41.5" r="1.8" fill="#FFB3E6"/>
+                        <circle cx="84.5" cy="41.5" r="1.8" fill="#FFB3E6"/>
+                        <path d="M70.5 41.5C72.2 44 75.8 44 77.5 41.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+
+                        <!-- Little Legs -->
+                        <rect x="62" y="57" width="8" height="10" rx="4" fill="#18181B"/>
+                        <rect x="78" y="57" width="8" height="10" rx="4" fill="#18181B"/>
+                    </svg>
+                    <span class="ops-mini-tag" style="background: var(--pastel-pink);">glow: 100%</span>
+                </div>
             </div>
-            <a href="articles.html" class="btn">View Articles Hub &rarr;</a>
-        </div>
-    </div>
 
-    <!-- Explore Trial Projects -->
-    <div class="section-title">Explore Trial Projects</div>
-    <div class="grid">
-        <div class="project-card">
-            <div>
-                <h3>1. Keyword Research Agent</h3>
-                <p>Executes automated search sweeps, extracts competitor ranking URLs, and generates structured Markdown research briefs.</p>
+            <div class="hero-eyebrow">
+                <!-- Tiny Peeker Bot perched above the green operational dot -->
+                <svg class="pill-peeker-bot" viewBox="0 0 40 34" fill="none" aria-hidden="true">
+                    <line x1="20" y1="3" x2="20" y2="9" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="20" cy="3" r="2.6" fill="#FFE66D" stroke="#18181B" stroke-width="1.6"/>
+                    <rect x="6" y="9" width="28" height="21" rx="8" fill="#B3ECFF" stroke="#18181B" stroke-width="2"/>
+                    <rect x="10" y="13.5" width="20" height="12" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+                    <circle class="bot-eye-blink" cx="16" cy="19" r="1.7" fill="#18181B"/>
+                    <circle class="bot-eye-blink" cx="24" cy="19" r="1.7" fill="#18181B"/>
+                    <!-- Tiny paws gripping the pill -->
+                    <circle cx="11" cy="29" r="3" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8"/>
+                    <circle cx="29" cy="29" r="3" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8"/>
+                </svg>
+                <span class="status-dot" aria-hidden="true"></span>
+                Content Strategy &amp; Operational Management
             </div>
-            <a href="tool-keyword-research.html" class="btn">Launch Tool &rarr;</a>
+
+            <h1>
+                Give your operations &amp; search a
+                <span class="highlight-pink">strategic glow up.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                I'm Pratyusha Pal — architecting high-ranking SEO frameworks, bulletproof compliance systems, and custom AI-driven workflows that scale without bottlenecks.
+            </p>
         </div>
 
-        <div class="project-card">
-            <div>
-                <h3>2. Brand & Multi-Lead Extractor</h3>
-                <p>Performs live DOM and metadata sweeps to build corporate audit reports and extract 4 targeted decision-maker leads.</p>
+        <div class="hero-actions">
+            <a href="#services" class="btn-primary">Explore Services &rarr;</a>
+            <a href="#projects" class="btn-secondary">Try Interactive Tools</a>
+        </div>
+
+        <!-- Daisy-Style Tilted Scrapbook Row -->
+        <div class="scrapbook-stage">
+            <div class="sticker-pill sticker-top-left">
+                SEO + AEO + GEO frameworks
             </div>
-            <a href="tool-brand-identity.html" class="btn">Launch Tool &rarr;</a>
-        </div>
 
-        <div class="project-card">
-            <div>
-                <h3>3. Client Email Personalizer</h3>
-                <p>Generates targeted campaign outreach drafts (Sales, Product Launches, Renewals) with direct dispatch capabilities.</p>
+            <!-- Rotating Circular SVG Stamp -->
+            <div class="stamp-badge" aria-hidden="true">
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                    <defs>
+                        <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+                    </defs>
+                    <circle cx="50" cy="50" r="24" fill="#B3ECFF" stroke="#18181B" stroke-width="2"/>
+                    <path d="M43 50L48 55L58 44" stroke="#18181B" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g class="stamp-spin">
+                        <text font-family="IBM Plex Mono, monospace" font-size="8.6" font-weight="600" fill="#18181B" letter-spacing="1.4">
+                            <textPath href="#circlePath">STRATEGY • OPERATIONS • AI TOOLS • </textPath>
+                        </text>
+                    </g>
+                </svg>
             </div>
-            <a href="tool-client-onboarding.html" class="btn">Launch Tool &rarr;</a>
+
+            <!-- Scrapbook Card 1 -->
+            <div class="scrap-card scrap-1">
+                <span class="scrap-tag" style="background: var(--pastel-lime);">01 / SEO</span>
+                <h4>Organic Discovery</h4>
+                <p>Geotargeted landing pages &amp; authoritative editorial hubs.</p>
+                <div class="mini-visual">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                        <span>RANKINGS</span><span>+142%</span>
+                    </div>
+                    <div class="mini-bars">
+                        <span style="height:35%;"></span>
+                        <span style="height:55%;"></span>
+                        <span style="height:68%;"></span>
+                        <span style="height:85%;"></span>
+                        <span style="height:100%; background: var(--pastel-pink);"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrapbook Card 2 -->
+            <div class="scrap-card scrap-2">
+                <span class="scrap-tag" style="background: var(--pastel-yellow);">02 / OPS</span>
+                <h4>Compliance Systems</h4>
+                <p>Candidate portfolios, vocational tasks &amp; MCQ frameworks.</p>
+                <div class="mini-visual">
+                    <div>[✓] Portfolio Audit</div>
+                    <div>[✓] MCQ Blueprint</div>
+                    <div>[✓] QA Sign-off</div>
+                </div>
+            </div>
+
+            <!-- Scrapbook Card 3 -->
+            <div class="scrap-card scrap-3">
+                <span class="scrap-tag" style="background: var(--pastel-pink);">03 / INSIGHTS</span>
+                <h4>Thought Leadership</h4>
+                <p>Deep dives on modern search: SEO, AEO &amp; GEO synergy.</p>
+                <div class="mini-visual">
+                    <span style="display:inline-block; background:var(--pastel-yellow); padding:1px 5px; border:1px solid var(--ink); border-radius:4px; margin-right:3px;">SEO</span>
+                    <span style="display:inline-block; background:var(--pastel-pink); padding:1px 5px; border:1px solid var(--ink); border-radius:4px; margin-right:3px;">AEO</span>
+                    <span style="display:inline-block; background:var(--pastel-lime); padding:1px 5px; border:1px solid var(--ink); border-radius:4px;">GEO</span>
+                </div>
+            </div>
+
+            <!-- Scrapbook Card 4 -->
+            <div class="scrap-card scrap-4">
+                <span class="scrap-tag" style="background: var(--pastel-lavender);">04 / AI AGENTS</span>
+                <h4>Workflow Automation</h4>
+                <p>Live trial tools for keyword sweeps, leads &amp; outreach.</p>
+                <div class="mini-visual">
+                    <div>&gt; sweep_keywords()</div>
+                    <div style="color:#16A34A;">&gt; brief_ready.md</div>
+                </div>
+            </div>
+
+            <div class="sticker-pill sticker-bottom-right">
+                3 live AI trial tools ready to launch
+            </div>
         </div>
-    </div>
+    </header>
 
-    <!-- Redesigned Contact Section -->
-    <div class="contact-banner">
-        <h3>Let's Build Something Impactful Together</h3>
-        <p>Whether you need scalable SEO frameworks, robust operational compliance systems, or custom automated workflows, let's connect.</p>
-        <div class="contact-actions">
-            <a href="tel:7864049024" class="contact-btn">&#128222; Call 7864049024</a>
-            <a href="mailto:pratyushapal7@gmail.com" class="contact-btn">&#9993; pratyushapal7@gmail.com</a>
-            <a href="https://www.linkedin.com/in/pratyusha-pal-69b064303/" target="_blank" class="contact-btn">&#128100; LinkedIn Profile</a>
+    <!-- ======================================================================
+         MAIN PORTFOLIO CONTENT
+         ====================================================================== -->
+    <main class="container">
+
+        <!-- SECTION 1: CORE PROFESSIONAL SERVICES -->
+        <section class="content-section reveal" id="services">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker" style="background: var(--pastel-yellow);">01. Capabilities</span>
+                    <h2 class="section-title">Core Professional Services &amp; Frameworks</h2>
+                </div>
+                <span class="section-count">03 SERVICE PROFILES</span>
+            </div>
+
+            <div class="grid-3">
+                <!-- CARD 1: SEO / AEO & GEO -->
+                <article class="card">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="card-badge" style="background: var(--pastel-lime);">Search Growth</span>
+                            <span class="card-bot-badge" title="AEO & GEO Bot" aria-hidden="true">
+                                <svg class="card-bot-svg" viewBox="0 0 64 64" fill="none">
+                                    <!-- Pop-up Geo Pin on hover -->
+                                    <g class="bot-pop-reward">
+                                        <path d="M53 4C49.7 4 47 6.5 47 9.7C47 13.8 53 19 53 19C53 19 59 13.8 59 9.7C59 6.5 56.3 4 53 4Z" fill="#FFB3E6" stroke="#18181B" stroke-width="1.8"/>
+                                        <circle cx="53" cy="9.5" r="2" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
+                                    </g>
+                                    <!-- Bot -->
+                                    <g class="bot-body-bounce">
+                                        <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="29" cy="9" r="3" fill="#CCF782" stroke="#18181B" stroke-width="1.8"/>
+                                        <rect x="11" y="17" width="36" height="30" rx="10" fill="#CCF782" stroke="#18181B" stroke-width="2"/>
+                                        <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                                        <!-- Scanning Eyes -->
+                                        <g class="bot-face-work">
+                                            <circle class="bot-eye-blink" cx="24" cy="30.5" r="2" fill="#18181B"/>
+                                            <circle class="bot-eye-blink" cx="34" cy="30.5" r="2" fill="#18181B"/>
+                                            <line x1="26.5" y1="35.5" x2="31.5" y2="35.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
+                                        </g>
+                                        <!-- Happy Found Eyes (^ ^) -->
+                                        <g class="bot-face-happy">
+                                            <path d="M21 31.5C22 29 24.5 29 25.5 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M32.5 31.5C33.5 29 36 29 37 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                            <circle cx="20" cy="35" r="1.7" fill="#FFB3E6"/>
+                                            <circle cx="38" cy="35" r="1.7" fill="#FFB3E6"/>
+                                            <path d="M26 35C27.5 37.5 30.5 37.5 32 35" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                                        </g>
+                                        <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                                        <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                                    </g>
+                                    <!-- Tiny Magnifying Glass -->
+                                    <g class="bot-scan-tool">
+                                        <circle cx="49" cy="44" r="6.5" fill="#B3ECFF" fill-opacity="0.9" stroke="#18181B" stroke-width="1.8"/>
+                                        <line x1="54" y1="49" x2="59" y2="54" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>SEO Content Strategy</h3>
+                        <p>Architecting high-ranking search engine strategies, geotargeted local landing pages, and authoritative educational blogs.</p>
+                    </div>
+                    <a href="seo.html" class="card-btn">
+                        <span>View Service Profile</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+
+                <!-- CARD 2: COMPLIANCE -->
+                <article class="card">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="card-badge" style="background: var(--pastel-yellow);">Governance</span>
+                            <span class="card-bot-badge" title="Compliance Audit Bot" aria-hidden="true">
+                                <svg class="card-bot-svg" viewBox="0 0 64 64" fill="none">
+                                    <!-- Pop-up Verified Checkmark on hover -->
+                                    <g class="bot-pop-reward">
+                                        <circle cx="52" cy="12" r="8" fill="#CCF782" stroke="#18181B" stroke-width="1.8"/>
+                                        <path d="M48.5 12L51 14.5L56 9.5" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </g>
+                                    <!-- Bot -->
+                                    <g class="bot-body-bounce">
+                                        <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="29" cy="9" r="3" fill="#FFE66D" stroke="#18181B" stroke-width="1.8"/>
+                                        <rect x="11" y="17" width="36" height="30" rx="10" fill="#FFE66D" stroke="#18181B" stroke-width="2"/>
+                                        <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                                        <!-- Researcher Glasses -->
+                                        <g class="bot-face-work">
+                                            <circle cx="24" cy="31" r="3.6" fill="#B3ECFF" fill-opacity="0.45" stroke="#18181B" stroke-width="1.5"/>
+                                            <circle cx="34" cy="31" r="3.6" fill="#B3ECFF" fill-opacity="0.45" stroke="#18181B" stroke-width="1.5"/>
+                                            <line x1="27.6" y1="31" x2="30.4" y2="31" stroke="#18181B" stroke-width="1.5"/>
+                                            <circle cx="24.5" cy="31" r="1.2" fill="#18181B"/>
+                                            <circle cx="34.5" cy="31" r="1.2" fill="#18181B"/>
+                                        </g>
+                                        <!-- Happy Verified Eyes (^ ^) -->
+                                        <g class="bot-face-happy">
+                                            <path d="M21 31.5C22 29 24.5 29 25.5 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M32.5 31.5C33.5 29 36 29 37 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                            <circle cx="20" cy="35" r="1.7" fill="#FFB3E6"/>
+                                            <circle cx="38" cy="35" r="1.7" fill="#FFB3E6"/>
+                                            <path d="M26 35C27.5 37.5 30.5 37.5 32 35" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                                        </g>
+                                        <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                                        <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                                    </g>
+                                    <!-- Tiny Clipboard -->
+                                    <g class="bot-scan-tool">
+                                        <rect x="44" y="36" width="14" height="18" rx="2.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                                        <rect x="48" y="34" width="6" height="3" rx="1" fill="#D6B8FF" stroke="#18181B" stroke-width="1.4"/>
+                                        <line x1="47" y1="42" x2="55" y2="42" stroke="#18181B" stroke-width="1.4" stroke-linecap="round"/>
+                                        <line x1="47" y1="46" x2="55" y2="46" stroke="#18181B" stroke-width="1.4" stroke-linecap="round"/>
+                                        <line x1="47" y1="50" x2="52" y2="50" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Compliance &amp; Operations</h3>
+                        <p>Managing end-to-end candidate compliance portfolios, vocational assignments, and structured MCQ test frameworks.</p>
+                    </div>
+                    <a href="compliance.html" class="card-btn">
+                        <span>View Service Profile</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+
+                <!-- CARD 3: AUTOMATION -->
+                <article class="card">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="card-badge" style="background: var(--pastel-lavender);">Systems</span>
+                            <span class="card-bot-badge" title="Workflow Automation Bot" aria-hidden="true">
+                                <svg class="card-bot-svg" viewBox="0 0 64 64" fill="none">
+                                    <!-- Pop-up Lightning Spark on hover -->
+                                    <g class="bot-pop-reward">
+                                        <polygon points="53,4 47,14 52,14 50,22 59,11 54,11" fill="#FFE66D" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
+                                    </g>
+                                    <!-- Bot -->
+                                    <g class="bot-body-bounce">
+                                        <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                        <circle cx="29" cy="9" r="3" fill="#D6B8FF" stroke="#18181B" stroke-width="1.8"/>
+                                        <rect x="11" y="17" width="36" height="30" rx="10" fill="#D6B8FF" stroke="#18181B" stroke-width="2"/>
+                                        <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                                        <!-- Working Eyes -->
+                                        <g class="bot-face-work">
+                                            <circle class="bot-eye-blink" cx="24" cy="30.5" r="2" fill="#18181B"/>
+                                            <circle class="bot-eye-blink" cx="34" cy="30.5" r="2" fill="#18181B"/>
+                                            <path d="M26.5 35.5Q29 33.8 31.5 35.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
+                                        </g>
+                                        <!-- Happy Eyes (^ ^) -->
+                                        <g class="bot-face-happy">
+                                            <path d="M21 31.5C22 29 24.5 29 25.5 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M32.5 31.5C33.5 29 36 29 37 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                                            <circle cx="20" cy="35" r="1.7" fill="#FFB3E6"/>
+                                            <circle cx="38" cy="35" r="1.7" fill="#FFB3E6"/>
+                                            <path d="M26 35C27.5 37.5 30.5 37.5 32 35" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                                        </g>
+                                        <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                                        <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                                    </g>
+                                    <!-- Spinning Gear -->
+                                    <g class="bot-gear-spin">
+                                        <circle cx="51" cy="45" r="7" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8" stroke-dasharray="3.5 2.2"/>
+                                        <circle cx="51" cy="45" r="2.6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                                    </g>
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Workflow Automation &amp; Systems</h3>
+                        <p>Eliminating operational bottlenecks by engineering tracking workflows, AI-driven asset generation, and communication protocols.</p>
+                    </div>
+                    <a href="automation.html" class="card-btn">
+                        <span>View Service Profile</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 2: WRITING SAMPLES (EDITORIAL FEATURE) -->
+        <section class="content-section reveal" id="writing">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker" style="background: var(--pastel-pink);">02. Editorial Hub</span>
+                    <h2 class="section-title">Writing Samples</h2>
+                </div>
+                <span class="section-count">FEATURED PUBLICATION</span>
+            </div>
+
+            <article class="editorial-feature">
+                <div class="editorial-body">
+                    <div>
+                        <div class="topic-pills">
+                            <span class="topic-pill" style="background: var(--pastel-yellow);">SEO</span>
+                            <span class="topic-pill" style="background: var(--pastel-pink);">AEO</span>
+                            <span class="topic-pill" style="background: var(--pastel-lime);">GEO</span>
+                            <span class="topic-pill" style="background: var(--bg-paper);">Discovery Frameworks</span>
+                        </div>
+                        <h3>Modern Search Strategy &amp; Thought Leadership</h3>
+                        <p>Explore thought-leadership pieces breaking down modern discovery frameworks, covering the synergy between SEO, AEO, and GEO.</p>
+                    </div>
+                    <div>
+                        <a href="articles.html" class="card-btn" style="display: inline-flex; min-width: 240px;">
+                            <span>View Articles Hub</span>
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="editorial-visual" aria-hidden="true">
+                    <div class="zine-mockup">
+                        <div class="zine-header">
+                            <span>ISSUE NO. 01</span>
+                            <span>SEARCH LAB</span>
+                        </div>
+                        <div class="zine-title">The Convergence of SEO, AEO &amp; GEO</div>
+                        <div class="zine-lines">
+                            <span style="width: 100%; background: var(--pastel-pink);"></span>
+                            <span style="width: 88%;"></span>
+                            <span style="width: 94%;"></span>
+                            <span style="width: 72%;"></span>
+                        </div>
+                        <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.7rem; display: flex; justify-content: space-between;">
+                            <span>PRATYUSHA PAL</span>
+                            <span>READ &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- SECTION 3: EXPLORE TRIAL PROJECTS -->
+        <section class="content-section reveal" id="projects">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker" style="background: var(--pastel-lavender);">03. Interactive Sandbox</span>
+                    <h2 class="section-title">Explore Trial Projects</h2>
+                </div>
+                <span class="section-count">03 LIVE TOOLS</span>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="tool-number" style="background: var(--pastel-lime);">01</span>
+                            <span class="tool-live-tag">Interactive Tool</span>
+                        </div>
+                        <h3>1. Keyword Research Agent</h3>
+                        <p>Executes automated search sweeps, extracts competitor ranking URLs, and generates structured Markdown research briefs.</p>
+                    </div>
+                    <a href="tool-keyword-research.html" class="card-btn">
+                        <span>Launch Tool</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="tool-number" style="background: var(--pastel-sky);">02</span>
+                            <span class="tool-live-tag">Interactive Tool</span>
+                        </div>
+                        <h3>2. Brand &amp; Multi-Lead Extractor</h3>
+                        <p>Performs live DOM and metadata sweeps to build corporate audit reports and extract 4 targeted decision-maker leads.</p>
+                    </div>
+                    <a href="tool-brand-identity.html" class="card-btn">
+                        <span>Launch Tool</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="tool-number" style="background: var(--pastel-yellow);">03</span>
+                            <span class="tool-live-tag">Interactive Tool</span>
+                        </div>
+                        <h3>3. Client Email Personalizer</h3>
+                        <p>Generates targeted campaign outreach drafts (Sales, Product Launches, Renewals) with direct dispatch capabilities.</p>
+                    </div>
+                    <a href="tool-client-onboarding.html" class="card-btn">
+                        <span>Launch Tool</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CONTACT BANNER -->
+        <section class="contact-banner reveal" id="contact">
+            <div class="contact-inner">
+                <h2>Let's Build Something Impactful Together</h2>
+                <p>Whether you need scalable SEO frameworks, robust operational compliance systems, or custom automated workflows, let's connect.</p>
+                <div class="contact-actions">
+                    <a href="tel:7864049024" class="contact-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        Call 7864049024
+                    </a>
+                    <a href="mailto:pratyushapal7@gmail.com" class="contact-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        pratyushapal7@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/pratyusha-pal-69b064303/" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                        LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer>
+        <span>&copy; 2026 Pratyusha Pal. All rights reserved.</span>
+        <span>Content Strategy &amp; Operational Management</span>
+    </footer>
+
+    <!-- ======================================================================
+         CUTE WALKTHROUGH BUDDY BOT (SCROLL COMPANION)
+         ====================================================================== -->
+    <aside class="walkthrough-buddy" id="walkthroughBuddy" aria-label="AI Tour Guide Bot">
+        <div class="buddy-bubble" id="buddyBubble">
+            <button type="button" class="buddy-bubble-close" id="buddyClose" aria-label="Hide guide message">&times;</button>
+            <span id="buddyText">Hi! I'm Pratyusha's AI buddy—scroll down for a quick tour!</span>
         </div>
-    </div>
-</div>
 
-<footer>
-    <p>&copy; 2026 Pratyusha Pal. All rights reserved.</p>
-</footer>
+        <button type="button" class="buddy-btn" id="buddyBtn" aria-label="Interact with AI Tour Guide Bot" title="Click me!">
+            <svg viewBox="0 0 68 74" width="54" height="58" fill="none">
+                <!-- Antenna -->
+                <line x1="34" y1="7" x2="34" y2="16" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="34" cy="6" r="4.2" fill="#FFB3E6" stroke="#18181B" stroke-width="2.2"/>
+                <!-- Ears -->
+                <rect x="6" y="27" width="6" height="12" rx="3" fill="#FFE66D" stroke="#18181B" stroke-width="2.2"/>
+                <rect x="56" y="27" width="6" height="12" rx="3" fill="#FFE66D" stroke="#18181B" stroke-width="2.2"/>
+                <!-- Main Body -->
+                <rect x="12" y="16" width="44" height="39" rx="13" fill="#B3ECFF" stroke="#18181B" stroke-width="2.6"/>
+                <!-- Screen Face -->
+                <rect x="18" y="23" width="32" height="22" rx="7" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
+                <!-- Normal Blinking Eyes -->
+                <g class="buddy-eyes-normal">
+                    <circle class="bot-eye-blink" cx="28" cy="32.5" r="2.6" fill="#18181B"/>
+                    <circle class="bot-eye-blink" cx="40" cy="32.5" r="2.6" fill="#18181B"/>
+                    <circle cx="23.5" cy="37" r="2" fill="#FFB3E6"/>
+                    <circle cx="44.5" cy="37" r="2" fill="#FFB3E6"/>
+                    <path d="M30 37.5C31.8 40 36.2 40 38 37.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <!-- Happy Eyes on Click (^ ^) -->
+                <g class="buddy-eyes-happy">
+                    <path d="M24.5 34C26 30.5 29.5 30.5 31 34" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M37 34C38.5 30.5 42 30.5 43.5 34" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="23.5" cy="37.5" r="2.2" fill="#FFB3E6"/>
+                    <circle cx="44.5" cy="37.5" r="2.2" fill="#FFB3E6"/>
+                    <path d="M29.5 37.5C31.8 41 36.2 41 38.5 37.5" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <!-- Walking Legs -->
+                <rect class="buddy-leg-l" x="22" y="55" width="9" height="12" rx="4.5" fill="#18181B"/>
+                <rect class="buddy-leg-r" x="37" y="55" width="9" height="12" rx="4.5" fill="#18181B"/>
+            </svg>
+        </button>
+    </aside>
 
+    <!-- ======================================================================
+         MOTION GRAPHIC NAVIGATION & INTERACTION SCRIPT
+         ====================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            try {
+                const navShell = document.getElementById('navShell');
+                const navProgress = document.getElementById('navProgress');
+                const brandBot = document.getElementById('brandBot');
+                const navLinksWrap = document.getElementById('navLinksWrap');
+                const navPill = document.getElementById('navPill');
+                const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+                const mobileToggle = document.getElementById('mobileToggle');
+                const mobileDrawer = document.getElementById('mobileDrawer');
+
+                // Walkthrough Buddy elements
+                const walkthroughBuddy = document.getElementById('walkthroughBuddy');
+                const buddyBubble = document.getElementById('buddyBubble');
+                const buddyText = document.getElementById('buddyText');
+                const buddyBtn = document.getElementById('buddyBtn');
+                const buddyClose = document.getElementById('buddyClose');
+                let walkTimeout = null;
+                let bubbleDismissed = false;
+                let clickQuoteIndex = 0;
+
+                const buddyGuideLines = {
+                    top: { text: "Hi! I'm Pratyusha's AI buddy—scroll down for a quick tour!", bg: "#FFFFFF" },
+                    services: { text: "Watch my bot friends find GEO rankings & verify compliance!", bg: "#FFF7DF" },
+                    writing: { text: "SEO + AEO + GEO—check out the thought leadership hub!", bg: "#FFEAF8" },
+                    projects: { text: "Try my 3 live AI cousins right here—click any tool!", bg: "#F3ECFF" },
+                    contact: { text: "Ready to build something big? Let's say hi!", bg: "#F1FFCF" }
+                };
+
+                const buddyClickQuotes = [
+                    "Beep boop! Everything here is 100% strategy + zero fluff.",
+                    "My AEO buddy just found another #1 ranking!",
+                    "Compliance checked, workflows automated, coffee poured!",
+                    "Click any service or trial tool to see it in action!"
+                ];
+
+                let activeLink = null;
+
+                /**
+                 * Moves and resizes the sliding pastel pill behind a target nav link.
+                 * @param {HTMLElement|null} linkEl
+                 */
+                function movePillTo(linkEl) {
+                    if (!navPill || !navLinksWrap) return;
+                    if (!linkEl) {
+                        navPill.classList.remove('is-visible');
+                        return;
+                    }
+                    const wrapRect = navLinksWrap.getBoundingClientRect();
+                    const linkRect = linkEl.getBoundingClientRect();
+                    const offsetLeft = linkRect.left - wrapRect.left;
+                    const color = linkEl.getAttribute('data-color') || '#FFE66D';
+
+                    navPill.style.width = `${linkRect.width}px`;
+                    navPill.style.transform = `translateX(${offsetLeft}px)`;
+                    navPill.style.backgroundColor = color;
+                    navPill.classList.add('is-visible');
+                }
+
+                // Hover tracking for gliding pastel pill
+                navLinks.forEach((link) => {
+                    link.addEventListener('mouseenter', () => movePillTo(link));
+                    link.addEventListener('focus', () => movePillTo(link));
+                });
+
+                if (navLinksWrap) {
+                    navLinksWrap.addEventListener('mouseleave', () => {
+                        movePillTo(activeLink);
+                    });
+                }
+
+                // Scroll handler: floating dock morph + reading progress + scroll-reactive bot tilt
+                function handleScroll() {
+                    const scrollY = window.scrollY || window.pageYOffset;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+
+                    if (navShell) {
+                        navShell.classList.toggle('is-scrolled', scrollY > 36);
+                    }
+                    if (navProgress) {
+                        navProgress.style.width = `${progress}%`;
+                    }
+                    if (brandBot) {
+                        const tilt = Math.sin(scrollY * 0.025) * 9;
+                        const bob = Math.cos(scrollY * 0.025) * 2;
+                        brandBot.style.transform = `translateY(${bob}px) rotate(${tilt}deg)`;
+                    }
+                    if (walkthroughBuddy) {
+                        walkthroughBuddy.classList.add('is-walking');
+                        clearTimeout(walkTimeout);
+                        walkTimeout = setTimeout(() => {
+                            walkthroughBuddy.classList.remove('is-walking');
+                        }, 180);
+                    }
+                }
+
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                window.addEventListener('resize', () => {
+                    if (activeLink) movePillTo(activeLink);
+                });
+                handleScroll();
+
+                // Scroll-Spy via IntersectionObserver to automatically glide the nav pill
+                const sections = ['services', 'writing', 'projects']
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+
+                if ('IntersectionObserver' in window && sections.length > 0) {
+                    const spyObserver = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting) {
+                                    const match = navLinks.find(
+                                        (l) => l.getAttribute('data-section') === entry.target.id
+                                    );
+                                    if (match) {
+                                        activeLink = match;
+                                        movePillTo(activeLink);
+                                    }
+                                }
+                            });
+                        },
+                        { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
+                    );
+
+                    sections.forEach((sec) => spyObserver.observe(sec));
+                }
+
+                // Clear active pill when scrolled back to very top hero
+                window.addEventListener(
+                    'scroll',
+                    () => {
+                        if ((window.scrollY || 0) < 220) {
+                            activeLink = null;
+                            movePillTo(null);
+                        }
+                    },
+                    { passive: true }
+                );
+
+                // Walkthrough Buddy section guide observer
+                const buddySections = ['top', 'services', 'writing', 'projects', 'contact']
+                    .map((id) => document.getElementById(id))
+                    .filter(Boolean);
+
+                if ('IntersectionObserver' in window && buddySections.length > 0 && buddyText && buddyBubble) {
+                    const buddyObserver = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting && !bubbleDismissed) {
+                                    const guide = buddyGuideLines[entry.target.id];
+                                    if (guide) {
+                                        buddyText.textContent = guide.text;
+                                        buddyBubble.style.backgroundColor = guide.bg;
+                                    }
+                                }
+                            });
+                        },
+                        { rootMargin: '-30% 0px -45% 0px', threshold: 0.05 }
+                    );
+
+                    buddySections.forEach((sec) => buddyObserver.observe(sec));
+                }
+
+                // Walkthrough Buddy interactive hop & bubble toggle
+                if (buddyBtn && walkthroughBuddy && buddyBubble && buddyText) {
+                    buddyBtn.addEventListener('click', () => {
+                        bubbleDismissed = false;
+                        buddyBubble.classList.remove('is-hidden');
+                        buddyText.textContent = buddyClickQuotes[clickQuoteIndex % buddyClickQuotes.length];
+                        buddyBubble.style.backgroundColor = '#CCF782';
+                        clickQuoteIndex += 1;
+
+                        walkthroughBuddy.classList.remove('is-happy-hop');
+                        void walkthroughBuddy.offsetWidth;
+                        walkthroughBuddy.classList.add('is-happy-hop');
+                        setTimeout(() => {
+                            walkthroughBuddy.classList.remove('is-happy-hop');
+                        }, 1150);
+                    });
+                }
+
+                if (buddyClose && buddyBubble) {
+                    buddyClose.addEventListener('click', () => {
+                        bubbleDismissed = true;
+                        buddyBubble.classList.add('is-hidden');
+                    });
+                }
+
+                // Mobile drawer toggle
+                if (mobileToggle && mobileDrawer) {
+                    mobileToggle.addEventListener('click', () => {
+                        const isOpen = mobileDrawer.classList.toggle('is-open');
+                        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+                    });
+
+                    mobileDrawer.querySelectorAll('a').forEach((link) => {
+                        link.addEventListener('click', () => {
+                            mobileDrawer.classList.remove('is-open');
+                            mobileToggle.setAttribute('aria-expanded', 'false');
+                        });
+                    });
+                }
+
+                // Smooth scroll reveal for content sections
+                const revealEls = document.querySelectorAll('.reveal');
+                if ('IntersectionObserver' in window) {
+                    const revealObserver = new IntersectionObserver(
+                        (entries, obs) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting) {
+                                    entry.target.classList.add('is-visible');
+                                    obs.unobserve(entry.target);
+                                }
+                            });
+                        },
+                        { threshold: 0.1 }
+                    );
+                    revealEls.forEach((el) => revealObserver.observe(el));
+                } else {
+                    revealEls.forEach((el) => el.classList.add('is-visible'));
+                }
+            } catch (err) {
+                console.error('Navigation motion script error:', err);
+            }
+        })();
+    </script>
 </body>
 </html>
