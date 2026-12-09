@@ -3,274 +3,898 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Differences Between SEO, AEO, and GEO — Current Trends in 2026</title>
+    <title>Differences Between SEO, AEO, and GEO — Current Trends in 2026 | Pratyusha Pal</title>
     <meta name="description" content="An expert guide on modern search strategy, exploring the trifecta of SEO, GEO, and AEO in 2026.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* ==========================================================================
+           1. PRATYUSHA PAL DESIGN TOKENS & BASE RESET
+           ========================================================================== */
         :root {
-            --bg-base: #07090e;
-            --bg-surface: #0f141d;
-            --border-subtle: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.15);
+            --bg-paper: #FAF9F4;
+            --bg-card: #FFFFFF;
+            --grid-line: rgba(24, 24, 27, 0.065);
+            --ink: #18181B;
+            --ink-muted: #52525B;
+
+            /* Signature Pastel Palette */
+            --pastel-pink: #FFB3E6;
+            --pastel-lime: #CCF782;
+            --pastel-yellow: #FFE66D;
+            --pastel-lavender: #D6B8FF;
+            --pastel-sky: #B3ECFF;
+            --pastel-cream: #FFF7DF;
+
+            /* Neo-Brutalist Borders & Shadows */
+            --border-w: 2px;
+            --shadow-sm: 3px 3px 0px var(--ink);
+            --shadow-md: 5px 5px 0px var(--ink);
+            --shadow-lg: 8px 8px 0px var(--ink);
+
+            /* Typography */
+            --font-serif: 'Fraunces', Georgia, serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+            /* Motion */
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-base);
-            line-height: 1.7;
             margin: 0;
             padding: 0;
+            font-family: var(--font-sans);
+            color: var(--ink);
+            background-color: var(--bg-paper);
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: top center;
+            line-height: 1.75;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ==========================================================================
+           2. FLOATING NAVIGATION BAR WITH LIVE READING PROGRESS
+           ========================================================================== */
+        .nav-shell {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.15rem 1.5rem;
+            transition: padding 0.4s var(--ease-smooth);
+            pointer-events: none;
+        }
+
+        .nav-shell.is-scrolled {
+            padding: 0.75rem 1.5rem;
         }
 
         .nav-bar {
-            max-width: 800px;
-            margin: 2rem auto 0 auto;
-            padding: 0 1.5rem;
+            pointer-events: auto;
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.65rem 1.15rem;
+            border-radius: 16px;
+            background: rgba(250, 249, 244, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: var(--border-w) solid transparent;
+            position: relative;
+            overflow: hidden;
+            transition:
+                max-width 0.45s var(--ease-smooth),
+                background-color 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                border-radius 0.4s var(--ease-smooth);
         }
 
-        .back-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 0.9rem;
+        .nav-shell.is-scrolled .nav-bar {
+            max-width: 920px;
+            background: rgba(255, 255, 255, 0.96);
+            border-color: var(--ink);
+            box-shadow: var(--shadow-sm);
+            border-radius: 999px;
+            padding: 0.55rem 0.9rem 0.55rem 1.15rem;
+        }
+
+        .nav-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-yellow), var(--pastel-lime));
+            transition: width 0.08s linear;
+            pointer-events: none;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.02rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .brand-bot {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s var(--ease-spring);
+        }
+
+        .brand:hover .brand-bot {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .bot-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: botBlink 4.2s infinite;
+        }
+
+        @keyframes botBlink {
+            0%, 46%, 50%, 100% { transform: scaleY(1); }
+            48% { transform: scaleY(0.12); }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-link {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
             font-weight: 500;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
-        .back-link:hover {
-            text-decoration: underline;
+        .nav-link:hover {
+            background: var(--pastel-yellow);
+            border-color: var(--ink);
         }
 
-        main {
-            max-width: 800px;
-            margin: 1.5rem auto 3rem auto;
-            padding: 2.5rem;
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            box-shadow: 0 4px 25px var(--accent-glow);
+        .nav-link.is-active {
+            background: var(--pastel-pink);
+            border-color: var(--ink);
+            font-weight: 600;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--pastel-lime);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.55rem 1.05rem;
+            border-radius: 10px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-shell.is-scrolled .nav-cta {
+            border-radius: 999px;
+        }
+
+        .nav-cta:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--ink);
+            background: #d9ff99;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            border-radius: 10px;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mobile-drawer {
+            display: none;
+            pointer-events: auto;
+            max-width: 920px;
+            margin: 0.65rem auto 0;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-md);
+            border-radius: 18px;
+            padding: 0.9rem;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .mobile-drawer.is-open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+        }
+
+        .mobile-drawer a:hover {
+            background: var(--pastel-yellow);
+            border-color: var(--ink);
+        }
+
+        /* ==========================================================================
+           3. ARTICLE LAYOUT & EDITORIAL HEADER
+           ========================================================================== */
+        .article-wrapper {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 7.25rem 1.5rem 4rem;
+        }
+
+        .top-breadcrumbs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.55rem 1rem;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+        }
+
+        .back-pill:hover {
+            background: var(--pastel-lime);
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .meta-read-time {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            padding: 0.4rem 0.8rem;
+            background: var(--pastel-cream);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+        }
+
+        /* Main Neo-Brutalist Editorial Paper */
+        main.article-card {
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 3rem 3.25rem;
+        }
+
+        .article-header {
+            margin-bottom: 2.25rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px dashed rgba(24, 24, 27, 0.18);
+        }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .topic-pill {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            box-shadow: 2px 2px 0 var(--ink);
         }
 
         h1 {
-            font-size: 2.25rem;
-            color: var(--text-main);
-            margin-top: 0;
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.2vw, 3rem);
             font-weight: 600;
+            line-height: 1.15;
             letter-spacing: -0.025em;
-            line-height: 1.3;
+            color: var(--ink);
+            margin: 0 0 1.25rem;
         }
 
+        .highlight-pink {
+            display: inline-block;
+            position: relative;
+            padding: 0.02em 0.18em;
+            z-index: 1;
+        }
+
+        .highlight-pink::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            bottom: 0.08em;
+            top: 0.14em;
+            background: var(--pastel-pink);
+            z-index: -1;
+            transform: rotate(-0.5deg);
+            border-radius: 4px;
+        }
+
+        .author-strip {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .author-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pastel-lime);
+            border: 1.5px solid var(--ink);
+        }
+
+        /* ==========================================================================
+           4. ARTICLE TYPOGRAPHY, TABLES & LISTS
+           ========================================================================== */
         h2 {
-            font-size: 1.4rem;
-            color: var(--text-main);
-            margin-top: 2.5rem;
-            border-left: 3px solid var(--accent);
-            padding-left: 0.75rem;
-            font-weight: 500;
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+            font-weight: 600;
+            color: var(--ink);
+            margin: 2.5rem 0 1rem;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        h2::before {
+            content: "";
+            width: 10px;
+            height: 26px;
+            border-radius: 4px;
+            background: var(--pastel-lime);
+            border: 1.5px solid var(--ink);
+            flex-shrink: 0;
         }
 
         h4 {
-            font-size: 1.1rem;
-            color: var(--accent);
-            margin-top: 1.5rem;
-            font-weight: 500;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink);
+            display: inline-block;
+            background: var(--pastel-yellow);
+            border: 1.5px solid var(--ink);
+            border-radius: 8px;
+            padding: 0.3rem 0.75rem;
+            box-shadow: 2px 2px 0 var(--ink);
+            margin: 1.75rem 0 1rem;
         }
 
         p {
-            margin-bottom: 1.25rem;
-            font-size: 1rem;
-            color: var(--text-muted);
-            font-weight: 300;
+            margin: 0 0 1.25rem;
+            font-size: 1.02rem;
+            color: #27272A;
+            line-height: 1.78;
         }
 
         strong {
-            color: var(--text-main);
-            font-weight: 500;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .note-callout {
+            background: var(--pastel-cream);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0 1.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            line-height: 1.6;
+            color: var(--ink);
         }
 
         ul {
-            margin-bottom: 1.5rem;
-            padding-left: 1.5rem;
-            color: var(--text-muted);
+            margin: 0 0 1.6rem;
+            padding-left: 0;
+            list-style: none;
         }
 
-        li {
-            margin-bottom: 0.75rem;
-            font-weight: 300;
+        ul li {
+            position: relative;
+            padding-left: 1.65rem;
+            margin-bottom: 0.9rem;
+            font-size: 1rem;
+            color: #27272A;
+            line-height: 1.7;
+        }
+
+        ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.58rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            background: var(--pastel-pink);
+            border: 1.5px solid var(--ink);
         }
 
         hr {
             border: 0;
-            height: 1px;
-            background-color: var(--border-subtle);
-            margin: 2rem 0;
+            border-top: 2px dashed rgba(24, 24, 27, 0.16);
+            margin: 2.5rem 0;
+        }
+
+        /* Neo-Brutalist Responsive Comparison Table */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.75rem 0 2rem;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            background: var(--bg-card);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 2rem 0;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            min-width: 580px;
         }
 
-        th, td {
-            border: 1px solid var(--border-subtle);
-            padding: 1rem;
+        thead th {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            padding: 1rem 1.1rem;
             text-align: left;
+            border-bottom: var(--border-w) solid var(--ink);
+            border-right: 1.5px solid var(--ink);
+        }
+
+        thead th:last-child {
+            border-right: none;
+        }
+
+        thead th:nth-child(1) { background: var(--bg-paper); }
+        thead th:nth-child(2) { background: var(--pastel-yellow); }
+        thead th:nth-child(3) { background: var(--pastel-lime); }
+        thead th:nth-child(4) { background: var(--pastel-pink); }
+
+        tbody td {
+            padding: 1rem 1.1rem;
             vertical-align: top;
-            color: var(--text-muted);
-            font-weight: 300;
+            color: #27272A;
+            border-bottom: 1.5px solid rgba(24, 24, 27, 0.15);
+            border-right: 1.5px solid rgba(24, 24, 27, 0.15);
+            line-height: 1.6;
         }
 
-        th {
-            background-color: rgba(56, 189, 248, 0.05);
-            font-weight: 500;
-            color: var(--text-main);
+        tbody td:last-child {
+            border-right: none;
         }
 
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #FAF9F4;
+        }
+
+        /* Bottom Article CTA Banner */
+        .article-cta {
+            margin-top: 2.75rem;
+            background: var(--pastel-lavender);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .article-cta h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 0.35rem;
+        }
+
+        .article-cta p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--ink);
+            max-width: 460px;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 0.75rem 1.25rem;
+            background: var(--ink);
+            color: #FFFFFF;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring);
+        }
+
+        .btn-dark:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==========================================================================
+           5. FOOTER
+           ========================================================================== */
         footer {
-            text-align: center;
-            padding: 2.5rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-subtle);
-            background-color: var(--bg-base);
-            font-weight: 300;
+            max-width: 1120px;
+            margin: 2rem auto 0;
+            padding: 2rem 1.5rem 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-top: var(--border-w) solid var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-muted);
         }
 
+        /* ==========================================================================
+           6. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
         @media (max-width: 768px) {
-            main {
-                margin: 1rem;
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+            .article-wrapper {
+                padding: 6.25rem 1rem 3rem;
+            }
+            main.article-card {
+                padding: 1.75rem 1.35rem;
+                border-radius: 18px;
+                box-shadow: var(--shadow-md);
+            }
+            .article-cta {
                 padding: 1.5rem;
             }
-            h1 {
-                font-size: 1.75rem;
-            }
-            table {
-                display: block;
-                overflow-x: auto;
+            footer {
+                justify-content: center;
+                text-align: center;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="nav-bar">
-        <a href="articles.html" class="back-link">&larr; Back to Articles Hub</a>
+    <!-- ======================================================================
+         FLOATING NAVIGATION BAR
+         ====================================================================== -->
+    <div class="nav-shell" id="navShell">
+        <nav class="nav-bar" aria-label="Primary Navigation">
+            <a href="index.html" class="brand" aria-label="Pratyusha Pal Home">
+                <span class="brand-bot" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                        <line x1="20" y1="4" x2="20" y2="10" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="20" cy="4" r="2.8" fill="#FFB3E6" stroke="#18181B" stroke-width="1.8"/>
+                        <rect x="6" y="10" width="28" height="23" rx="8" fill="#CCF782" stroke="#18181B" stroke-width="2.2"/>
+                        <rect x="10.5" y="15" width="19" height="12.5" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <circle class="bot-eye-blink" cx="16.5" cy="20.5" r="2" fill="#18181B"/>
+                        <circle class="bot-eye-blink" cx="23.5" cy="20.5" r="2" fill="#18181B"/>
+                        <path d="M17.5 24.5C18.8 26 21.2 26 22.5 24.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>Pratyusha Pal</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#services" class="nav-link">Services</a>
+                <a href="articles.html" class="nav-link is-active">Writing</a>
+                <a href="index.html#projects" class="nav-link">Trial Tools</a>
+            </div>
+
+            <a href="index.html#contact" class="nav-cta">
+                Let's Connect &rarr;
+            </a>
+
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+
+            <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+        </nav>
+
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="index.html">Home &amp; Portfolio</a>
+            <a href="articles.html" style="background: var(--pastel-pink); border-color: var(--ink); font-weight: 600;">Articles Hub</a>
+            <a href="index.html#services">Services &amp; Frameworks</a>
+            <a href="index.html#projects">Trial Tools &amp; Atlas</a>
+            <a href="index.html#contact" style="background: var(--pastel-lime); border-color: var(--ink); font-weight: 600;">Let's Connect &rarr;</a>
+        </div>
     </div>
 
-    <main>
-        <h1>Differences Between SEO, AEO, and GEO — Current Trends in 2026</h1>
-        
-        <p>In 2026, brand visibility is no longer just about optimizing content for traditional Search Engine Results Pages (SERPs). As how people search has fundamentally transformed, discovery has expanded far beyond Google, Bing, or Edge. Today, users look for comprehensive answers directly through AI tools like ChatGPT, Gemini, Claude, and Copilot as AI becomes a daily pillar of research.</p>
+    <!-- ======================================================================
+         ARTICLE CONTENT
+         ====================================================================== -->
+    <div class="article-wrapper">
+        <div class="top-breadcrumbs">
+            <a href="articles.html" class="back-pill">&larr; Back to Articles Hub</a>
+            <span class="meta-read-time">Search Strategy &bull; 2026 Guide</span>
+        </div>
 
-        <p>As search behavior evolves, content optimization must keep pace. Succeeding today requires an integrated trifecta of SEO, GEO, and AEO—making your brand or content piece instantly accessible across every channel and positioning you as a credible, primary source above the competition.</p>
+        <main class="article-card">
+            <header class="article-header">
+                <div class="topic-pills">
+                    <span class="topic-pill" style="background: var(--pastel-yellow);">SEO</span>
+                    <span class="topic-pill" style="background: var(--pastel-lime);">GEO</span>
+                    <span class="topic-pill" style="background: var(--pastel-pink);">AEO</span>
+                    <span class="topic-pill" style="background: var(--pastel-sky);">2026 Trends</span>
+                </div>
 
-        <hr>
+                <h1>Differences Between <span class="highlight-pink">SEO, AEO, and GEO</span> — Current Trends in 2026</h1>
 
-        <!-- Quick Snapshot Section -->
-<h2>Quick Snapshot: Comparing SEO, GEO, and AEO</h2>
-<p style="color: var(--text-muted); font-size: 0.95rem; font-weight: 300; margin-bottom: 1.5rem;">
-    <em>Note:</em> Because GEO and AEO are emerging frameworks in 2026, the industry defines them by both the platform they appear on and the structure of the user's query.
-</p>
+                <div class="author-strip">
+                    <span class="author-dot" aria-hidden="true"></span>
+                    <span>By <strong>Pratyusha Pal</strong> &bull; Content Strategy &amp; Search Frameworks</span>
+                </div>
+            </header>
 
-<table>
-    <thead>
-        <tr>
-            <th>Description</th>
-            <th>SEO</th>
-            <th>GEO</th>
-            <th>AEO</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Full Form</strong></td>
-            <td>Search Engine Optimization</td>
-            <td>Generative Engine Optimization</td>
-            <td>Answer Engine Optimization</td>
-        </tr>
-        <tr>
-            <td><strong>How It Works</strong></td>
-            <td>Used for showing your content in traditional SERPs to achieve a higher organic ranking position.</td>
-            <td>Optimizes content to be pulled and cited by LLMs (ChatGPT, Gemini, Claude) within broader, conversational responses.</td>
-            <td>Optimizes structured content to win direct answers in AI Overviews, featured snippets, and voice search boxes.</td>
-        </tr>
-        <tr>
-            <td><strong>Why It Matters</strong></td>
-            <td>High credibility and standard ranking factors attract traditional organic search traffic.</td>
-            <td>Millions of users research brands in chat interfaces; being recommended by an LLM serves as a powerful validation.</td>
-            <td>AI overviews dominate the top of search pages; satisfying this intent wins the prominent "zero-click" featured answer block.</td>
-        </tr>
-    </tbody>
-</table>
+            <p>In 2026, brand visibility is no longer just about optimizing content for traditional Search Engine Results Pages (SERPs). As how people search has fundamentally transformed, discovery has expanded far beyond Google, Bing, or Edge. Today, users look for comprehensive answers directly through AI tools like ChatGPT, Gemini, Claude, and Copilot as AI becomes a daily pillar of research.</p>
 
-        <hr>
+            <p>As search behavior evolves, content optimization must keep pace. Succeeding today requires an integrated trifecta of SEO, GEO, and AEO—making your brand or content piece instantly accessible across every channel and positioning you as a credible, primary source above the competition.</p>
 
-        <h2>SEO: Beyond Keywords and Modern Optimization Approaches</h2>
+            <hr>
 
-        <p>SEO stands for Search Engine Optimization—the most traditional method of writing content to rank high in Search Engine Results Pages (SERPs) like Google, Bing, or Microsoft Edge. The era when SEO meant simple keyword placement is long gone. While keywords remain a crucial component we cannot take lightly, there is a much bigger picture to consider:</p>
+            <!-- Quick Snapshot Section -->
+            <h2>Quick Snapshot: Comparing SEO, GEO, and AEO</h2>
 
-        <ul>
-            <li><strong>Search Intent:</strong> Ranking is not just about search volume; understanding the intent behind the search is vital. Similar-looking keywords may have identical or varying search volumes, but the keyword whose intent aligns precisely with your topic has the best chance of reaching the right audience.</li>
-            <li><strong>Understanding Gaps:</strong> What people type versus what they actually find should be proportional; otherwise, initial impressions may be high, but the bounce rate will skyrocket. Using tools like Google Search Console helps identify where content gaps originate, track discovery and click-through rates, and minimize those gaps through continuous effort.</li>
-            <li><strong>Meaningful Backlinking:</strong> Developing meaningful backlinks from credible sources—such as industry-specific editorial firms, news outlets, or media coverage—boosts the E-E-A-T factor so readers can genuinely trust the content. Moving away from transactional "link-for-link" schemes toward establishing authentic relationship-driven backlinking strategies is essential for modern optimization.</li>
-        </ul>
+            <div class="note-callout">
+                <strong>Note:</strong> Because GEO and AEO are emerging frameworks in 2026, the industry defines them by both the platform they appear on and the structure of the user's query.
+            </div>
 
-        <p>Beyond these factors, creating genuine content, handling technical foundations (such as ensuring mobile-friendliness and seamless site speed), and maintaining appropriate internal linking help build a loyal, long-term readership once trust and credibility are firmly established.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>SEO</th>
+                            <th>GEO</th>
+                            <th>AEO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Full Form</strong></td>
+                            <td>Search Engine Optimization</td>
+                            <td>Generative Engine Optimization</td>
+                            <td>Answer Engine Optimization</td>
+                        </tr>
+                        <tr>
+                            <td><strong>How It Works</strong></td>
+                            <td>Used for showing your content in traditional SERPs to achieve a higher organic ranking position.</td>
+                            <td>Optimizes content to be pulled and cited by LLMs (ChatGPT, Gemini, Claude) within broader, conversational responses.</td>
+                            <td>Optimizes structured content to win direct answers in AI Overviews, featured snippets, and voice search boxes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Why It Matters</strong></td>
+                            <td>High credibility and standard ranking factors attract traditional organic search traffic.</td>
+                            <td>Millions of users research brands in chat interfaces; being recommended by an LLM serves as a powerful validation.</td>
+                            <td>AI overviews dominate the top of search pages; satisfying this intent wins the prominent "zero-click" featured answer block.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <hr>
+            <hr>
 
-        <h2>GEO: Is It Just a Trend?</h2>
+            <h2>SEO: Beyond Keywords and Modern Optimization Approaches</h2>
 
-        <p>Generative Engine Optimization (GEO) is no longer just a trend in 2026. Understanding your audience is half the struggle, but reaching them is the ultimate goal—and that is where GEO opens up entirely new pathways. While good SEO helps your content rank in traditional SERPs, if users search through conversational AI windows for products, recommendations, and brands and your content fails to appear there, you risk losing potential high-intent customers. While solid foundational SEO keeps you from falling behind, GEO requires a few additional considerations:</p>
+            <p>SEO stands for Search Engine Optimization—the most traditional method of writing content to rank high in Search Engine Results Pages (SERPs) like Google, Bing, or Microsoft Edge. The era when SEO meant simple keyword placement is long gone. While keywords remain a crucial component we cannot take lightly, there is a much bigger picture to consider:</p>
 
-        <ul>
-            <li><strong>Simple Language Matters:</strong> It really is that straightforward. Writing content in plain language that answers a real question is essential because the first rule of GEO is making your content machine-readable. Using clear phrasing, bullet points for effortless scanning, and proper H2/H3 headings targeted at specific user queries is the crucial first step.</li>
-            <li><strong>Less Design Means More Impact:</strong> Avoid heavily stylized or overly complex CSS-designed elements. Content built on clean, semantic HTML is vastly easier for AI scrapers and parsers to ingest. Keeping your content simple, direct, and tightly focused on the target audience increases your chances of being cited inside generative LLM conversations.</li>
-        </ul>
+            <ul>
+                <li><strong>Search Intent:</strong> Ranking is not just about search volume; understanding the intent behind the search is vital. Similar-looking keywords may have identical or varying search volumes, but the keyword whose intent aligns precisely with your topic has the best chance of reaching the right audience.</li>
+                <li><strong>Understanding Gaps:</strong> What people type versus what they actually find should be proportional; otherwise, initial impressions may be high, but the bounce rate will skyrocket. Using tools like Google Search Console helps identify where content gaps originate, track discovery and click-through rates, and minimize those gaps through continuous effort.</li>
+                <li><strong>Meaningful Backlinking:</strong> Developing meaningful backlinks from credible sources—such as industry-specific editorial firms, news outlets, or media coverage—boosts the E-E-A-T factor so readers can genuinely trust the content. Moving away from transactional "link-for-link" schemes toward establishing authentic relationship-driven backlinking strategies is essential for modern optimization.</li>
+            </ul>
 
-        <hr>
+            <p>Beyond these factors, creating genuine content, handling technical foundations (such as ensuring mobile-friendliness and seamless site speed), and maintaining appropriate internal linking help build a loyal, long-term readership once trust and credibility are firmly established.</p>
 
-        <h2>AEO vs. GEO: Are They the Same?</h2>
+            <hr>
 
-        <p>AEO stands for Answer Engine Optimization. People aren't only searching via traditional queries anymore; they are looking for comprehensive answers backed by clear sources. AI Overviews are now a major component of search engines. When they provide a summarized answer, they list sources that aren't necessarily ranking #1 in the traditional SERPs, giving brands another chance to reach audiences if their content uses the right structure and terminology.</p> 
+            <h2>GEO: Is It Just a Trend?</h2>
 
-        <p>But that leads to an important question: <em>Aren't AEO and GEO essentially the same thing?</em> After all, both deal with getting answers from LLMs or AI tools. A very thin, almost invisible line separates them, but the core distinction is this: GEO is primarily about getting cited by AI within a broader generative conversation, while AEO is about delivering a precise, direct answer with sources listed.</p>
+            <p>Generative Engine Optimization (GEO) is no longer just a trend in 2026. Understanding your audience is half the struggle, but reaching them is the ultimate goal—and that is where GEO opens up entirely new pathways. While good SEO helps your content rank in traditional SERPs, if users search through conversational AI windows for products, recommendations, and brands and your content fails to appear there, you risk losing potential high-intent customers. While solid foundational SEO keeps you from falling behind, GEO requires a few additional considerations:</p>
 
-        <p>Here is how a subtle shift in wording changes the angle:</p>
+            <ul>
+                <li><strong>Simple Language Matters:</strong> It really is that straightforward. Writing content in plain language that answers a real question is essential because the first rule of GEO is making your content machine-readable. Using clear phrasing, bullet points for effortless scanning, and proper H2/H3 headings targeted at specific user queries is the crucial first step.</li>
+                <li><strong>Less Design Means More Impact:</strong> Avoid heavily stylized or overly complex CSS-designed elements. Content built on clean, semantic HTML is vastly easier for AI scrapers and parsers to ingest. Keeping your content simple, direct, and tightly focused on the target audience increases your chances of being cited inside generative LLM conversations.</li>
+            </ul>
 
-        <ul>
-    <li><strong>GEO:</strong> "What are the best lipstick brands in India?" (Asking for a synthesized market overview, multi-brand breakdown, and conversational recommendations across chat engines).</li>
-    <li><strong>AEO:</strong> "Is [Brand Name] lipstick vegan?" or "What is the price of Ruby's Organics lipstick?" (Looking for a direct, definitive data point or snippet response inside a search engine's answer box).</li>
-</ul>
+            <hr>
 
-        <p>Not too much difference on the surface—just a slight change of angle in how the user prompts the engine, but it dictates how content must be structured to win the spot.</p>
+            <h2>AEO vs. GEO: Are They the Same?</h2>
 
-        <h4>Things to Consider for AEO:</h4>
-        <ul>
-            <li><strong>Multimodal Presence:</strong> AI tools not only scan text, but they can also read images, PDFs, and videos. If a single piece of content is present on the web in different formats, it increases its visibility across answers for diverse searches.</li>
-            <li><strong>Credibility Through Citation:</strong> If your content or brand is cited in multiple reputed editorial forums, news coverage, or community discussions (such as Reddit), your chances scale exponentially. Citations from reputable third-party sources signal that your material is trustworthy, making it far more likely to be suggested across answers.</li>
-            <li><strong>Specificity Matters:</strong> It is vital to be exceptionally specific about what you are writing. Because most AI overviews arrive in short snippets, content should be easily extractable for the query. Balancing precision with deep value is critical to winning the featured spot.</li>
-        </ul>
+            <p>AEO stands for Answer Engine Optimization. People aren't only searching via traditional queries anymore; they are looking for comprehensive answers backed by clear sources. AI Overviews are now a major component of search engines. When they provide a summarized answer, they list sources that aren't necessarily ranking #1 in the traditional SERPs, giving brands another chance to reach audiences if their content uses the right structure and terminology.</p>
 
-        <hr>
+            <p>But that leads to an important question: <em>Aren't AEO and GEO essentially the same thing?</em> After all, both deal with getting answers from LLMs or AI tools. A very thin, almost invisible line separates them, but the core distinction is this: GEO is primarily about getting cited by AI within a broader generative conversation, while AEO is about delivering a precise, direct answer with sources listed.</p>
 
-        <h2>Conclusion</h2>
+            <p>Here is how a subtle shift in wording changes the angle:</p>
 
-        <p>The traditional form of SEO is well-proven and has been practiced for over a decade. In contrast, GEO and AEO practices can feel unpredictable because of their recent emergence. However, modern intelligence platforms—such as Semrush’s AI Visibility and Prompt Tracking toolkits—give you precise visibility metrics to monitor how your content performs across these channels and pinpoint ways to improve.</p> 
+            <ul>
+                <li><strong>GEO:</strong> "What are the best lipstick brands in India?" (Asking for a synthesized market overview, multi-brand breakdown, and conversational recommendations across chat engines).</li>
+                <li><strong>AEO:</strong> "Is [Brand Name] lipstick vegan?" or "What is the price of Ruby's Organics lipstick?" (Looking for a direct, definitive data point or snippet response inside a search engine's answer box).</li>
+            </ul>
 
-        <p>Ultimately, SEO, GEO, and AEO are not separate disciplines; they are extensions and modifications of best practices adapting to a changing technical landscape. The core requirement remains unchanged: delivering useful, specific content that serves the user's intent in a better, more personalized way.</p>
+            <p>Not too much difference on the surface—just a slight change of angle in how the user prompts the engine, but it dictates how content must be structured to win the spot.</p>
 
-    </main>
+            <h4>Things to Consider for AEO:</h4>
+            <ul>
+                <li><strong>Multimodal Presence:</strong> AI tools not only scan text, but they can also read images, PDFs, and videos. If a single piece of content is present on the web in different formats, it increases its visibility across answers for diverse searches.</li>
+                <li><strong>Credibility Through Citation:</strong> If your content or brand is cited in multiple reputed editorial forums, news coverage, or community discussions (such as Reddit), your chances scale exponentially. Citations from reputable third-party sources signal that your material is trustworthy, making it far more likely to be suggested across answers.</li>
+                <li><strong>Specificity Matters:</strong> It is vital to be exceptionally specific about what you are writing. Because most AI overviews arrive in short snippets, content should be easily extractable for the query. Balancing precision with deep value is critical to winning the featured spot.</li>
+            </ul>
 
+            <hr>
+
+            <h2>Conclusion</h2>
+
+            <p>The traditional form of SEO is well-proven and has been practiced for over a decade. In contrast, GEO and AEO practices can feel unpredictable because of their recent emergence. However, modern intelligence platforms—such as Semrush’s AI Visibility and Prompt Tracking toolkits—give you precise visibility metrics to monitor how your content performs across these channels and pinpoint ways to improve.</p>
+
+            <p>Ultimately, SEO, GEO, and AEO are not separate disciplines; they are extensions and modifications of best practices adapting to a changing technical landscape. The core requirement remains unchanged: delivering useful, specific content that serves the user's intent in a better, more personalized way.</p>
+
+            <!-- Editorial CTA Strip -->
+            <div class="article-cta">
+                <div>
+                    <h3>Ready to future-proof your search strategy?</h3>
+                    <p>Let's architect an integrated SEO, AEO, and GEO content framework built for 2026 discovery.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="index.html#contact" class="btn-dark">Work With Pratyusha &rarr;</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
     <footer>
-        <p>&copy; 2026 Pratyusha Pal. All rights reserved.</p>
+        <span>&copy; 2026 Pratyusha Pal. All rights reserved.</span>
+        <span>Content Strategy &amp; Operational Management</span>
     </footer>
 
+    <!-- ======================================================================
+         SCROLL PROGRESS & MOBILE NAV SCRIPT
+         ====================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+            try {
+                const navShell = document.getElementById('navShell');
+                const navProgress = document.getElementById('navProgress');
+                const mobileToggle = document.getElementById('mobileToggle');
+                const mobileDrawer = document.getElementById('mobileDrawer');
+
+                function onScroll() {
+                    const scrollY = window.scrollY || window.pageYOffset;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+
+                    if (navShell) navShell.classList.toggle('is-scrolled', scrollY > 32);
+                    if (navProgress) navProgress.style.width = `${progress}%`;
+                }
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+
+                if (mobileToggle && mobileDrawer) {
+                    mobileToggle.addEventListener('click', () => {
+                        const isOpen = mobileDrawer.classList.toggle('is-open');
+                        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+                    });
+                }
+            } catch (err) {
+                console.error('Article navigation script error:', err);
+            }
+        })();
+    </script>
 </body>
 </html>
