@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Atlas — By Pratyusha Pal</title>
+
+  <!-- Typography: Playfair Display (Editorial Serif), IBM Plex Mono (Brutalist UI/Labels), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              paper: '#FAF9F5',
+              ink: '#18181B',
+              lime: '#C6F67A',
+              pink: '#FFA6DF',
+              yellow: '#FDE047',
+              sky: '#BAE6FD',
+              lavender: '#D8B4FE',
+              cream: '#FFFDF0',
+              mint: '#ECFDF5',
+              lilac: '#F5F3FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 for the interactive 3D Illustrated Editorial Globe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* Warm Cream Graph-Paper Background matching Pratyusha Pal's Brand */
+    html, body {
+      background-color: #FAF9F5;
+      color: #18181B;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.055) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Neo-Brutalist Surfaces & Hard Offset Shadows */
+    .neo-box {
+      background-color: #FFFFFF;
+      border: 2px solid #18181B;
+      box-shadow: 5px 5px 0px #18181B;
+    }
+
+    .neo-box-sm {
+      border: 2px solid #18181B;
+      box-shadow: 3px 3px 0px #18181B;
+    }
+
+    .neo-card {
+      border: 2px solid #18181B;
+      box-shadow: 5px 5px 0px #18181B;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .neo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #18181B;
+    }
+
+    .neo-btn {
+      border: 2px solid #18181B;
+      box-shadow: 3px 3px 0px #18181B;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px #18181B;
+    }
+
+    .neo-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1.5px 1.5px 0px #18181B;
+    }
+
+    /* Signature Pink Highlighter Sweep */
+    .pink-highlight {
+      background-color: #FFA6DF;
+      padding: 0.05em 0.32em;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Illustrated Globe Stage Studio Backdrop */
+    .globe-stage-bg {
+      background:
+        radial-gradient(circle at 50% 48%, #FFFFFF 0%, #EEF7FF 58%, #E0F2FE 100%);
+    }
+
+    #globe-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #globe-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 9999px;
+      border: 1px solid #18181B;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A1A1AA;
+    }
+
+    /* Gentle float for the AI buddy */
+    @keyframes buddyBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .buddy-float {
+      animation: buddyBob 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#FFA6DF] selection:text-[#18181B]">
+
+  <!-- =====================================================================
+       FLOATING PILL NAVIGATION BAR (PRATYUSHA PAL BRAND STYLE)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 pt-3 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="bg-white border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] rounded-full px-3 sm:px-5 h-15 sm:h-16 flex items-center justify-between gap-3">
+        <!-- Brand Identity with Cute Lime Robot Mascot -->
+        <button id="brand-home-btn" class="flex items-center gap-2.5 text-left group focus:outline-none py-1.5">
+          <!-- Custom Inline SVG: Lime Robot Mascot -->
+          <svg class="w-9 h-9 shrink-0 transition-transform group-hover:-rotate-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Antenna -->
+            <line x1="20" y1="6" x2="20" y2="12" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="5" r="2.8" fill="#FFA6DF" stroke="#18181B" stroke-width="2"/>
+            <!-- Ears -->
+            <rect x="3" y="18" width="4" height="8" rx="2" fill="#FDE047" stroke="#18181B" stroke-width="2"/>
+            <rect x="33" y="18" width="4" height="8" rx="2" fill="#FDE047" stroke="#18181B" stroke-width="2"/>
+            <!-- Head -->
+            <rect x="7" y="11" width="26" height="22" rx="7" fill="#C6F67A" stroke="#18181B" stroke-width="2.2"/>
+            <!-- Screen Face -->
+            <rect x="11" y="15" width="18" height="14" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+            <!-- Eyes & Smile -->
+            <circle cx="16.2" cy="20.5" r="1.7" fill="#18181B"/>
+            <circle cx="23.8" cy="20.5" r="1.7" fill="#18181B"/>
+            <path d="M16.5 24.5C17.6 25.9 22.4 25.9 23.5 24.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="font-sans text-sm sm:text-base font-bold tracking-tight text-[#18181B] leading-tight flex items-center gap-1.5">
+              <span>Marketing Atlas</span>
+            </div>
+            <div class="font-mono text-[10px] text-zinc-500 leading-none mt-0.5 hidden sm:block">
+              by Pratyusha Pal
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+          <button data-nav="globe" class="nav-btn px-3.5 py-1.5 rounded-full font-mono text-xs font-medium transition">
+            Explore Globe
+          </button>
+          <button data-nav="timeline" class="nav-btn px-3.5 py-1.5 rounded-full font-mono text-xs font-medium transition">
+            Country Timeline
+          </button>
+          <button data-nav="library" class="nav-btn px-3.5 py-1.5 rounded-full font-mono text-xs font-medium transition">
+            Campaign Library
+          </button>
+          <button data-nav="about" class="nav-btn px-3.5 py-1.5 rounded-full font-mono text-xs font-medium transition">
+            About the Atlas
+          </button>
+        </nav>
+
+        <!-- Right Lime Active-Country Pill, Back to Portfolio & Mobile Hamburger -->
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-[#FFFDF0] neo-btn font-mono text-xs font-semibold text-[#18181B]">
+            <span aria-hidden="true">&larr;</span>
+            <span>Portfolio</span>
+          </a>
+
+          <button id="nav-active-country-pill" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C6F67A] neo-btn font-mono text-xs font-semibold text-[#18181B]">
+            <span class="w-2 h-2 rounded-full bg-[#18181B]"></span>
+            <span id="nav-active-country-label">United Kingdom</span>
+          </button>
+
+          <button id="mobile-menu-toggle" class="md:hidden w-10 h-10 rounded-xl bg-white neo-btn flex items-center justify-center text-[#18181B]" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden md:hidden mt-2.5 p-3 rounded-2xl bg-white neo-box">
+        <div class="grid grid-cols-2 gap-2">
+          <button data-nav="globe" class="nav-btn-mobile px-3 py-2.5 rounded-xl font-mono text-xs font-semibold text-left transition">
+            Explore Globe
+          </button>
+          <button data-nav="timeline" class="nav-btn-mobile px-3 py-2.5 rounded-xl font-mono text-xs font-semibold text-left transition">
+            Country Timeline
+          </button>
+          <button data-nav="library" class="nav-btn-mobile px-3 py-2.5 rounded-xl font-mono text-xs font-semibold text-left transition">
+            Campaign Library
+          </button>
+          <button data-nav="about" class="nav-btn-mobile px-3 py-2.5 rounded-xl font-mono text-xs font-semibold text-left transition">
+            About the Atlas
+          </button>
+          <a href="index.html" class="col-span-2 mt-1 px-3 py-2.5 rounded-xl bg-[#C6F67A] border-2 border-[#18181B] font-mono text-xs font-bold text-[#18181B] text-center">
+            &larr; Back to Pratyusha Pal's Portfolio
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN APPLICATION CONTAINER
+       ===================================================================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ===================================================================
+         VIEW 1: EXPLORE GLOBE (EDITORIAL HERO + 3D GLOBE + SIDE INSPECTOR)
+         =================================================================== -->
+    <section id="view-globe" class="app-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+
+        <!-- Editorial Centered-to-Split Hero Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <!-- Signature Perched-Robot Pill Badge -->
+            <div class="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] font-mono text-xs font-medium text-[#18181B] mb-4 mt-2">
+              <!-- Mini Perched Blue Robot -->
+              <svg class="w-7 h-7 absolute -top-5 left-3" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <line x1="18" y1="4" x2="18" y2="10" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="4" r="2.5" fill="#FDE047" stroke="#18181B" stroke-width="1.8"/>
+                <rect x="6" y="10" width="24" height="19" rx="6" fill="#BAE6FD" stroke="#18181B" stroke-width="2"/>
+                <rect x="10" y="14" width="16" height="11" rx="3" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                <circle cx="14.5" cy="18.8" r="1.4" fill="#18181B"/>
+                <circle cx="21.5" cy="18.8" r="1.4" fill="#18181B"/>
+                <path d="M15 22.2C16 23.3 20 23.3 21 22.2" stroke="#18181B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] border border-[#18181B]"></span>
+              <span>Global Marketing Inspiration &amp; Research Atlas</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#18181B] tracking-tight leading-[1.1]">
+              Trace how marketing evolved <span class="pink-highlight">across borders.</span>
+            </h1>
+
+            <p class="font-mono text-zinc-600 text-xs sm:text-sm mt-4 leading-relaxed max-w-xl">
+              Curated by Pratyusha Pal &mdash; rotate the interactive 3D globe, click any pink archive pin, or search by country to study verified marketing histories &amp; notable campaigns.
+            </p>
+          </div>
+
+          <!-- Neo-Brutalist Country Search Box -->
+          <div class="w-full lg:w-80 relative">
+            <label for="globe-country-search" class="block font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-500 mb-1.5">
+              Quick Country Lookup
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#18181B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="globe-country-search"
+                type="text"
+                autocomplete="off"
+                placeholder="Search UK, India, Japan..."
+                class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] font-mono text-xs sm:text-sm text-[#18181B] placeholder-zinc-400 focus:outline-none focus:bg-[#FFFDF0] transition"
+              />
+            </div>
+            <!-- Live Search Dropdown -->
+            <div id="globe-search-results" class="hidden absolute left-0 right-0 mt-2 rounded-2xl bg-white border-2 border-[#18181B] shadow-[5px_5px_0px_#18181B] overflow-hidden z-30"></div>
+          </div>
+        </div>
+
+        <!-- Main Interactive Globe Stage + Side Country Inspector -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- 3D Globe Canvas Card -->
+          <div class="lg:col-span-8 relative rounded-3xl neo-box overflow-hidden min-h-[430px] sm:min-h-[520px] lg:min-h-[580px] flex flex-col">
+            <!-- Top Overlay Legend & Controls -->
+            <div class="absolute top-4 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-[11px] font-semibold text-[#18181B]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF4D9E] border border-[#18181B]"></span>
+                  Verified Archive
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-[11px] font-semibold text-[#18181B]">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FDE047] border border-[#18181B]"></span>
+                  Research Pending
+                </span>
+              </div>
+
+              <!-- Zoom & Reset Controls -->
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                <button id="globe-zoom-in" title="Zoom In" class="w-9 h-9 rounded-xl bg-white neo-btn text-[#18181B] hover:bg-[#C6F67A] flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 6v12M6 12h12"/></svg>
+                </button>
+                <button id="globe-zoom-out" title="Zoom Out" class="w-9 h-9 rounded-xl bg-white neo-btn text-[#18181B] hover:bg-[#C6F67A] flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 12h12"/></svg>
+                </button>
+                <button id="globe-reset-btn" title="Reset View & Auto-Rotate" class="px-3 h-9 rounded-xl bg-white neo-btn font-mono text-xs font-semibold text-[#18181B] hover:bg-[#FDE047]">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D WebGL Canvas Container -->
+            <div id="globe-container" class="globe-stage-bg relative flex-1 w-full h-full min-h-[430px] sm:min-h-[520px]">
+              <canvas id="globe-canvas"></canvas>
+
+              <!-- Floating Neo-Brutalist Hover Tooltip -->
+              <div id="globe-tooltip" class="hidden pointer-events-none absolute z-20 px-3 py-2 rounded-xl bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] text-xs">
+                <div id="tooltip-country" class="font-serif font-bold text-[#18181B] text-sm"></div>
+                <div id="tooltip-meta" class="font-mono text-[10px] text-zinc-600 mt-0.5"></div>
+              </div>
+            </div>
+
+            <!-- Bottom Quick-Select Country Strip -->
+            <div class="relative z-10 px-4 py-3 bg-[#FFFDF0] border-t-2 border-[#18181B] flex items-center gap-2 overflow-x-auto">
+              <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-600 shrink-0 mr-1">Jump to:</span>
+              <div id="globe-quick-pills" class="flex items-center gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Selected Country Dossier Preview Card -->
+          <aside class="lg:col-span-4 rounded-3xl bg-[#FFFDF0] neo-box p-5 sm:p-6 flex flex-col justify-between">
+            <div id="globe-side-panel">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <div class="mt-6 pt-5 border-t-2 border-dashed border-zinc-300 space-y-2.5">
+              <button id="open-country-explorer-btn" class="w-full py-3.5 px-4 rounded-2xl bg-[#18181B] hover:bg-zinc-800 text-white neo-btn font-mono font-semibold text-xs sm:text-sm flex items-center justify-center gap-2">
+                <span>Open Country Exploration</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <p class="font-mono text-[10px] text-zinc-500 text-center">
+                Drag to spin &bull; Scroll/pinch to zoom &bull; Click any pin
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: COUNTRY EXPLORATION (HISTORY TIMELINE + CAMPAIGN DISCOVERY)
+         =================================================================== -->
+    <section id="view-country" class="app-view hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Top Action Bar: Return to Globe + Country Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <button id="return-to-globe-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white neo-btn font-mono text-xs font-semibold text-[#18181B] hover:bg-[#C6F67A] w-fit">
+            <span>&larr;</span>
+            <span>Return to 3D Globe</span>
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <label for="country-switcher-select" class="font-mono text-xs uppercase tracking-wider font-semibold text-zinc-600">Switch Country:</label>
+            <select id="country-switcher-select" class="px-4 py-2.5 rounded-xl bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] font-mono text-xs font-semibold text-[#18181B] focus:outline-none focus:bg-[#FFFDF0]">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Country Hero Banner -->
+        <div id="country-hero-card" class="rounded-3xl bg-white neo-box p-6 sm:p-8 mb-8 relative overflow-hidden">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Section Navigation Tabs (History vs Campaigns) -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-8 pb-4 border-b-2 border-[#18181B]/15">
+          <button id="tab-btn-both" class="country-subtab px-4 py-2 rounded-full font-mono text-xs font-semibold transition">
+            Full Country Dossier
+          </button>
+          <button id="tab-btn-history" class="country-subtab px-4 py-2 rounded-full font-mono text-xs font-semibold transition">
+            01 / History of Marketing
+          </button>
+          <button id="tab-btn-campaigns" class="country-subtab px-4 py-2 rounded-full font-mono text-xs font-semibold transition">
+            02 / Notable Campaigns
+          </button>
+        </div>
+
+        <!-- SECTION A: HISTORY OF MARKETING -->
+        <div id="country-section-history" class="mb-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg bg-[#FDE047] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B] mb-2">
+                01. History of Marketing
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+                Chronological Evolution
+              </h2>
+              <p class="font-mono text-xs text-zinc-600 mt-1">
+                Advertising formats, media milestones, and cultural shifts over time.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-[11px] font-semibold">
+              <span class="px-3 py-1 rounded-full bg-[#C6F67A] border-2 border-[#18181B] text-[#18181B]">Verified Fact</span>
+              <span class="px-3 py-1 rounded-full bg-[#D8B4FE] border-2 border-[#18181B] text-[#18181B]">Editorial Context</span>
+            </div>
+          </div>
+
+          <!-- Vertical Timeline Container -->
+          <div id="country-timeline-list" class="relative pl-6 sm:pl-9 border-l-[3px] border-[#18181B] space-y-6">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- SECTION B: MARKETING CAMPAIGN DISCOVERY -->
+        <div id="country-section-campaigns">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-lg bg-[#FFA6DF] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B] mb-2">
+                02. Campaign Discovery
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+                Notable Campaigns Worth Exploring
+              </h2>
+              <p class="font-mono text-xs text-zinc-600 mt-1">
+                Curated for creative strategy, cultural resonance &amp; documented effectiveness.
+              </p>
+            </div>
+
+            <!-- Recency Filter for Country Campaigns -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="country-filter-all-recent" class="px-4 py-2 rounded-full font-mono text-xs font-semibold neo-btn">
+                Last 3&ndash;6 Years
+              </button>
+              <button id="country-filter-12m" class="px-4 py-2 rounded-full font-mono text-xs font-semibold neo-btn">
+                Last 12 Months (2025&ndash;2026)
+              </button>
+            </div>
+          </div>
+
+          <!-- Campaign Cards Grid -->
+          <div id="country-campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: GLOBAL CAMPAIGN LIBRARY
+         =================================================================== -->
+    <section id="view-library" class="app-view hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-[#BAE6FD] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B] mb-2">
+              Global Archive
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#18181B]">
+              Campaign <span class="pink-highlight">Library</span>
+            </h1>
+            <p class="font-mono text-xs sm:text-sm text-zinc-600 mt-2 max-w-2xl">
+              Filter notable campaigns across countries, years, and industries. Click any card to inspect its verified case study &amp; sources.
+            </p>
+          </div>
+          <button id="library-back-globe" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white neo-btn font-mono text-xs font-semibold text-[#18181B] hover:bg-[#C6F67A] w-fit">
+            <span>&larr;</span>
+            <span>Explore Globe</span>
+          </button>
+        </div>
+
+        <!-- Neo-Brutalist Filter Controls Bar -->
+        <div class="rounded-3xl bg-[#FFFDF0] neo-box p-5 mb-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <!-- Keyword Search -->
+            <div class="lg:col-span-2">
+              <label for="lib-search" class="block font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-600 mb-1.5">Search</label>
+              <input id="lib-search" type="text" placeholder="Brand, campaign, agency, channel..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#18181B] font-mono text-xs text-[#18181B] placeholder-zinc-400 focus:outline-none focus:bg-[#ECFDF5]" />
+            </div>
+
+            <!-- Country Filter -->
+            <div>
+              <label for="lib-country" class="block font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-600 mb-1.5">Country</label>
+              <select id="lib-country" class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#18181B] font-mono text-xs font-medium text-[#18181B] focus:outline-none">
+                <option value="all">All Countries</option>
+              </select>
+            </div>
+
+            <!-- Industry Filter -->
+            <div>
+              <label for="lib-industry" class="block font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-600 mb-1.5">Industry</label>
+              <select id="lib-industry" class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#18181B] font-mono text-xs font-medium text-[#18181B] focus:outline-none">
+                <option value="all">All Industries</option>
+              </select>
+            </div>
+
+            <!-- Year / Recency Filter -->
+            <div>
+              <label for="lib-year" class="block font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-600 mb-1.5">Timeframe</label>
+              <select id="lib-year" class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#18181B] font-mono text-xs font-medium text-[#18181B] focus:outline-none">
+                <option value="all">All Years (3&ndash;6 Yrs)</option>
+                <option value="last12">Last 12 Months (2025&ndash;2026)</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mt-4 pt-3 border-t-2 border-dashed border-zinc-300 font-mono text-xs text-zinc-600">
+            <span id="lib-result-count">Showing 0 campaigns</span>
+            <button id="lib-reset-filters" class="px-3 py-1 rounded-full bg-white border-2 border-[#18181B] font-semibold text-[#18181B] hover:bg-[#FFA6DF] transition">
+              Reset filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Library Results Grid -->
+        <div id="library-campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: ABOUT THE ATLAS (METHODOLOGY & ARCHITECTURE)
+         =================================================================== -->
+    <section id="view-about" class="app-view hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="mb-8">
+          <span class="inline-block px-3 py-1 rounded-lg bg-[#D8B4FE] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B] mb-3">
+            Editorial Charter &amp; Methodology
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#18181B]">
+            About <span class="pink-highlight">Marketing Atlas</span>
+          </h1>
+          <p class="font-mono text-xs sm:text-sm text-zinc-700 mt-4 leading-relaxed">
+            Built as part of Pratyusha Pal’s interactive strategy &amp; research tools, Marketing Atlas is a digital museum designed for marketers, students, content strategists, and creative teams to explore how marketing evolved within specific cultural contexts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="rounded-3xl bg-[#FFFDF0] neo-box p-6">
+            <div class="inline-block px-3 py-1 rounded-lg bg-[#C6F67A] border-2 border-[#18181B] font-mono text-xs font-bold mb-4">
+              01 / VERIFICATION
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-[#18181B] mb-2">Verified Facts vs. Editorial Context</h2>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              Every historical milestone and campaign entry separates documented facts (dates, agencies, award jury citations, and published metrics) from editorial interpretation. Where independent reporting diverges from award-entry claims, both perspectives are noted transparently.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-[#F5F3FF] neo-box p-6">
+            <div class="inline-block px-3 py-1 rounded-lg bg-[#FFA6DF] border-2 border-[#18181B] font-mono text-xs font-bold mb-4">
+              02 / CURATION
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-[#18181B] mb-2">Why "Notable" Instead of "The Best"</h2>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              Creative effectiveness cannot be reduced to an arbitrary leaderboard. Campaigns in Marketing Atlas are curated as <em>Notable Campaigns Worth Exploring</em> based on verifiable industry recognition (IPA Effectiveness Awards, Cannes Lions), strategic clarity, and cultural relevance.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white neo-box p-6 sm:p-8 mb-8">
+          <div class="inline-block px-3 py-1 rounded-lg bg-[#FDE047] border-2 border-[#18181B] font-mono text-xs font-bold mb-3">
+            03 / CURRENT ARCHIVE COVERAGE
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-[#18181B] mb-3">Verified Dossiers &amp; Modular Roadmap</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed mb-4">
+            This working prototype includes deeply researched, source-linked dossiers for three countries &mdash; <strong class="text-[#18181B]">United Kingdom</strong> (flagship entry), <strong class="text-[#18181B]">India</strong>, and <strong class="text-[#18181B]">Japan</strong> &mdash; each featuring chronological marketing histories and three verified campaigns spanning 2022&ndash;2026.
+          </p>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Additional countries pinned on the 3D globe (<strong class="text-[#18181B]">United States, Brazil, Germany, and Nigeria</strong>) are transparently marked as <em>Research Pending</em>. Rather than inventing placeholder statistics or unverified agencies, these entries demonstrate the modular data schema ready for future verified research.
+          </p>
+        </div>
+
+        <div class="flex justify-center">
+          <button id="about-explore-btn" class="px-6 py-3.5 rounded-2xl bg-[#18181B] hover:bg-zinc-800 text-white neo-btn font-mono font-semibold text-xs sm:text-sm">
+            Return to Interactive Globe &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       CAMPAIGN CASE STUDY MODAL
+       ===================================================================== -->
+  <div id="campaign-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#18181B]/65 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-campaign-title">
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border-2 border-[#18181B] shadow-[8px_8px_0px_#18181B] p-6 sm:p-8 my-auto">
+      <button id="close-modal-btn" class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-[#FFFDF0] neo-btn text-[#18181B] hover:bg-[#FFA6DF] flex items-center justify-center" aria-label="Close case study">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="campaign-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING AI BUDDY WIDGET (SIGNATURE PRATYUSHA PAL BRAND ELEMENT)
+       ===================================================================== -->
+  <div id="atlas-buddy-widget" class="fixed bottom-4 right-4 z-40 flex items-end gap-2.5 max-w-[300px] sm:max-w-[340px]">
+    <!-- Speech Bubble -->
+    <div id="buddy-bubble" class="relative bg-[#FFFDF0] border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] rounded-2xl p-3.5 pr-8 font-mono text-[11px] leading-relaxed text-[#18181B]">
+      <button id="buddy-close-btn" class="absolute top-2 right-2 w-5 h-5 rounded-md hover:bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold" aria-label="Dismiss tip">
+        &times;
+      </button>
+      <span id="buddy-message">Hi! I'm Pratyusha's Atlas buddy&mdash;spin the globe or click any pink pin to explore!</span>
+    </div>
+
+    <!-- Clickable Cute Sky-Blue Robot Mascot -->
+    <button id="buddy-toggle-btn" class="buddy-float shrink-0 w-13 h-13 focus:outline-none group" title="Toggle Atlas Buddy Tip" aria-label="Atlas Buddy">
+      <svg class="w-13 h-13 drop-shadow-[2px_2px_0px_#18181B]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Antenna -->
+        <line x1="24" y1="6" x2="24" y2="13" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="24" cy="5.5" r="3" fill="#FFA6DF" stroke="#18181B" stroke-width="2"/>
+        <!-- Ears -->
+        <rect x="4" y="20" width="5" height="9" rx="2.5" fill="#FDE047" stroke="#18181B" stroke-width="2.2"/>
+        <rect x="39" y="20" width="5" height="9" rx="2.5" fill="#FDE047" stroke="#18181B" stroke-width="2.2"/>
+        <!-- Body/Head -->
+        <rect x="9" y="12" width="30" height="25" rx="8" fill="#BAE6FD" stroke="#18181B" stroke-width="2.4"/>
+        <!-- Face Screen -->
+        <rect x="13.5" y="16.5" width="21" height="16" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+        <!-- Cute Cheeks -->
+        <circle cx="17" cy="26.5" r="1.6" fill="#FFA6DF"/>
+        <circle cx="31" cy="26.5" r="1.6" fill="#FFA6DF"/>
+        <!-- Eyes & Smile -->
+        <circle cx="19.5" cy="23" r="1.8" fill="#18181B"/>
+        <circle cx="28.5" cy="23" r="1.8" fill="#18181B"/>
+        <path d="M20.5 27.2C21.8 28.8 26.2 28.8 27.5 27.2" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Little Feet -->
+        <path d="M17 37V41.5C17 42.5 19.5 42.5 19.5 41.5V37" fill="#18181B" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28.5 37V41.5C28.5 42.5 31 42.5 31 41.5V37" fill="#18181B" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t-2 border-[#18181B] bg-white mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-zinc-600">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#C6F67A] border-2 border-[#18181B] font-bold text-[#18181B]">Marketing Atlas</span>
+        <span>&mdash; Curated by <a href="index.html" class="font-bold text-[#18181B] underline decoration-[#FFA6DF] decoration-2 underline-offset-4 hover:bg-[#FFA6DF]/40 px-0.5 rounded">Pratyusha Pal</a></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>Verified records cite external sources</span>
+        <span>&bull;</span>
+        <span>Interactive Atlas v1.1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION DATA & LOGIC (MODULAR SINGLE-FILE ARCHITECTURE)
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. MODULAR ATLAS DATASET
+     * Verified countries (United Kingdom, India, Japan) contain documented
+     * historical milestones, real agencies, real award/effectiveness citations,
+     * and clickable external reference URLs.
+     * Unresearched countries (USA, Brazil, Germany, Nigeria) are explicitly
+     * marked `status: 'pending'` with zero fabricated claims.
+     * =========================================================================
+     */
+    const ATLAS_DATA = [
+      {
+        id: 'uk',
+        name: 'United Kingdom',
+        region: 'Europe',
+        lat: 54.0,
+        lon: -2.0,
+        status: 'verified',
+        tagline: 'From Fleet Street print and Victorian posters to IPA-measured brand effectiveness.',
+        summary: 'The United Kingdom has one of the longest continuously documented advertising traditions in the world, shaped by early print newspapers, the 1955 launch of commercial television (ITV), and a modern culture of long-term effectiveness research led by the Institute of Practitioners in Advertising (IPA).',
+        keyStats: {
+          earliestRecord: '1650s (English newsbooks)',
+          mediaMilestone: '1955 (First UK TV ad)',
+          campaignsIndexed: 3
+        },
+        history: [
+          {
+            period: '1650s – 1790s',
+            era: 'Early Print & Coffeehouse Broadsheets',
+            title: 'Classified Notices in Newsbooks and Early Newspapers',
+            verifiedFact: 'Printed advertisements appeared in English newsbooks by the mid-17th century—promoting books, medicines, tea, and coffeehouses—and expanded rapidly after the launch of The Daily Courant (1702) and The Times (1785).',
+            editorialContext: 'Early British marketing relied on dense typographic copy rather than illustration, establishing an editorial tradition of persuasive writing.',
+            formats: ['Newsbooks', 'Handbills', 'Trade Cards', 'Classifieds'],
+            sources: [
+              { label: 'History of Advertising Trust (HAT)', url: 'https://www.hatads.org.uk/' },
+              { label: 'British Library — News & Advertising', url: 'https://www.bl.uk/' }
+            ]
+          },
+          {
+            period: '1850s – 1914',
+            era: 'Industrialization & Victorian Brand Packaging',
+            title: 'Chromolithography, Street Hoardings, and Branded Soap',
+            verifiedFact: 'The repeal of the UK Advertisement Duty in 1853 and advances in colour chromolithography enabled mass-produced posters and branded packaging. Pears Soap famously acquired Sir John Everett Millais’s painting "Bubbles" (1886) for print advertising.',
+            editorialContext: 'This era shifted marketing from unbranded commodities to recognizable household trademarks backed by visual art.',
+            formats: ['Colour Posters', 'Enamel Signs', 'Branded Packaging', 'Magazine Press'],
+            sources: [
+              { label: 'History of Advertising Trust — Archive', url: 'https://www.hatads.org.uk/' },
+              { label: 'Britannica — History of Advertising', url: 'https://www.britannica.com/money/advertising' }
+            ]
+          },
+          {
+            period: '1955 – 1979',
+            era: 'Commercial Television & The Agency Boom',
+            title: 'ITV Launches Commercial Broadcasting in Britain',
+            verifiedFact: 'On 22 September 1955, Gibbs SR toothpaste aired the first commercial on Britain’s new Independent Television (ITV) network, transforming national reach overnight. The Advertising Standards Authority (ASA) was established in 1962 to self-regulate UK ads.',
+            editorialContext: 'Television turned British advertising into shared national entertainment, giving rise to witty storytelling and iconic jingles.',
+            formats: ['30-Second TV Spots', 'Cinema Ads', 'National Press', 'Self-Regulation (ASA)'],
+            sources: [
+              { label: 'ASA — Our History (1962)', url: 'https://www.asa.org.uk/about-asa-and-cap/our-history.html' },
+              { label: 'History of Advertising Trust', url: 'https://www.hatads.org.uk/' }
+            ]
+          },
+          {
+            period: '1980s – 1990s',
+            era: 'Account Planning & Creative Effectiveness',
+            title: 'London’s Planning Discipline and the IPA Effectiveness Awards',
+            verifiedFact: 'In 1980, the Institute of Practitioners in Advertising (IPA) launched the IPA Effectiveness Awards, pioneering rigorous econometric proof of advertising’s commercial return alongside creative craft.',
+            editorialContext: 'British agencies became globally influential for pairing dry humour and emotional storytelling with disciplined strategic planning.',
+            formats: ['Account Planning', 'Cinema & TV Epics', 'Direct Mail', 'Outdoor 48-Sheets'],
+            sources: [
+              { label: 'IPA — Effectiveness Awards', url: 'https://ipa.co.uk/awards-events/effectiveness-awards' }
+            ]
+          },
+          {
+            period: '2000s – Present (2026)',
+            era: 'Digital Acceleration, Retail Media & Long-Term Brand Building',
+            title: 'Programmatic Shift and Renewed Focus on Brand Equity',
+            verifiedFact: 'Digital channels overtook traditional TV and print in UK ad spend during the 2010s. Recent IPA Effectiveness data (including the 2026 Effectiveness Awards) highlights a renewed strategic balance between short-term performance and long-term brand platforms.',
+            editorialContext: 'Contemporary UK campaigns frequently blend physical retail, out-of-home wit, and seasonal cultural rituals with measurable commercial outcomes.',
+            formats: ['Digital & Social', 'Dynamic OOH', 'Retail Media', 'Integrated Brand Platforms'],
+            sources: [
+              { label: 'IPA — 2026 Effectiveness Awards Winners', url: 'https://ipa.co.uk/news/ipa-effectiveness-awards-2026' }
+            ]
+          }
+        ],
+        campaigns: [
+          {
+            id: 'uk-currys-2026',
+            name: 'The Superpower In-Store (Beyond Techspectations)',
+            brand: 'Currys',
+            countryId: 'uk',
+            country: 'United Kingdom',
+            year: 2026,
+            isLast12Months: true,
+            industry: 'Retail & Consumer Tech',
+            agency: 'AMV BBDO (Creative) & Spark Foundry (Media)',
+            objective: 'Reverse declining like-for-like sales amid intense e-commerce competition and reposition Currys’ physical store estate from a perceived cost liability into a decisive competitive advantage.',
+            targetAudience: 'UK and Ireland technology shoppers overwhelmed by complex online product specifications, compatibility, and warranties.',
+            creativeIdea: 'Built around the platform "Beyond Techspectations" (launched August 2023 and evaluated through 2026), escalating deadpan British comedy showed store colleagues going to absurd lengths—such as eating instruction manuals or growing wisdom-signalling beards—to dramatise their real-world tech expertise.',
+            channels: ['Television', 'Online Video', 'In-Store Experience', 'Digital & Social', 'Integrated Media'],
+            noteworthyEditorial: 'A textbook demonstration of turning a structural business vulnerability (bricks-and-mortar retail in an Amazon era) into a distinctive brand superpower through humour and operational truth.',
+            impactVerified: 'Winner of the 2026 IPA Effectiveness Awards Grand Prix and Single Market Gold. Over two years, the platform generated £500m in incremental revenue, increased market share by 1.1 percentage points, and delivered a 44% increase in long-term ROI.',
+            sources: [
+              { label: 'IPA — 2026 Effectiveness Awards Winners', url: 'https://ipa.co.uk/news/ipa-effectiveness-awards-2026' },
+              { label: 'Creative Salon — How AMV Turned Currys’ Vulnerability Into £500m', url: 'https://creative.salon/articles/features/how-amv-turned-currys-biggest-vulnerability-into-an-effectiveness-grand-prix' },
+              { label: 'David Reviews — Currys Wins IPA Grand Prix (Oct 2026)', url: 'https://www.davidreviews.com/News/Currys_campaign_wins_IPA_Effectiveness_Grand_Prix/' }
+            ]
+          },
+          {
+            id: 'uk-johnlewis-2026',
+            name: 'Gloria and Pickles ("Don’t Give Up on Giving")',
+            brand: 'John Lewis',
+            countryId: 'uk',
+            country: 'United Kingdom',
+            year: 2026,
+            isLast12Months: true,
+            industry: 'Retail & Department Stores',
+            agency: 'Not independently confirmed in cited summary (Film directed by Lucy Forbes)',
+            objective: 'Celebrate the 20th edition of the John Lewis Christmas advertising platform, restore consumer confidence in thoughtful gift-giving, and support crucial peak-season retail trading.',
+            targetAudience: 'UK holiday shoppers facing gifting fatigue and tempted by low-effort cash substitutes.',
+            creativeIdea: 'A three-minute festive film starring Dame Kristin Scott Thomas, with Paul Whitehouse voicing a toy dog ("Pickles") and Sam Fender covering The Rolling Stones’ "You Can’t Always Get What You Want". The narrative contrasts impersonal cash with the emotional resonance of a considered gift, extended into physical 7-inch vinyl and CD releases benefiting Action for Children.',
+            channels: ['Broadcast TV', 'Online Video', 'Retail & Commerce Merchandise', 'Charity Partnership', 'PR & Social'],
+            noteworthyEditorial: 'Illustrates how a sustained annual storytelling ritual can frame a category-level insight (thoughtful gifting vs. cash) without hard-selling a single product line.',
+            impactVerified: 'Creative pre-testing by System1 reported that 61% of viewers felt happy watching the 2026 film—nearly twice the UK TV average. Note: These are verified audience pre-test metrics, not full-season audited sales results.',
+            sources: [
+              { label: 'MarkHub24 — John Lewis Christmas Advertising Analysis (Dec 2026)', url: 'https://www.markhub24.com/post/john-lewis-christmas-advertising-sustaining-an-annual-storytelling-platform' }
+            ]
+          },
+          {
+            id: 'uk-ba-2023',
+            name: 'A British Original',
+            brand: 'British Airways',
+            countryId: 'uk',
+            country: 'United Kingdom',
+            year: 2023,
+            isLast12Months: false,
+            industry: 'Travel & Aviation',
+            agency: 'Uncommon Creative Studio (Creative) & MG OMD (Media)',
+            objective: 'Rebuild emotional affinity, awareness, and consideration for British Airways in a post-pandemic travel market amid cost-of-living pressures.',
+            targetAudience: 'UK leisure and business travellers with diverse, personal motivations for flying.',
+            creativeIdea: 'Reimagined the mundane landing-card question "What is the purpose of your visit?" by replacing standard checkboxes ("Business / Leisure") with over 500 unique, witty, and deeply personal human answers across print, digital, and outdoor placements—ensuring almost no two ads were identical.',
+            channels: ['Out-of-Home (OOH)', 'Digital OOH', 'Print Press', 'Bus Wraps', 'Short Films (32 executions)'],
+            noteworthyEditorial: 'Showed how mass-reach outdoor media can feel hyper-personal and culturally sharp through copywriting craft and contextual placement rather than intrusive data tracking.',
+            impactVerified: 'Awarded the Outdoor Grand Prix at Cannes Lions 2023. Case study documentation reported an 8% increase in brand consideration over pre-campaign measures alongside category-leading awareness.',
+            sources: [
+              { label: 'Cannes Lions — 2023 First Winners Announcement (Outdoor Grand Prix)', url: 'https://www.canneslions.com/news/first-winners-announced-at-the-cannes-lions-international-festival-of' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'in',
+        name: 'India',
+        region: 'Asia',
+        lat: 21.0,
+        lon: 78.9,
+        status: 'verified',
+        tagline: 'Multilingual storytelling, cinema-scale emotion, and mobile-first creative innovation.',
+        summary: 'India’s marketing evolution bridges colonial-era print, iconic post-independence television jingles, economic liberalisation in 1991, and one of the world’s largest mobile-first digital economies—combining deep cultural vernacular with technological ingenuity.',
+        keyStats: {
+          earliestRecord: '1780 (Bengal Gazette)',
+          mediaMilestone: '1991 (Satellite TV)',
+          campaignsIndexed: 3
+        },
+        history: [
+          {
+            period: '1780 – 1905',
+            era: 'Early Print & First Agencies',
+            title: 'From Bengal Gazette Classifieds to B. Dattaram & Co.',
+            verifiedFact: 'India’s first printed newspaper, Hicky’s Bengal Gazette (1780, Calcutta), carried early commercial advertisements. In 1905, B. Dattaram & Co. was founded in Mumbai, widely documented as India’s first advertising agency.',
+            editorialContext: 'Print advertising in both English and regional Indian languages laid the groundwork for India’s distinctively multilingual marketing landscape.',
+            formats: ['Newspaper Classifieds', 'Illustrated Posters', 'Calendar Art'],
+            sources: [
+              { label: 'Britannica — Hicky’s Bengal Gazette', url: 'https://www.britannica.com/topic/Hickys-Bengal-Gazette' }
+            ]
+          },
+          {
+            period: '1950s – 1980s',
+            era: 'Radio, Cinema & Doordarshan Television',
+            title: 'Iconic Mascots, Vividh Bharati, and National TV Commercials',
+            verifiedFact: 'Commercial broadcasting on All India Radio’s Vividh Bharati (1967) and television commercials on state broadcaster Doordarshan (starting 1976) created shared national touchpoints. Long-running campaigns such as Amul’s topical outdoor hoardings (launched 1966) became cultural fixtures.',
+            editorialContext: 'With limited channels and shared family viewing, memorable jingles and character-led storytelling achieved extraordinary recall across socio-economic tiers.',
+            formats: ['Radio Spots', 'Cinema Slides', 'Doordarshan TV Ads', 'Topical Hoardings'],
+            sources: [
+              { label: 'Advertising Standards Council of India (ASCI)', url: 'https://www.ascionline.in/' }
+            ]
+          },
+          {
+            period: '1991 – 2009',
+            era: 'Economic Liberalisation & Satellite TV',
+            title: 'Global Brands Meet Indian Cultural Vernacular',
+            verifiedFact: 'India’s 1991 economic liberalisation opened the market to multinational consumer brands and private satellite television networks, rapidly expanding media choice and modernizing Indian advertising agencies.',
+            editorialContext: 'Indian creatives developed a distinctive voice that blended humour, cricket, Bollywood, and local family insights rather than importing Western templates.',
+            formats: ['Cable & Satellite TV', 'Cricket Sponsorships', 'Multilingual Print'],
+            sources: [
+              { label: 'ASCI — Industry Standards & History', url: 'https://www.ascionline.in/' }
+            ]
+          },
+          {
+            period: '2016 – Present (2026)',
+            era: 'Mobile-First Explosion, UPI & AI-Enabled Campaigns',
+            title: 'Affordable 4G Data, Hyper-Local AI, and Creator Commerce',
+            verifiedFact: 'Rapid expansion of low-cost mobile internet and digital payments (UPI) brought hundreds of millions of first-time internet users online. Indian agencies gained global recognition at Cannes Lions for combining machine learning, AR, and civic-scale behavioural design.',
+            editorialContext: 'Modern Indian marketing excels at frugal innovation at massive scale—turning everyday infrastructure, local retailers, and mobile video into interactive brand channels.',
+            formats: ['Short-Form Mobile Video', 'Generative AI Personalisation', 'Creator Marketing', 'WhatsApp Commerce'],
+            sources: [
+              { label: 'MediaNews4U — India at Cannes Lions 2026', url: 'https://www.medianews4u.com/india-ends-cannes-lions-2026-with-five-medal-haul-misses-gold-and-grand-prix-honours/' }
+            ]
+          }
+        ],
+        campaigns: [
+          {
+            id: 'in-luckyyatra-2025',
+            name: 'Lucky Yatra',
+            brand: 'Indian Railways (Central Railway / Mumbai)',
+            countryId: 'in',
+            country: 'India',
+            year: 2025,
+            isLast12Months: true,
+            industry: 'Public Transport & Civic Services',
+            agency: 'FCB India (FCB Interface)',
+            objective: 'Address widespread ticketless travel on Mumbai’s suburban rail network by shifting commuter behaviour from fear of fines toward positive incentive.',
+            targetAudience: 'Daily suburban train commuters in Mumbai who frequently travelled without purchasing valid tickets.',
+            creativeIdea: 'Turned every valid railway ticket’s printed serial number into an automatic lottery entry, reframing a routine legal obligation into a chance to win daily and weekly cash prizes—supported by station announcements, contextual OOH, and Radio Mirchi.',
+            channels: ['Railway Ticket Print Infrastructure', 'Station OOH', 'Audio Announcements', 'Radio (Radio Mirchi)', 'Digital & PR'],
+            noteworthyEditorial: 'Demonstrates behavioural gamification embedded directly inside existing public infrastructure, converting a low-cost transit receipt into a mass-reach media channel.',
+            impactVerified: 'Won India’s first Grand Prix at Cannes Lions 2025 (PR Grand Prix) alongside 6 Gold, 1 Silver, and 1 Bronze Lions. Important transparency note: While award-entry documentation cited substantial ticket-revenue impact and 560M impressions, independent Indian trade press (e.g., Storyboard18) also reported low public awareness and unclaimed prizes during the initial pilot.',
+            sources: [
+              { label: 'Manifest Media — FCB India Bags PR Grand Prix at Cannes Lions 2025', url: 'https://www.manifest-media.in/advertising/180625/cannes-lions-2025-nine-more-wins-on-day-three.html' },
+              { label: 'Exchange4Media — Lucky Yatra Cannes Lions 2025 Wins', url: 'https://www.exchange4media.com/cannes-lions-news/fcbs-lucky-yatra-strikes-gold-again-india-adds-5-metals-on-day-4-144588.html' }
+            ]
+          },
+          {
+            id: 'in-cadbury-srk-2023',
+            name: 'Shah Rukh Khan – My Ad',
+            brand: 'Cadbury Celebrations (Mondelez India)',
+            countryId: 'in',
+            country: 'India',
+            year: 2023,
+            isLast12Months: false,
+            industry: 'FMCG & Confectionery',
+            agency: 'Ogilvy Mumbai (Creative) & Wavemaker Mumbai (Media)',
+            objective: 'Support thousands of local neighbourhood stores recovering from pandemic disruption during Diwali while reinforcing Cadbury Celebrations’ positioning around generosity.',
+            targetAudience: 'Indian festive shoppers and small local retail shop owners across India.',
+            creativeIdea: 'Used machine learning voice and face synthesis (with Shah Rukh Khan’s consent) to allow thousands of small local businesses to generate personalised Diwali commercials starring Bollywood icon Shah Rukh Khan naming their exact shop.',
+            channels: ['Machine Learning Video Generator', 'Hyper-Local Digital Video', 'Social Media', 'YouTube & Mobile'],
+            noteworthyEditorial: 'An early landmark in consensual celebrity AI used for small-business empowerment rather than pure novelty—aligning brand purpose directly with retail distribution partners.',
+            impactVerified: 'Won the Creative Effectiveness Grand Prix at Cannes Lions 2023 (following Titanium Lion recognition in 2022), demonstrating sustained commercial and cultural impact.',
+            sources: [
+              { label: 'Ogilvy — Creative Effectiveness Grand Prix for Shah Rukh Khan My Ad', url: 'https://www.ogilvy.com/ideas/ogilvy-wins-creative-effectiveness-grand-prix-cadburys-shah-rukh-khan-my-ad' },
+              { label: 'Ogilvy Work Archive — Shah Rukh Khan My Ad', url: 'https://www.ogilvy.com/work/shah-rukh-khan-my-ad' }
+            ]
+          },
+          {
+            id: 'in-unfiltered-2022',
+            name: 'The Unfiltered History Tour',
+            brand: 'VICE World News',
+            countryId: 'in',
+            country: 'India',
+            year: 2022,
+            isLast12Months: false,
+            industry: 'Media & Publishing',
+            agency: 'Dentsu Creative Bengaluru (formerly Dentsu Webchutney)',
+            objective: 'Engage younger global audiences with VICE World News by exposing the untold colonial histories behind disputed artefacts displayed in the British Museum.',
+            targetAudience: 'Gen Z and Millennial museum visitors, social media users, and globally minded news audiences.',
+            creativeIdea: 'Built an unofficial interactive audio and Instagram AR filter tour using LiDAR scans of ten disputed artefacts inside the British Museum, narrated by experts from the artefacts’ countries of origin.',
+            channels: ['Instagram AR Filters', 'Podcast / Audio Guide', 'TikTok', 'PR & Earned Media'],
+            noteworthyEditorial: 'Transformed a physical cultural institution into an unpermitted digital storytelling canvas using smartphones and AR—earning massive organic debate without paid media dominance.',
+            impactVerified: 'Won three Grand Prix (Radio & Audio, Brand Experience & Activation, Social & Influencer) plus a Titanium Lion at Cannes Lions 2022, helping Dentsu Creative Bengaluru earn Cannes Lions Agency of the Year.',
+            sources: [
+              { label: 'Media Infoline — Dentsu Creative Bengaluru Cannes Lions 2022 Wins', url: 'https://www.mediainfoline.com/agency/dentsu-creative-bengaluru-wins-cannes-lions-agency-of-the-year-and-awarded-titanium-lion-for-the-unfiltered-history-tour' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'jp',
+        name: 'Japan',
+        region: 'Asia',
+        lat: 36.2,
+        lon: 138.2,
+        status: 'verified',
+        tagline: 'Precision craft, Edo-period woodblock leaflets, and design-led brand experiences.',
+        summary: 'Japan’s marketing history stretches from Edo-period hikifuda flyers and noren shop curtains to the rise of powerhouse full-service agencies like Dentsu and Hakuhodo, culminating in contemporary craft, product innovation, and Gen Z cultural storytelling.',
+        keyStats: {
+          earliestRecord: '1600s (Edo Hikifuda)',
+          mediaMilestone: '1953 (First TV CM)',
+          campaignsIndexed: 3
+        },
+        history: [
+          {
+            period: '1603 – 1867',
+            era: 'Edo Period Commerce',
+            title: 'Hikifuda Leaflets, Noren Curtains, and Ukiyo-e Endorsements',
+            verifiedFact: 'During the Edo period, merchants such as Echigoya (predecessor of Mitsukoshi) pioneered printed promotional handbills called hikifuda, branded wrapping cloths, and woodblock ukiyo-e prints integrating commercial products into popular culture.',
+            editorialContext: 'Japanese visual branding developed early sophistication in typography, crests (mon), and seasonal aesthetics long before Western industrial advertising arrived.',
+            formats: ['Hikifuda Handbills', 'Noren Shop Curtains', 'Ukiyo-e Woodblock Prints'],
+            sources: [
+              { label: 'The Advertising Museum Tokyo (ADMT)', url: 'https://www.admt.jp/en/' }
+            ]
+          },
+          {
+            period: '1895 – 1945',
+            era: 'Meiji–Taisho Modernisation & First Agencies',
+            title: 'Birth of Hakuhodo (1895) and Dentsu (1901)',
+            verifiedFact: 'As modern newspapers expanded in the Meiji era, major Japanese agencies were founded—including Hakuhodo in 1895 and Nihon Kokoku (later Dentsu) in 1901—alongside iconic Art Deco-influenced poster art for brands like Shiseido and Akadama Port Wine.',
+            editorialContext: 'Japanese agencies evolved as integrated media-and-creative institutions closely embedded in publishing and national commerce.',
+            formats: ['Newspaper Ads', 'Lithograph Posters', 'Modernist Brand Design'],
+            sources: [
+              { label: 'The Advertising Museum Tokyo — Collection', url: 'https://www.admt.jp/en/' }
+            ]
+          },
+          {
+            period: '1953 – 1989',
+            era: 'Post-War Television & Economic Miracle',
+            title: '15-Second CM Mastery and Visual Metaphor',
+            verifiedFact: 'Japan’s first commercial television broadcast aired on Nippon TV in August 1953 (with a Seikosha clock time-signal spot). Over the following decades, the 15-second commercial (CM) became the signature unit of Japanese TV advertising.',
+            editorialContext: 'The tight 15-second constraint fostered high-impact visual storytelling, surreal humour, and emotional mood-building rather than literal feature lists.',
+            formats: ['15-Second TV CMs', 'Transit & Station Posters', 'Character Mascots'],
+            sources: [
+              { label: 'The Advertising Museum Tokyo (ADMT)', url: 'https://www.admt.jp/en/' }
+            ]
+          },
+          {
+            period: '2000s – Present (2026)',
+            era: 'Mobile Culture, Design Craft & Product-Led Advertising',
+            title: 'Bridging Analog Craft with Digital Ecosystems',
+            verifiedFact: 'Japan’s modern marketing blends high-density transit media, mobile platforms (LINE, YouTube, TikTok), and globally acclaimed design-led innovation—winning major international honours across Industry Craft, Design, and Creative Effectiveness.',
+            editorialContext: 'Recent Japanese work stands out for tactile graphic craft, sustainable product design as marketing, and candid dialogue with Gen Z workplace culture.',
+            formats: ['Digital Stamps & Apps', 'Product Innovation', 'Music-Led Social Campaigns', 'Transit Media'],
+            sources: [
+              { label: 'Dentsu-ho — Cannes Lions Craft Insights', url: 'https://dentsu-ho.com/en/articles/8703' },
+              { label: 'TBWA\\HAKUHODO — Cannes Lions 2025', url: 'https://www.tbwahakuhodo.co.jp/en/news/250624-canneslions2025/' }
+            ]
+          }
+        ],
+        campaigns: [
+          {
+            id: 'jp-nosmiles-2025',
+            name: 'No Smiles',
+            brand: 'McDonald’s Japan',
+            countryId: 'jp',
+            country: 'Japan',
+            year: 2025,
+            isLast12Months: true,
+            industry: 'Quick Service Restaurants & Employer Branding',
+            agency: 'TBWA\\HAKUHODO',
+            objective: 'Address severe part-time labour shortages across ~2,900 McDonald’s Japan restaurants by resonating with Generation Z workers who represent roughly 60% of the workforce.',
+            targetAudience: 'Japanese Gen Z job-seekers who felt alienated by rigid service-industry expectations around forced smiling.',
+            creativeIdea: 'Flipped McDonald’s decades-old "Smile ¥0" menu heritage by collaborating with artist ano (who had personally been fired from a part-time job for not smiling) on a music video declaring it is okay not to force a smile and to work authentically—accompanied by an update to McDonald’s 50-year-old staff manual.',
+            channels: ['Music Video (YouTube)', 'TikTok & Social Media', 'In-Store & Recruitment Channels', 'PR & Cultural Conversation'],
+            noteworthyEditorial: 'Rare example of an employer-branding campaign that backed up cultural messaging with a real operational policy change, turning a brand sacred cow into a Gen Z anthem.',
+            impactVerified: 'Earned a Silver Lion in Creative Effectiveness at Cannes Lions 2025 and the Creative Effectiveness Grand Prix at Spikes Asia 2026 (following 2024 Cannes Gold). Hakuhodo published results showing 36M+ music video views in 3 months, job applications rising to 115%, 100,000+ new hires, and Gen Z brand love rising to 130%.',
+            sources: [
+              { label: 'Hakuhodo — No Smiles Official Case Study', url: 'https://www.hakuhodo-global.com/work/no-smiles.html' },
+              { label: 'TBWA\\HAKUHODO — Cannes Lions 2025 Silver Lion Announcement', url: 'https://www.tbwahakuhodo.co.jp/en/news/250624-canneslions2025/' }
+            ]
+          },
+          {
+            id: 'jp-myjapanrailway-2023',
+            name: 'MY JAPAN RAILWAY',
+            brand: 'JR Group (6 Japan Railways Companies)',
+            countryId: 'jp',
+            country: 'Japan',
+            year: 2023,
+            isLast12Months: false,
+            industry: 'Transport & Tourism',
+            agency: 'Dentsu Inc., Tokyo',
+            objective: 'Celebrate the 150th anniversary of Japan’s railways and rekindle emotional appreciation for train travel as more than an automated daily commute.',
+            targetAudience: 'Domestic Japanese rail commuters, leisure travellers, and railway enthusiasts.',
+            creativeIdea: 'Reimagined Japan’s beloved tradition of station ink stamps (eki-stamps) into a digital smartphone collection, designing 600 unique woodblock-inspired graphic stamps celebrating the local history and culture of stations across Japan.',
+            channels: ['Mobile Web App', 'Station Posters & Signage', 'Typography & Graphic Craft', 'OOH'],
+            noteworthyEditorial: 'Proves that simple, accessible digital technology paired with extraordinary analog graphic craft can turn everyday transit touchpoints into collectible cultural artefacts.',
+            impactVerified: 'Won Japan’s first-ever Industry Craft Grand Prix at Cannes Lions 2023, plus a D&AD Black Pencil (2024) and multiple Spikes Asia and ADFEST Grand Prix honours.',
+            sources: [
+              { label: 'Cannes Lions — 2023 Craft Lions Grand Prix Announcement', url: 'https://www.canneslions.com/news/winners-in-the-entertainment-lions-and-craft-lions-tracks' },
+              { label: 'Dentsu-ho — Behind the Scenes of MY JAPAN RAILWAY', url: 'https://dentsu-ho.com/en/articles/8703' }
+            ]
+          },
+          {
+            id: 'jp-shellmet-2023',
+            name: 'Shellmet (Hotamet)',
+            brand: 'Koushi Chemical Industry Co., Ltd.',
+            countryId: 'jp',
+            country: 'Japan',
+            year: 2023,
+            isLast12Months: false,
+            industry: 'Sustainability & Industrial Design',
+            agency: 'TBWA\\HAKUHODO',
+            objective: 'Tackle roughly 40,000 tons of discarded scallop shells accumulating in Sarufutsu Village, Hokkaido while demonstrating circular-economy material innovation.',
+            targetAudience: 'Local fishery workers, disaster-preparedness buyers, municipalities, and sustainability-focused global businesses.',
+            creativeIdea: 'Engineered a biomimetic safety helmet ("Shellmet") made from discarded scallop shells and recycled plastic, adopting the ribbed shell geometry to achieve 133% higher strength than standard helmets while reducing CO2 emissions by up to 36%.',
+            channels: ['Product Design & Packaging', 'Earned Global PR', 'Regional Retail', 'B2B Partnerships'],
+            noteworthyEditorial: 'Exemplifies product-as-marketing: solving a tangible environmental crisis created a story compelling enough to earn global coverage across 34 countries without traditional ad spend.',
+            impactVerified: 'Won 2 Gold Lions (Design, Innovation) and 1 Bronze Lion at Cannes Lions 2023. Hakuhodo reported sales reaching 1,397% of forecast, 24+ tons of shells recycled in year one, and official adoption by Expo 2025 Osaka, Kansai.',
+            sources: [
+              { label: 'Hakuhodo — Shellmet Official Case Study', url: 'https://www.hakuhodo-global.com/work/shellmet-also-sold-under-the-name-hotamet.html' },
+              { label: 'Hakuhodo — Cannes Lions 2023 Awards Announcement', url: 'https://www.hakuhodo-global.com/news/hakuhodo-group-wins-9-lions-at-cannes-lions-2023-including-4-gold.html' }
+            ]
+          }
+        ]
+      },
+      /* RESEARCH PENDING / SAMPLE STRUCTURE COUNTRIES */
+      {
+        id: 'us',
+        name: 'United States',
+        region: 'North America',
+        lat: 39.8,
+        lon: -98.5,
+        status: 'pending',
+        tagline: 'Research dossier scheduled — Madison Avenue, Super Bowl & digital platforms.',
+        summary: 'Verified archival timeline and sourced campaign case studies for the United States are queued for the next Marketing Atlas research release. To maintain strict factual accuracy, no placeholder statistics or unverified campaign results are displayed.',
+        keyStats: { earliestRecord: 'Pending verification', mediaMilestone: 'Pending verification', campaignsIndexed: 0 },
+        history: [],
+        campaigns: []
+      },
+      {
+        id: 'br',
+        name: 'Brazil',
+        region: 'South America',
+        lat: -14.2,
+        lon: -51.9,
+        status: 'pending',
+        tagline: 'Research dossier scheduled — São Paulo creative craft & cultural storytelling.',
+        summary: 'Verified archival timeline and sourced campaign case studies for Brazil are queued for the next Marketing Atlas research release. No unverified claims or mock statistics are included.',
+        keyStats: { earliestRecord: 'Pending verification', mediaMilestone: 'Pending verification', campaignsIndexed: 0 },
+        history: [],
+        campaigns: []
+      },
+      {
+        id: 'de',
+        name: 'Germany',
+        region: 'Europe',
+        lat: 51.1,
+        lon: 10.4,
+        status: 'pending',
+        tagline: 'Research dossier scheduled — Bauhaus visual identity to modern European retail.',
+        summary: 'Verified archival timeline and sourced campaign case studies for Germany are queued for the next Marketing Atlas research release. No unverified claims or mock statistics are included.',
+        keyStats: { earliestRecord: 'Pending verification', mediaMilestone: 'Pending verification', campaignsIndexed: 0 },
+        history: [],
+        campaigns: []
+      },
+      {
+        id: 'ng',
+        name: 'Nigeria',
+        region: 'Africa',
+        lat: 9.08,
+        lon: 8.67,
+        status: 'pending',
+        tagline: 'Research dossier scheduled — Lagos creative renaissance, music & mobile commerce.',
+        summary: 'Verified archival timeline and sourced campaign case studies for Nigeria are queued for the next Marketing Atlas research release. No unverified claims or mock statistics are included.',
+        keyStats: { earliestRecord: 'Pending verification', mediaMilestone: 'Pending verification', campaignsIndexed: 0 },
+        history: [],
+        campaigns: []
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE
+     * =========================================================================
+     */
+    const state = {
+      currentView: 'globe',
+      selectedCountryId: 'uk',
+      countrySubTab: 'both',
+      countryCampaignRecency: 'all',
+      libraryFilters: {
+        search: '',
+        country: 'all',
+        industry: 'all',
+        year: 'all'
+      }
+    };
+
+    function getAllCampaigns() {
+      return ATLAS_DATA.flatMap(c => c.campaigns || []);
+    }
+
+    function getCountryById(id) {
+      return ATLAS_DATA.find(c => c.id === id) || ATLAS_DATA[0];
+    }
+
+    /**
+     * =========================================================================
+     * 3. INTERACTIVE 3D ILLUSTRATED EDITORIAL GLOBE ENGINE (THREE.JS r128)
+     * Styled specifically to match Pratyusha Pal's neo-brutalist pastel palette:
+     * Sky-blue oceans, lime-green continents with crisp ink coastlines, and
+     * hot-pink / sunshine-yellow interactive pins.
+     * =========================================================================
+     */
+    const GlobeEngine = (() => {
+      let scene, camera, renderer, globeGroup;
+      let raycaster, mouse;
+      let markerMeshes = [];
+      let pulseRings = [];
+
+      let isDragging = false;
+      let prevPointer = { x: 0, y: 0 };
+      let dragDistance = 0;
+      let rotVel = { x: 0, y: 0 };
+      let autoRotate = true;
+      let targetCameraZ = 3.05;
+      let targetRotation = null;
+
+      const GLOBE_RADIUS = 1.15;
+
+      const CONTINENT_POLYGONS = [
+        // North America
+        [[-168,65],[-140,70],[-125,70],[-95,70],[-80,62],[-65,58],[-55,52],[-60,45],[-70,42],[-75,35],[-81,25],[-84,30],[-90,29],[-97,26],[-97,19],[-88,16],[-83,10],[-78,8],[-84,11],[-92,15],[-105,20],[-112,30],[-117,32],[-124,42],[-125,49],[-135,57],[-152,60],[-165,60]],
+        // Greenland
+        [[-52,60],[-42,60],[-20,70],[-18,81],[-45,83],[-68,77],[-55,68]],
+        // South America
+        [[-78,9],[-70,12],[-60,9],[-50,2],[-35,-6],[-38,-14],[-42,-23],[-52,-33],[-65,-42],[-68,-54],[-74,-52],[-73,-40],[-71,-30],[-71,-18],[-81,-5],[-79,2]],
+        // Europe
+        [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[10,58],[5,61],[14,68],[28,71],[42,66],[48,60],[40,50],[38,45],[28,41],[24,38],[18,40],[15,38],[12,44],[5,43],[-5,36]],
+        // UK & Ireland
+        [[-6,50],[1,51],[1,53],[-2,58],[-6,57],[-5,53]],
+        // Africa
+        [[-17,15],[-13,28],[-6,36],[10,37],[11,33],[25,32],[33,31],[43,12],[51,11],[41,-2],[40,-15],[35,-24],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[2,6],[-8,5],[-16,11]],
+        // Madagascar
+        [[44,-25],[47,-25],[50,-13],[47,-15]],
+        // Asia
+        [[28,41],[38,45],[48,47],[55,55],[68,68],[105,74],[140,72],[170,66],[162,56],[142,52],[135,44],[129,35],[122,38],[122,30],[115,22],[108,16],[104,1],[100,14],[92,22],[88,22],[80,8],[72,20],[66,25],[56,26],[48,30],[36,36]],
+        // Japan
+        [[130,31],[136,34],[141,38],[145,44],[141,45],[138,38],[131,34]],
+        // SE Asia Islands
+        [[95,5],[105,-6],[115,-8],[120,-8],[115,-5],[105,0]],
+        [[109,1],[118,5],[118,-3],[110,-3]],
+        // Australia
+        [[114,-22],[122,-17],[131,-12],[136,-12],[142,-11],[146,-18],[153,-28],[150,-37],[140,-38],[132,-32],[122,-34],[115,-34],[113,-26]],
+        // New Zealand
+        [[167,-46],[172,-43],[178,-37],[174,-36],[170,-42]]
+      ];
+
+      /**
+       * Generate an illustrated neo-brutalist Earth texture matching the brand palette
+       */
+      function createIllustratedEarthTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 2048;
+        canvas.height = 1024;
+        const ctx = canvas.getContext('2d');
+
+        // Soft Pastel Sky-Blue Ocean
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#D8F1FF');
+        grad.addColorStop(0.5, '#BAE6FD');
+        grad.addColorStop(1, '#CFEAFE');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Crisp Graph-Paper Style Lat/Lon Graticule
+        ctx.strokeStyle = 'rgba(24, 24, 27, 0.12)';
+        ctx.lineWidth = 1.4;
+        for (let lon = -180; lon <= 180; lon += 15) {
+          const x = ((lon + 180) / 360) * canvas.width;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+        for (let lat = -75; lat <= 75; lat += 15) {
+          const y = ((90 - lat) / 180) * canvas.height;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+
+        const project = ([lon, lat]) => [
+          ((lon + 180) / 360) * canvas.width,
+          ((90 - lat) / 180) * canvas.height
+        ];
+
+        // Draw Continents in Signature Lime Green with Crisp Ink Borders
+        CONTINENT_POLYGONS.forEach(poly => {
+          ctx.beginPath();
+          poly.forEach((pt, idx) => {
+            const [x, y] = project(pt);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.closePath();
+
+          ctx.fillStyle = '#C6F67A';
+          ctx.fill();
+
+          ctx.strokeStyle = '#18181B';
+          ctx.lineWidth = 3.2;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        });
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.needsUpdate = true;
+        return texture;
+      }
+
+      function latLonToVector3(lat, lon, radius) {
+        const phi = (90 - lat) * (Math.PI / 180);
+        const theta = (lon + 180) * (Math.PI / 180);
+        const x = -(radius * Math.sin(phi) * Math.cos(theta));
+        const z = radius * Math.sin(phi) * Math.sin(theta);
+        const y = radius * Math.cos(phi);
+        return new THREE.Vector3(x, y, z);
+      }
+
+      function focusCountry(countryId) {
+        const country = getCountryById(countryId);
+        if (!country) return;
+        autoRotate = false;
+
+        const targetY = -((country.lon + 90) * (Math.PI / 180));
+        const targetX = (country.lat * (Math.PI / 180)) * 0.72;
+        targetRotation = { x: targetX, y: targetY };
+
+        markerMeshes.forEach(m => {
+          const isSelected = m.userData.countryId === countryId;
+          m.scale.setScalar(isSelected ? 1.45 : 1.0);
+        });
+      }
+
+      function init() {
+        try {
+          const container = document.getElementById('globe-container');
+          const canvas = document.getElementById('globe-canvas');
+          if (!container || !canvas || typeof THREE === 'undefined') return;
+
+          const width = container.clientWidth || 640;
+          const height = container.clientHeight || 500;
+
+          scene = new THREE.Scene();
+          camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+          camera.position.set(0, 0, targetCameraZ);
+
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(width, height, false);
+
+          // Bright, clean studio lighting so pastel colors stay vibrant
+          const ambientLight = new THREE.AmbientLight(0xffffff, 0.88);
+          scene.add(ambientLight);
+
+          const keyLight = new THREE.DirectionalLight(0xffffff, 0.35);
+          keyLight.position.set(4, 4, 5);
+          scene.add(keyLight);
+
+          globeGroup = new THREE.Group();
+          scene.add(globeGroup);
+
+          // 1. Main Illustrated Earth Sphere
+          const earthGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 64, 64);
+          const earthMat = new THREE.MeshLambertMaterial({
+            map: createIllustratedEarthTexture()
+          });
+          globeGroup.add(new THREE.Mesh(earthGeo, earthMat));
+
+          // 2. Crisp Neo-Brutalist Ink Outline Rim (BackSide Inverted Hull)
+          const outlineGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.028, 48, 48);
+          const outlineMat = new THREE.MeshBasicMaterial({
+            color: 0x18181b,
+            side: THREE.BackSide
+          });
+          scene.add(new THREE.Mesh(outlineGeo, outlineMat));
+
+          // 3. Interactive Country Pins (Hot Pink for Verified, Sunshine Yellow for Pending)
+          ATLAS_DATA.forEach(country => {
+            const pos = latLonToVector3(country.lat, country.lon, GLOBE_RADIUS + 0.025);
+            const isVerified = country.status === 'verified';
+            const pinColor = isVerified ? 0xff4d9e : 0xfde047;
+
+            // Pin Group: Ink outline sphere + colored core
+            const pinGeo = new THREE.SphereGeometry(isVerified ? 0.042 : 0.032, 18, 18);
+            const pinMat = new THREE.MeshBasicMaterial({ color: pinColor });
+            const pinMesh = new THREE.Mesh(pinGeo, pinMat);
+            pinMesh.position.copy(pos);
+            pinMesh.userData = { countryId: country.id, countryName: country.name, status: country.status };
+
+            // Dark ink collar behind pin for crisp graphic contrast
+            const collarGeo = new THREE.RingGeometry(0.041, 0.055, 24);
+            const collarMat = new THREE.MeshBasicMaterial({ color: 0x18181b, side: THREE.DoubleSide });
+            const collarMesh = new THREE.Mesh(collarGeo, collarMat);
+            collarMesh.position.copy(latLonToVector3(country.lat, country.lon, GLOBE_RADIUS + 0.012));
+            collarMesh.lookAt(pos.clone().multiplyScalar(2));
+            globeGroup.add(collarMesh);
+
+            globeGroup.add(pinMesh);
+            markerMeshes.push(pinMesh);
+
+            // Pulsing Halo Ring
+            const ringGeo = new THREE.RingGeometry(0.048, 0.064, 24);
+            const ringMat = new THREE.MeshBasicMaterial({
+              color: pinColor,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.85
+            });
+            const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+            ringMesh.position.copy(latLonToVector3(country.lat, country.lon, GLOBE_RADIUS + 0.015));
+            ringMesh.lookAt(pos.clone().multiplyScalar(2));
+            ringMesh.userData = { phase: Math.random() * Math.PI * 2 };
+            globeGroup.add(ringMesh);
+            pulseRings.push(ringMesh);
+          });
+
+          raycaster = new THREE.Raycaster();
+          mouse = new THREE.Vector2();
+
+          bindEvents(canvas, container);
+          focusCountry(state.selectedCountryId);
+          handleResize();
+          animate();
+        } catch (err) {
+          console.error('Globe initialization error:', err);
+        }
+      }
+
+      function bindEvents(canvas) {
+        const tooltip = document.getElementById('globe-tooltip');
+        const tooltipCountry = document.getElementById('tooltip-country');
+        const tooltipMeta = document.getElementById('tooltip-meta');
+
+        const getPointerCoords = (e) => {
+          if (e.touches && e.touches.length > 0) {
+            return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+          return { x: e.clientX, y: e.clientY };
+        };
+
+        const onDown = (e) => {
+          isDragging = true;
+          autoRotate = false;
+          targetRotation = null;
+          dragDistance = 0;
+          prevPointer = getPointerCoords(e);
+        };
+
+        const onMove = (e) => {
+          const pt = getPointerCoords(e);
+          const rect = canvas.getBoundingClientRect();
+
+          mouse.x = ((pt.x - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((pt.y - rect.top) / rect.height) * 2 + 1;
+
+          if (isDragging) {
+            const dx = pt.x - prevPointer.x;
+            const dy = pt.y - prevPointer.y;
+            dragDistance += Math.abs(dx) + Math.abs(dy);
+
+            globeGroup.rotation.y += dx * 0.0055;
+            globeGroup.rotation.x = Math.max(-1.25, Math.min(1.25, globeGroup.rotation.x + dy * 0.0055));
+
+            rotVel = { x: dy * 0.0025, y: dx * 0.0025 };
+            prevPointer = pt;
+            if (tooltip) tooltip.classList.add('hidden');
+            return;
+          }
+
+          if (!e.touches) {
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(markerMeshes, false);
+            if (hits.length > 0) {
+              const data = hits[0].object.userData;
+              canvas.style.cursor = 'pointer';
+              if (tooltip && tooltipCountry && tooltipMeta) {
+                tooltipCountry.textContent = data.countryName;
+                tooltipMeta.textContent = data.status === 'verified'
+                  ? 'Verified Archive • Click to explore'
+                  : 'Research Pending • Click for status';
+                tooltip.style.left = Math.min(rect.width - 190, Math.max(12, pt.x - rect.left + 14)) + 'px';
+                tooltip.style.top = Math.max(12, pt.y - rect.top - 52) + 'px';
+                tooltip.classList.remove('hidden');
+              }
+            } else {
+              canvas.style.cursor = 'grab';
+              if (tooltip) tooltip.classList.add('hidden');
+            }
+          }
+        };
+
+        const onUp = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+
+          if (dragDistance < 8) {
+            const rect = canvas.getBoundingClientRect();
+            const pt = e.changedTouches && e.changedTouches.length > 0
+              ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY }
+              : { x: e.clientX, y: e.clientY };
+
+            mouse.x = ((pt.x - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((pt.y - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(markerMeshes, false);
+            if (hits.length > 0) {
+              selectCountry(hits[0].object.userData.countryId, true);
+            }
+          }
+        };
+
+        canvas.addEventListener('mousedown', onDown);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+
+        canvas.addEventListener('touchstart', onDown, { passive: true });
+        canvas.addEventListener('touchmove', onMove, { passive: true });
+        canvas.addEventListener('touchend', onUp, { passive: true });
+
+        canvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          targetCameraZ = Math.max(2.05, Math.min(4.4, targetCameraZ + e.deltaY * 0.0015));
+        }, { passive: false });
+
+        document.getElementById('globe-zoom-in')?.addEventListener('click', () => {
+          targetCameraZ = Math.max(2.05, targetCameraZ - 0.35);
+        });
+        document.getElementById('globe-zoom-out')?.addEventListener('click', () => {
+          targetCameraZ = Math.min(4.4, targetCameraZ + 0.35);
+        });
+        document.getElementById('globe-reset-btn')?.addEventListener('click', () => {
+          targetCameraZ = 3.05;
+          targetRotation = null;
+          autoRotate = true;
+        });
+
+        window.addEventListener('resize', handleResize);
+      }
+
+      function handleResize() {
+        const container = document.getElementById('globe-container');
+        if (!container || !renderer || !camera) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!renderer || !scene || !camera || !globeGroup) return;
+
+        camera.position.z += (targetCameraZ - camera.position.z) * 0.08;
+
+        if (targetRotation) {
+          let dy = targetRotation.y - globeGroup.rotation.y;
+          while (dy > Math.PI) dy -= Math.PI * 2;
+          while (dy < -Math.PI) dy += Math.PI * 2;
+
+          globeGroup.rotation.y += dy * 0.07;
+          globeGroup.rotation.x += (targetRotation.x - globeGroup.rotation.x) * 0.07;
+
+          if (Math.abs(dy) < 0.004 && Math.abs(targetRotation.x - globeGroup.rotation.x) < 0.004) {
+            targetRotation = null;
+          }
+        } else if (!isDragging) {
+          if (autoRotate) {
+            globeGroup.rotation.y += 0.0018;
+          } else {
+            globeGroup.rotation.y += rotVel.y;
+            globeGroup.rotation.x = Math.max(-1.25, Math.min(1.25, globeGroup.rotation.x + rotVel.x));
+            rotVel.x *= 0.92;
+            rotVel.y *= 0.92;
+          }
+        }
+
+        const t = performance.now() * 0.0022;
+        pulseRings.forEach(ring => {
+          const p = (t + ring.userData.phase) % 2.4;
+          const scale = 0.85 + p * 0.65;
+          ring.scale.setScalar(scale);
+          ring.material.opacity = Math.max(0, 0.85 * (1 - p / 2.4));
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      return { init, focusCountry, handleResize };
+    })();
+
+    /**
+     * =========================================================================
+     * 4. UI RENDERING & NAVIGATION CONTROLLERS
+     * =========================================================================
+     */
+
+    const BUDDY_TIPS = {
+      globe: "Hi! I'm Pratyusha's Atlas buddy—spin the globe or click any pink pin to explore!",
+      country: "Tip: Click any campaign card below to inspect verified metrics & external sources!",
+      library: "Filter by country, industry, or the Last 12 Months to compare campaigns side-by-side!",
+      about: "Every verified dossier separates documented facts from editorial observations."
+    };
+
+    function updateBuddyTip(viewName) {
+      const msg = document.getElementById('buddy-message');
+      if (msg && BUDDY_TIPS[viewName]) {
+        msg.textContent = BUDDY_TIPS[viewName];
+      }
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+
+      document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+      const targetEl = document.getElementById(`view-${viewName}`);
+      if (targetEl) targetEl.classList.remove('hidden');
+
+      const updateBtn = (btn) => {
+        const navKey = btn.getAttribute('data-nav');
+        const isActive = (viewName === 'country' && navKey === 'timeline') || (viewName === navKey);
+        if (isActive) {
+          btn.classList.add('bg-[#FFA6DF]', 'text-[#18181B]', 'border-2', 'border-[#18181B]', 'font-semibold');
+          btn.classList.remove('text-zinc-600', 'hover:bg-zinc-100');
+        } else {
+          btn.classList.remove('bg-[#FFA6DF]', 'text-[#18181B]', 'border-2', 'border-[#18181B]', 'font-semibold');
+          btn.classList.add('text-zinc-600', 'hover:bg-zinc-100');
+        }
+      };
+
+      document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(updateBtn);
+      document.getElementById('mobile-nav')?.classList.add('hidden');
+
+      updateBuddyTip(viewName);
+
+      if (viewName === 'globe') {
+        setTimeout(() => GlobeEngine.handleResize(), 40);
+      } else if (viewName === 'country') {
+        renderCountryExplorer();
+      } else if (viewName === 'library') {
+        renderCampaignLibrary();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCountry(countryId, flyGlobe = true) {
+      state.selectedCountryId = countryId;
+      const country = getCountryById(countryId);
+
+      const navLabel = document.getElementById('nav-active-country-label');
+      if (navLabel) navLabel.textContent = country.name;
+
+      const switcher = document.getElementById('country-switcher-select');
+      if (switcher) switcher.value = countryId;
+
+      if (flyGlobe) GlobeEngine.focusCountry(countryId);
+
+      renderGlobeQuickPills();
+      renderGlobeSidePanel();
+
+      if (state.currentView === 'country') {
+        renderCountryExplorer();
+      }
+    }
+
+    /**
+     * Render Quick-Jump Pills below the 3D Globe
+     */
+    function renderGlobeQuickPills() {
+      const container = document.getElementById('globe-quick-pills');
+      if (!container) return;
+
+      container.innerHTML = ATLAS_DATA.map(c => {
+        const isSelected = c.id === state.selectedCountryId;
+        const dotColor = c.status === 'verified' ? 'bg-[#FF4D9E]' : 'bg-[#FDE047]';
+        const activeCls = isSelected
+          ? 'bg-[#C6F67A] text-[#18181B] shadow-[2px_2px_0px_#18181B]'
+          : 'bg-white text-zinc-700 hover:bg-[#BAE6FD]/40';
+
+        return `
+          <button onclick="selectCountry('${c.id}', true)" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#18181B] font-mono text-[11px] font-semibold transition ${activeCls}">
+            <span class="w-2 h-2 rounded-full ${dotColor} border border-[#18181B]"></span>
+            <span>${c.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Selected Country Preview in the Globe Side Inspector
+     */
+    function renderGlobeSidePanel() {
+      const panel = document.getElementById('globe-side-panel');
+      if (!panel) return;
+      const c = getCountryById(state.selectedCountryId);
+      const isVerified = c.status === 'verified';
+
+      const statusBadge = isVerified
+        ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C6F67A] border-2 border-[#18181B] font-mono text-[10px] font-bold text-[#18181B]">
+             <span class="w-1.5 h-1.5 rounded-full bg-[#18181B]"></span> VERIFIED DOSSIER
+           </span>`
+        : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDE047] border-2 border-[#18181B] font-mono text-[10px] font-bold text-[#18181B]">
+             <span class="w-1.5 h-1.5 rounded-full bg-[#18181B]"></span> RESEARCH PENDING
+           </span>`;
+
+      const campaignsPreview = isVerified
+        ? `
+          <div class="mt-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500 mb-2">Notable Campaigns Indexed</div>
+            <div class="space-y-2">
+              ${c.campaigns.map((camp, idx) => `
+                <button onclick="openCampaignModal('${camp.id}')" class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-[#F5F3FF] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] transition flex items-center justify-between gap-2 group">
+                  <div class="min-w-0">
+                    <div class="font-sans text-xs font-bold text-[#18181B] truncate">${idx + 1}. ${camp.name}</div>
+                    <div class="font-mono text-[10px] text-zinc-500 truncate mt-0.5">${camp.brand} &bull; ${camp.year}</div>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-[#18181B] group-hover:translate-x-0.5 transition">&rarr;</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `
+        : `
+          <div class="mt-5 p-3.5 rounded-2xl bg-[#FEF9C3] border-2 border-[#18181B] text-xs text-[#18181B] leading-relaxed">
+            <strong>Transparency Notice:</strong> Verified research for ${c.name} is scheduled for a future update. Select <strong>United Kingdom</strong>, <strong>India</strong>, or <strong>Japan</strong> for complete source-verified archives.
+          </div>
+        `;
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          ${statusBadge}
+          <span class="font-mono text-[11px] font-medium text-zinc-500">${c.lat.toFixed(1)}°, ${c.lon.toFixed(1)}°</span>
+        </div>
+
+        <h2 class="font-serif text-3xl font-bold text-[#18181B]">${c.name}</h2>
+        <p class="font-mono text-xs text-zinc-700 font-medium mt-1.5">${c.tagline}</p>
+        <p class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed">${c.summary}</p>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-5">
+          <div class="p-3 rounded-xl bg-white border-2 border-[#18181B]">
+            <div class="font-mono text-[9px] uppercase tracking-wider font-bold text-zinc-500">Earliest Record</div>
+            <div class="font-mono text-[11px] font-bold text-[#18181B] mt-1">${c.keyStats.earliestRecord}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white border-2 border-[#18181B]">
+            <div class="font-mono text-[9px] uppercase tracking-wider font-bold text-zinc-500">Media Milestone</div>
+            <div class="font-mono text-[11px] font-bold text-[#18181B] mt-1">${c.keyStats.mediaMilestone}</div>
+          </div>
+        </div>
+
+        ${campaignsPreview}
+      `;
+    }
+
+    /**
+     * Render Dedicated Country Exploration Page (Timeline + Campaigns)
+     */
+    function renderCountryExplorer() {
+      const c = getCountryById(state.selectedCountryId);
+      const isVerified = c.status === 'verified';
+
+      const hero = document.getElementById('country-hero-card');
+      hero.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2 mb-3 font-mono text-[11px] font-bold">
+              <span class="px-3 py-1 rounded-full bg-[#BAE6FD] border-2 border-[#18181B] text-[#18181B]">${c.region}</span>
+              <span class="px-3 py-1 rounded-full bg-white border-2 border-[#18181B] text-[#18181B]">${c.lat.toFixed(2)}° / ${c.lon.toFixed(2)}°</span>
+              ${isVerified
+                ? '<span class="px-3 py-1 rounded-full bg-[#C6F67A] border-2 border-[#18181B] text-[#18181B]">Verified Citations</span>'
+                : '<span class="px-3 py-1 rounded-full bg-[#FDE047] border-2 border-[#18181B] text-[#18181B]">Research Pending</span>'
+              }
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#18181B]">${c.name}</h1>
+            <p class="font-mono text-xs sm:text-sm text-zinc-700 font-medium mt-2">${c.tagline}</p>
+            <p class="text-sm sm:text-base text-zinc-600 mt-3 leading-relaxed">${c.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-1 gap-3 shrink-0 lg:w-60">
+            <div class="p-4 rounded-2xl bg-[#FFFDF0] border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B]">
+              <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500">Timeline Eras</div>
+              <div class="font-serif text-2xl font-bold text-[#18181B] mt-0.5">${c.history.length || 'Pending'}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#F5F3FF] border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B]">
+              <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500">Notable Campaigns</div>
+              <div class="font-serif text-2xl font-bold text-[#18181B] mt-0.5">${c.campaigns.length || 'Pending'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const secHistory = document.getElementById('country-section-history');
+      const secCampaigns = document.getElementById('country-section-campaigns');
+      secHistory.classList.toggle('hidden', state.countrySubTab === 'campaigns');
+      secCampaigns.classList.toggle('hidden', state.countrySubTab === 'history');
+
+      const tabMap = { both: 'tab-btn-both', history: 'tab-btn-history', campaigns: 'tab-btn-campaigns' };
+      Object.entries(tabMap).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (state.countrySubTab === key) {
+          el.className = 'country-subtab px-4 py-2 rounded-full font-mono text-xs font-bold bg-[#18181B] text-white border-2 border-[#18181B] shadow-[3px_3px_0px_#FFA6DF] transition';
+        } else {
+          el.className = 'country-subtab px-4 py-2 rounded-full font-mono text-xs font-semibold bg-white text-[#18181B] border-2 border-[#18181B] hover:bg-[#FFFDF0] transition';
+        }
+      });
+
+      // Timeline
+      const timelineEl = document.getElementById('country-timeline-list');
+      const nodeColors = ['bg-[#C6F67A]', 'bg-[#FFA6DF]', 'bg-[#FDE047]', 'bg-[#BAE6FD]', 'bg-[#D8B4FE]'];
+
+      if (isVerified && c.history.length > 0) {
+        timelineEl.innerHTML = c.history.map((item, idx) => `
+          <article class="relative bg-white neo-card rounded-3xl p-5 sm:p-6">
+            <!-- Neo-Brutalist Timeline Node -->
+            <span class="absolute -left-[35px] sm:-left-[47px] top-6 w-5 h-5 rounded-full ${nodeColors[idx % nodeColors.length]} border-[2.5px] border-[#18181B]"></span>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-3 py-1 rounded-lg bg-[#FFFDF0] border-2 border-[#18181B] font-mono text-xs font-bold text-[#18181B]">${item.period}</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-zinc-500">${item.era}</span>
+            </div>
+
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#18181B] mt-2">${item.title}</h3>
+
+            <div class="mt-4 p-4 rounded-2xl bg-[#ECFDF5] border-2 border-[#18181B]">
+              <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-[#18181B] mb-1">Verified Historical Record</div>
+              <p class="text-sm text-zinc-800 leading-relaxed">${item.verifiedFact}</p>
+            </div>
+
+            <div class="mt-3 p-4 rounded-2xl bg-[#F5F3FF] border-2 border-[#18181B]">
+              <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-[#18181B] mb-1">Editorial Observation</div>
+              <p class="text-sm text-zinc-700 leading-relaxed">${item.editorialContext}</p>
+            </div>
+
+            <div class="mt-4 pt-4 border-t-2 border-dashed border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.formats.map(f => `<span class="px-2.5 py-1 rounded-lg bg-[#FAF9F5] border border-[#18181B] font-mono text-[10px] font-semibold text-[#18181B]">${f}</span>`).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                ${item.sources.map(s => `
+                  <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#18181B] underline decoration-[#FFA6DF] decoration-2 underline-offset-4 hover:bg-[#FFA6DF]/40 px-1 rounded">
+                    <span>${s.label}</span>
+                    <span>&#8599;</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } else {
+        timelineEl.innerHTML = `
+          <div class="rounded-3xl bg-[#FEF9C3] neo-box p-6">
+            <div class="inline-block px-3 py-1 rounded-lg bg-white border-2 border-[#18181B] font-mono text-[11px] font-bold text-[#18181B] mb-3">
+              [SAMPLE PLACEHOLDER STRUCTURE — RESEARCH PENDING]
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#18181B]">Historical Timeline for ${c.name} Not Yet Published</h3>
+            <p class="text-sm text-zinc-700 mt-2 leading-relaxed">
+              In accordance with Marketing Atlas’s accuracy charter, historical dates, media milestones, and primary references for ${c.name} will only be published once verified against archival sources. Switch to <strong>United Kingdom</strong>, <strong>India</strong>, or <strong>Japan</strong> to explore complete verified timelines.
+            </p>
+          </div>
+        `;
+      }
+
+      // Recency Filter Buttons
+      const btnAll = document.getElementById('country-filter-all-recent');
+      const btn12m = document.getElementById('country-filter-12m');
+      if (btnAll && btn12m) {
+        const activeCls = 'px-4 py-2 rounded-full font-mono text-xs font-bold bg-[#C6F67A] text-[#18181B] neo-btn';
+        const idleCls = 'px-4 py-2 rounded-full font-mono text-xs font-semibold bg-white text-[#18181B] neo-btn hover:bg-[#FFFDF0]';
+        btnAll.className = state.countryCampaignRecency === 'all' ? activeCls : idleCls;
+        btn12m.className = state.countryCampaignRecency === '12m' ? activeCls : idleCls;
+      }
+
+      const grid = document.getElementById('country-campaigns-grid');
+      if (!isVerified) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-[#FEF9C3] neo-box p-6">
+            <div class="inline-block px-3 py-1 rounded-lg bg-white border-2 border-[#18181B] font-mono text-[11px] font-bold text-[#18181B] mb-3">
+              [SAMPLE PLACEHOLDER STRUCTURE — RESEARCH PENDING]
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-[#18181B]">Notable Campaigns for ${c.name} Pending Verification</h3>
+            <p class="text-sm text-zinc-700 mt-2 leading-relaxed">
+              No campaigns, agencies, or results have been fabricated for ${c.name}. Explore our verified dossiers for the <strong>United Kingdom</strong>, <strong>India</strong>, or <strong>Japan</strong> to inspect full case studies with clickable citations.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const filteredCampaigns = c.campaigns.filter(camp =>
+        state.countryCampaignRecency === '12m' ? camp.isLast12Months : true
+      );
+
+      if (filteredCampaigns.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white neo-box p-8 text-center">
+            <p class="font-mono text-xs text-zinc-600">No verified campaigns match the 12-month filter for ${c.name}.</p>
+            <button onclick="setCountryRecency('all')" class="mt-3 px-4 py-2 rounded-full bg-[#C6F67A] neo-btn font-mono text-xs font-bold text-[#18181B]">Show all recent campaigns</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredCampaigns.map((camp, idx) => renderCampaignCard(camp, idx)).join('');
+    }
+
+    /**
+     * Reusable Neo-Brutalist Campaign Card HTML Builder
+     */
+    const CARD_TINTS = ['bg-[#FFFDF0]', 'bg-white', 'bg-[#F5F3FF]', 'bg-[#ECFDF5]'];
+    const BADGE_TINTS = ['bg-[#C6F67A]', 'bg-[#FDE047]', 'bg-[#FFA6DF]', 'bg-[#BAE6FD]'];
+
+    function renderCampaignCard(camp, idx = 0) {
+      const cardBg = CARD_TINTS[idx % CARD_TINTS.length];
+      const badgeBg = BADGE_TINTS[idx % BADGE_TINTS.length];
+      const numLabel = String(idx + 1).padStart(2, '0');
+
+      return `
+        <article onclick="openCampaignModal('${camp.id}')" class="${cardBg} neo-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg ${badgeBg} border-2 border-[#18181B] font-mono text-[11px] font-bold text-[#18181B]">
+                ${numLabel} / ${camp.country.toUpperCase()} &bull; ${camp.year}
+              </span>
+              ${camp.isLast12Months
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-white border-2 border-[#18181B] font-mono text-[10px] font-bold text-[#18181B]">● 12M</span>'
+                : ''
+              }
+            </div>
+
+            <div class="font-mono text-[11px] uppercase tracking-wider font-bold text-zinc-500">${camp.brand}</div>
+            <h3 class="font-serif text-2xl font-bold text-[#18181B] mt-1 leading-snug group-hover:underline decoration-[#FFA6DF] decoration-4 underline-offset-4">
+              ${camp.name}
+            </h3>
+
+            <div class="font-mono text-[11px] text-zinc-600 mt-2">
+              <strong>Agency:</strong> ${camp.agency}
+            </div>
+
+            <p class="text-sm text-zinc-700 mt-3 line-clamp-3 leading-relaxed">
+              ${camp.creativeIdea}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t-2 border-dashed border-zinc-300">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="px-2.5 py-0.5 rounded-md bg-white border border-[#18181B] font-mono text-[10px] font-semibold text-[#18181B]">${camp.industry}</span>
+              ${camp.channels.slice(0, 2).map(ch => `<span class="px-2.5 py-0.5 rounded-md bg-[#FAF9F5] border border-zinc-400 font-mono text-[10px] text-zinc-700">${ch}</span>`).join('')}
+            </div>
+
+            <div class="w-full py-2.5 px-4 rounded-xl bg-white border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] group-hover:bg-[#18181B] group-hover:text-white transition flex items-center justify-between font-mono text-xs font-bold text-[#18181B]">
+              <span>View Case Study</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Open Full Detailed Campaign Case Study Modal
+     */
+    function openCampaignModal(campaignId) {
+      const camp = getAllCampaigns().find(c => c.id === campaignId);
+      if (!camp) return;
+
+      const modal = document.getElementById('campaign-modal');
+      const body = document.getElementById('campaign-modal-body');
+
+      body.innerHTML = `
+        <div class="pr-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3 font-mono text-[11px] font-bold">
+            <span class="px-3 py-1 rounded-lg bg-[#C6F67A] border-2 border-[#18181B] text-[#18181B]">${camp.country} &bull; ${camp.year}</span>
+            <span class="px-3 py-1 rounded-lg bg-[#BAE6FD] border-2 border-[#18181B] text-[#18181B]">${camp.industry}</span>
+            ${camp.isLast12Months ? '<span class="px-3 py-1 rounded-lg bg-[#FFA6DF] border-2 border-[#18181B] text-[#18181B]">Last 12 Months</span>' : ''}
+          </div>
+
+          <div class="font-mono text-xs uppercase tracking-wider font-bold text-zinc-500">${camp.brand}</div>
+          <h2 id="modal-campaign-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-1">${camp.name}</h2>
+          <p class="font-mono text-xs text-zinc-600 mt-2"><strong class="text-[#18181B]">Agency:</strong> ${camp.agency}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          <div class="p-4 rounded-2xl bg-[#FFFDF0] border-2 border-[#18181B]">
+            <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500 mb-1.5">Campaign Objective</div>
+            <p class="text-sm text-zinc-800 leading-relaxed">${camp.objective}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FFFDF0] border-2 border-[#18181B]">
+            <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500 mb-1.5">Target Audience</div>
+            <p class="text-sm text-zinc-800 leading-relaxed">${camp.targetAudience}</p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-2xl bg-white border-2 border-[#18181B]">
+          <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-[#18181B] mb-1.5">Creative Idea &amp; Central Message</div>
+          <p class="text-sm text-zinc-800 leading-relaxed">${camp.creativeIdea}</p>
+        </div>
+
+        <div class="mt-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500 mb-2">Marketing Channels Used</div>
+          <div class="flex flex-wrap gap-2">
+            ${camp.channels.map(ch => `<span class="px-3 py-1 rounded-lg bg-[#FAF9F5] border-2 border-[#18181B] font-mono text-xs font-semibold text-[#18181B]">${ch}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-3">
+          <div class="p-4 rounded-2xl bg-[#F5F3FF] border-2 border-[#18181B]">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-[#D8B4FE] border border-[#18181B] font-mono text-[10px] uppercase font-bold text-[#18181B]">Editorial Observation</span>
+              <span class="font-serif text-sm font-bold text-[#18181B]">Why This Campaign Is Noteworthy</span>
+            </div>
+            <p class="text-sm text-zinc-800 leading-relaxed">${camp.noteworthyEditorial}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#ECFDF5] border-2 border-[#18181B]">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded bg-[#C6F67A] border border-[#18181B] font-mono text-[10px] uppercase font-bold text-[#18181B]">Verified / Reported Evidence</span>
+              <span class="font-serif text-sm font-bold text-[#18181B]">Documented Impact &amp; Results</span>
+            </div>
+            <p class="text-sm text-zinc-800 leading-relaxed">${camp.impactVerified}</p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t-2 border-dashed border-zinc-300">
+          <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-zinc-500 mb-2.5">Reliable Source Links</div>
+          <div class="flex flex-col gap-2">
+            ${camp.sources.map(s => `
+              <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#C6F67A] border-2 border-[#18181B] shadow-[2px_2px_0px_#18181B] font-mono text-xs font-semibold text-[#18181B] transition">
+                <span class="truncate">${s.label}</span>
+                <span class="shrink-0">&#8599;</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCampaignModal() {
+      document.getElementById('campaign-modal')?.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Render Global Campaign Library with Multi-Criteria Filters
+     */
+    function renderCampaignLibrary() {
+      const all = getAllCampaigns();
+      const { search, country, industry, year } = state.libraryFilters;
+      const q = search.trim().toLowerCase();
+
+      const filtered = all.filter(camp => {
+        if (country !== 'all' && camp.countryId !== country) return false;
+        if (industry !== 'all' && camp.industry !== industry) return false;
+        if (year === 'last12' && !camp.isLast12Months) return false;
+        if (year !== 'all' && year !== 'last12' && String(camp.year) !== year) return false;
+
+        if (q) {
+          const haystack = `${camp.name} ${camp.brand} ${camp.agency} ${camp.country} ${camp.industry} ${camp.channels.join(' ')} ${camp.creativeIdea}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById('lib-result-count');
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} of ${all.length} verified notable campaigns`;
+      }
+
+      const grid = document.getElementById('library-campaigns-grid');
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white neo-box p-10 text-center">
+            <p class="font-mono text-xs text-zinc-600">No verified campaigns match your current filters.</p>
+            <button onclick="resetLibraryFilters()" class="mt-3 px-4 py-2 rounded-full bg-[#C6F67A] neo-btn font-mono text-xs font-bold text-[#18181B]">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((camp, idx) => renderCampaignCard(camp, idx)).join('');
+    }
+
+    function setCountryRecency(mode) {
+      state.countryCampaignRecency = mode;
+      renderCountryExplorer();
+    }
+
+    function resetLibraryFilters() {
+      state.libraryFilters = { search: '', country: 'all', industry: 'all', year: 'all' };
+      document.getElementById('lib-search').value = '';
+      document.getElementById('lib-country').value = 'all';
+      document.getElementById('lib-industry').value = 'all';
+      document.getElementById('lib-year').value = 'all';
+      renderCampaignLibrary();
+    }
+
+    /**
+     * Populate Static Filter Dropdowns & Wire Up Event Listeners
+     */
+    function initUIControls() {
+      const countrySwitcher = document.getElementById('country-switcher-select');
+      if (countrySwitcher) {
+        countrySwitcher.innerHTML = ATLAS_DATA.map(c =>
+          `<option value="${c.id}">${c.name}${c.status === 'pending' ? ' (Pending)' : ''}</option>`
+        ).join('');
+        countrySwitcher.value = state.selectedCountryId;
+        countrySwitcher.addEventListener('change', (e) => selectCountry(e.target.value, true));
+      }
+
+      const libCountry = document.getElementById('lib-country');
+      const verifiedCountries = ATLAS_DATA.filter(c => c.status === 'verified');
+      if (libCountry) {
+        libCountry.innerHTML = '<option value="all">All Verified Countries</option>' +
+          verifiedCountries.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      }
+
+      const libIndustry = document.getElementById('lib-industry');
+      const uniqueIndustries = [...new Set(getAllCampaigns().map(c => c.industry))].sort();
+      if (libIndustry) {
+        libIndustry.innerHTML = '<option value="all">All Industries</option>' +
+          uniqueIndustries.map(ind => `<option value="${ind}">${ind}</option>`).join('');
+      }
+
+      document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav');
+          if (target === 'timeline') {
+            state.countrySubTab = 'both';
+            switchView('country');
+          } else {
+            switchView(target);
+          }
+        });
+      });
+
+      document.getElementById('brand-home-btn')?.addEventListener('click', () => switchView('globe'));
+      document.getElementById('nav-active-country-pill')?.addEventListener('click', () => {
+        state.countrySubTab = 'both';
+        switchView('country');
+      });
+      document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+        document.getElementById('mobile-nav')?.classList.toggle('hidden');
+      });
+
+      document.getElementById('open-country-explorer-btn')?.addEventListener('click', () => {
+        state.countrySubTab = 'both';
+        switchView('country');
+      });
+      document.getElementById('return-to-globe-btn')?.addEventListener('click', () => switchView('globe'));
+      document.getElementById('library-back-globe')?.addEventListener('click', () => switchView('globe'));
+      document.getElementById('about-explore-btn')?.addEventListener('click', () => switchView('globe'));
+
+      document.getElementById('tab-btn-both')?.addEventListener('click', () => { state.countrySubTab = 'both'; renderCountryExplorer(); });
+      document.getElementById('tab-btn-history')?.addEventListener('click', () => { state.countrySubTab = 'history'; renderCountryExplorer(); });
+      document.getElementById('tab-btn-campaigns')?.addEventListener('click', () => { state.countrySubTab = 'campaigns'; renderCountryExplorer(); });
+
+      document.getElementById('country-filter-all-recent')?.addEventListener('click', () => setCountryRecency('all'));
+      document.getElementById('country-filter-12m')?.addEventListener('click', () => setCountryRecency('12m'));
+
+      // Floating AI Buddy Controls
+      const buddyBubble = document.getElementById('buddy-bubble');
+      document.getElementById('buddy-close-btn')?.addEventListener('click', () => {
+        buddyBubble?.classList.add('hidden');
+      });
+      document.getElementById('buddy-toggle-btn')?.addEventListener('click', () => {
+        buddyBubble?.classList.toggle('hidden');
+      });
+
+      // Live Country Search on Globe Landing Page
+      const searchInput = document.getElementById('globe-country-search');
+      const searchResults = document.getElementById('globe-search-results');
+
+      const updateSearchDropdown = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          searchResults.classList.add('hidden');
+          return;
+        }
+        const matches = ATLAS_DATA.filter(c =>
+          c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q)
+        );
+        if (matches.length === 0) {
+          searchResults.innerHTML = `<div class="p-3.5 font-mono text-xs text-zinc-500">No country found in current Atlas index.</div>`;
+        } else {
+          searchResults.innerHTML = matches.map(c => `
+            <button data-select-country="${c.id}" class="w-full text-left px-4 py-3 hover:bg-[#FFFDF0] flex items-center justify-between border-b border-zinc-200 last:border-b-0 transition">
+              <div>
+                <div class="font-serif text-sm font-bold text-[#18181B]">${c.name}</div>
+                <div class="font-mono text-[10px] text-zinc-500">${c.region}</div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#18181B] ${c.status === 'verified' ? 'bg-[#C6F67A] text-[#18181B]' : 'bg-[#FDE047] text-[#18181B]'}">
+                ${c.status === 'verified' ? 'Verified' : 'Pending'}
+              </span>
+            </button>
+          `).join('');
+
+          searchResults.querySelectorAll('[data-select-country]').forEach(item => {
+            item.addEventListener('click', () => {
+              selectCountry(item.getAttribute('data-select-country'), true);
+              searchInput.value = '';
+              searchResults.classList.add('hidden');
+            });
+          });
+        }
+        searchResults.classList.remove('hidden');
+      };
+
+      searchInput?.addEventListener('input', updateSearchDropdown);
+      document.addEventListener('click', (e) => {
+        if (!searchInput?.contains(e.target) && !searchResults?.contains(e.target)) {
+          searchResults?.classList.add('hidden');
+        }
+      });
+
+      // Library Filter Listeners
+      document.getElementById('lib-search')?.addEventListener('input', (e) => {
+        state.libraryFilters.search = e.target.value;
+        renderCampaignLibrary();
+      });
+      document.getElementById('lib-country')?.addEventListener('change', (e) => {
+        state.libraryFilters.country = e.target.value;
+        renderCampaignLibrary();
+      });
+      document.getElementById('lib-industry')?.addEventListener('change', (e) => {
+        state.libraryFilters.industry = e.target.value;
+        renderCampaignLibrary();
+      });
+      document.getElementById('lib-year')?.addEventListener('change', (e) => {
+        state.libraryFilters.year = e.target.value;
+        renderCampaignLibrary();
+      });
+      document.getElementById('lib-reset-filters')?.addEventListener('click', resetLibraryFilters);
+
+      // Modal Close Handlers
+      document.getElementById('close-modal-btn')?.addEventListener('click', closeCampaignModal);
+      document.getElementById('campaign-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'campaign-modal') closeCampaignModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCampaignModal();
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 5. BOOTSTRAP ON WINDOW LOAD
+     * =========================================================================
+     */
+    window.onload = function () {
+      initUIControls();
+      renderGlobeQuickPills();
+      renderGlobeSidePanel();
+      switchView('globe');
+      GlobeEngine.init();
+    };
+  </script>
+</body>
+</html>
