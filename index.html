@@ -813,6 +813,13 @@
             gap: 1.75rem;
         }
 
+        /* Symmetrical 2x2 Grid for 4 Live Trial Projects */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
         .card {
             background: var(--bg-card);
             border: var(--border-w) solid var(--ink);
@@ -1402,6 +1409,9 @@
             .mobile-toggle {
                 display: inline-flex;
             }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
             .hero {
                 padding: 7.25rem 1.25rem 3.5rem;
             }
@@ -1521,7 +1531,7 @@
         <div class="mobile-drawer" id="mobileDrawer">
             <a href="#services">01. Services &amp; Frameworks</a>
             <a href="#writing">02. Writing Samples</a>
-            <a href="#projects">03. Trial Projects (AI Tools)</a>
+            <a href="#projects">03. Trial Projects &amp; Atlas</a>
             <a href="#contact" style="background: var(--pastel-lime); border-color: var(--ink); font-weight: 600;">Let's Connect &rarr;</a>
         </div>
     </div>
@@ -1536,32 +1546,26 @@
                 <!-- Left Bot: Cranking operations gear & pulsing data sparks -->
                 <div class="ops-bot-left">
                     <svg viewBox="0 0 112 96" width="108" height="92" fill="none">
-                        <!-- Dotted operational data stream shooting toward headline -->
                         <path class="ops-data-line" d="M74 34 Q 94 22, 108 32" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
                         <circle class="ops-spark-pop" cx="105" cy="30" r="3.5" fill="#CCF782" stroke="#18181B" stroke-width="1.5"/>
 
-                        <!-- Spinning Gear being cranked -->
                         <g class="ops-gear-turn">
                             <circle cx="76" cy="56" r="12" fill="#FFE66D" stroke="#18181B" stroke-width="2" stroke-dasharray="4.5 2.8"/>
                             <circle cx="76" cy="56" r="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
                         </g>
 
-                        <!-- Cute Ops Bot -->
                         <line x1="36" y1="12" x2="36" y2="21" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="36" cy="10" r="3.8" fill="#FFB3E6" stroke="#18181B" stroke-width="2"/>
                         <rect x="14" y="21" width="44" height="36" rx="12" fill="#CCF782" stroke="#18181B" stroke-width="2.2"/>
                         <rect x="20" y="28" width="32" height="20" rx="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
-                        <!-- Focused Blinking Eyes -->
                         <circle class="bot-eye-blink" cx="30" cy="37" r="2.2" fill="#18181B"/>
                         <circle class="bot-eye-blink" cx="42" cy="37" r="2.2" fill="#18181B"/>
                         <circle cx="25.5" cy="41" r="1.8" fill="#FFB3E6"/>
                         <circle cx="46.5" cy="41" r="1.8" fill="#FFB3E6"/>
                         <path d="M32.5 41.5C34.2 43.8 37.8 43.8 39.5 41.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
 
-                        <!-- Cranking Arm -->
                         <path class="ops-arm-crank" d="M56 44 L71 53" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>
 
-                        <!-- Little Legs -->
                         <rect x="24" y="57" width="8" height="10" rx="4" fill="#18181B"/>
                         <rect x="40" y="57" width="8" height="10" rx="4" fill="#18181B"/>
                     </svg>
@@ -1571,31 +1575,25 @@
                 <!-- Right Bot: Painting the strategic pink glow with sparkles -->
                 <div class="ops-bot-right">
                     <svg viewBox="0 0 112 96" width="108" height="92" fill="none">
-                        <!-- Dotted sparkle trail toward the pink highlight -->
                         <path class="ops-data-line" d="M38 42 Q 18 32, 6 44" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
-                        <!-- Floating Sparkles -->
                         <path class="ops-spark-pop" d="M12 22 L14 27 L19 29 L14 31 L12 36 L10 31 L5 29 L10 27 Z" fill="#FFB3E6" stroke="#18181B" stroke-width="1.4" stroke-linejoin="round"/>
                         <circle class="ops-spark-pop" cx="26" cy="18" r="2.8" fill="#FFE66D" stroke="#18181B" stroke-width="1.4"/>
 
-                        <!-- Highlighter Wand -->
                         <g class="ops-wand-paint">
                             <rect x="24" y="43" width="22" height="8" rx="3" transform="rotate(-24 24 43)" fill="#FFB3E6" stroke="#18181B" stroke-width="2"/>
                             <rect x="19" y="45" width="7" height="8" rx="2" transform="rotate(-24 19 45)" fill="#18181B"/>
                         </g>
 
-                        <!-- Cute Painter Bot -->
                         <line x1="74" y1="12" x2="74" y2="21" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="74" cy="10" r="3.8" fill="#B3ECFF" stroke="#18181B" stroke-width="2"/>
                         <rect x="52" y="21" width="44" height="36" rx="12" fill="#D6B8FF" stroke="#18181B" stroke-width="2.2"/>
                         <rect x="58" y="28" width="32" height="20" rx="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
-                        <!-- Happy Painter Eyes (^ ^) -->
                         <path d="M64.5 38C65.8 35 69 35 70.3 38" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                         <path d="M77.7 38C79 35 82.2 35 83.5 38" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                         <circle cx="63.5" cy="41.5" r="1.8" fill="#FFB3E6"/>
                         <circle cx="84.5" cy="41.5" r="1.8" fill="#FFB3E6"/>
                         <path d="M70.5 41.5C72.2 44 75.8 44 77.5 41.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
 
-                        <!-- Little Legs -->
                         <rect x="62" y="57" width="8" height="10" rx="4" fill="#18181B"/>
                         <rect x="78" y="57" width="8" height="10" rx="4" fill="#18181B"/>
                     </svg>
@@ -1604,7 +1602,6 @@
             </div>
 
             <div class="hero-eyebrow">
-                <!-- Tiny Peeker Bot perched above the green operational dot -->
                 <svg class="pill-peeker-bot" viewBox="0 0 40 34" fill="none" aria-hidden="true">
                     <line x1="20" y1="3" x2="20" y2="9" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                     <circle cx="20" cy="3" r="2.6" fill="#FFE66D" stroke="#18181B" stroke-width="1.6"/>
@@ -1612,7 +1609,6 @@
                     <rect x="10" y="13.5" width="20" height="12" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
                     <circle class="bot-eye-blink" cx="16" cy="19" r="1.7" fill="#18181B"/>
                     <circle class="bot-eye-blink" cx="24" cy="19" r="1.7" fill="#18181B"/>
-                    <!-- Tiny paws gripping the pill -->
                     <circle cx="11" cy="29" r="3" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8"/>
                     <circle cx="29" cy="29" r="3" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8"/>
                 </svg>
@@ -1712,7 +1708,7 @@
             </div>
 
             <div class="sticker-pill sticker-bottom-right">
-                3 live AI trial tools ready to launch
+                4 live interactive tools ready to launch
             </div>
         </div>
     </header>
@@ -1740,24 +1736,20 @@
                             <span class="card-badge" style="background: var(--pastel-lime);">Search Growth</span>
                             <span class="card-bot-badge" title="AEO & GEO Bot" aria-hidden="true">
                                 <svg class="card-bot-svg" viewBox="0 0 64 64" fill="none">
-                                    <!-- Pop-up Geo Pin on hover -->
                                     <g class="bot-pop-reward">
                                         <path d="M53 4C49.7 4 47 6.5 47 9.7C47 13.8 53 19 53 19C53 19 59 13.8 59 9.7C59 6.5 56.3 4 53 4Z" fill="#FFB3E6" stroke="#18181B" stroke-width="1.8"/>
                                         <circle cx="53" cy="9.5" r="2" fill="#FFFFFF" stroke="#18181B" stroke-width="1.4"/>
                                     </g>
-                                    <!-- Bot -->
                                     <g class="bot-body-bounce">
                                         <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                                         <circle cx="29" cy="9" r="3" fill="#CCF782" stroke="#18181B" stroke-width="1.8"/>
                                         <rect x="11" y="17" width="36" height="30" rx="10" fill="#CCF782" stroke="#18181B" stroke-width="2"/>
                                         <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
-                                        <!-- Scanning Eyes -->
                                         <g class="bot-face-work">
                                             <circle class="bot-eye-blink" cx="24" cy="30.5" r="2" fill="#18181B"/>
                                             <circle class="bot-eye-blink" cx="34" cy="30.5" r="2" fill="#18181B"/>
                                             <line x1="26.5" y1="35.5" x2="31.5" y2="35.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
                                         </g>
-                                        <!-- Happy Found Eyes (^ ^) -->
                                         <g class="bot-face-happy">
                                             <path d="M21 31.5C22 29 24.5 29 25.5 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                                             <path d="M32.5 31.5C33.5 29 36 29 37 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
@@ -1768,7 +1760,6 @@
                                         <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
                                         <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
                                     </g>
-                                    <!-- Tiny Magnifying Glass -->
                                     <g class="bot-scan-tool">
                                         <circle cx="49" cy="44" r="6.5" fill="#B3ECFF" fill-opacity="0.9" stroke="#18181B" stroke-width="1.8"/>
                                         <line x1="54" y1="49" x2="59" y2="54" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
@@ -1792,18 +1783,15 @@
                             <span class="card-badge" style="background: var(--pastel-yellow);">Governance</span>
                             <span class="card-bot-badge" title="Compliance Audit Bot" aria-hidden="true">
                                 <svg class="card-bot-svg" viewBox="0 0 64 64" fill="none">
-                                    <!-- Pop-up Verified Checkmark on hover -->
                                     <g class="bot-pop-reward">
                                         <circle cx="52" cy="12" r="8" fill="#CCF782" stroke="#18181B" stroke-width="1.8"/>
                                         <path d="M48.5 12L51 14.5L56 9.5" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                     </g>
-                                    <!-- Bot -->
                                     <g class="bot-body-bounce">
                                         <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                                         <circle cx="29" cy="9" r="3" fill="#FFE66D" stroke="#18181B" stroke-width="1.8"/>
                                         <rect x="11" y="17" width="36" height="30" rx="10" fill="#FFE66D" stroke="#18181B" stroke-width="2"/>
                                         <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
-                                        <!-- Researcher Glasses -->
                                         <g class="bot-face-work">
                                             <circle cx="24" cy="31" r="3.6" fill="#B3ECFF" fill-opacity="0.45" stroke="#18181B" stroke-width="1.5"/>
                                             <circle cx="34" cy="31" r="3.6" fill="#B3ECFF" fill-opacity="0.45" stroke="#18181B" stroke-width="1.5"/>
@@ -1811,7 +1799,6 @@
                                             <circle cx="24.5" cy="31" r="1.2" fill="#18181B"/>
                                             <circle cx="34.5" cy="31" r="1.2" fill="#18181B"/>
                                         </g>
-                                        <!-- Happy Verified Eyes (^ ^) -->
                                         <g class="bot-face-happy">
                                             <path d="M21 31.5C22 29 24.5 29 25.5 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                                             <path d="M32.5 31.5C33.5 29 36 29 37 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
@@ -1822,7 +1809,6 @@
                                         <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
                                         <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
                                     </g>
-                                    <!-- Tiny Clipboard -->
                                     <g class="bot-scan-tool">
                                         <rect x="44" y="36" width="14" height="18" rx="2.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
                                         <rect x="48" y="34" width="6" height="3" rx="1" fill="#D6B8FF" stroke="#18181B" stroke-width="1.4"/>
@@ -1849,23 +1835,19 @@
                             <span class="card-badge" style="background: var(--pastel-lavender);">Systems</span>
                             <span class="card-bot-badge" title="Workflow Automation Bot" aria-hidden="true">
                                 <svg class="card-bot-svg" viewBox="0 0 64 64" fill="none">
-                                    <!-- Pop-up Lightning Spark on hover -->
                                     <g class="bot-pop-reward">
                                         <polygon points="53,4 47,14 52,14 50,22 59,11 54,11" fill="#FFE66D" stroke="#18181B" stroke-width="1.6" stroke-linejoin="round"/>
                                     </g>
-                                    <!-- Bot -->
                                     <g class="bot-body-bounce">
                                         <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                                         <circle cx="29" cy="9" r="3" fill="#D6B8FF" stroke="#18181B" stroke-width="1.8"/>
                                         <rect x="11" y="17" width="36" height="30" rx="10" fill="#D6B8FF" stroke="#18181B" stroke-width="2"/>
                                         <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
-                                        <!-- Working Eyes -->
                                         <g class="bot-face-work">
                                             <circle class="bot-eye-blink" cx="24" cy="30.5" r="2" fill="#18181B"/>
                                             <circle class="bot-eye-blink" cx="34" cy="30.5" r="2" fill="#18181B"/>
                                             <path d="M26.5 35.5Q29 33.8 31.5 35.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
                                         </g>
-                                        <!-- Happy Eyes (^ ^) -->
                                         <g class="bot-face-happy">
                                             <path d="M21 31.5C22 29 24.5 29 25.5 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                                             <path d="M32.5 31.5C33.5 29 36 29 37 31.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
@@ -1876,7 +1858,6 @@
                                         <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
                                         <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
                                     </g>
-                                    <!-- Spinning Gear -->
                                     <g class="bot-gear-spin">
                                         <circle cx="51" cy="45" r="7" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8" stroke-dasharray="3.5 2.2"/>
                                         <circle cx="51" cy="45" r="2.6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
@@ -1947,17 +1928,17 @@
             </article>
         </section>
 
-        <!-- SECTION 3: EXPLORE TRIAL PROJECTS -->
+        <!-- SECTION 3: EXPLORE TRIAL PROJECTS (UPDATED WITH MARKETING ATLAS) -->
         <section class="content-section reveal" id="projects">
             <div class="section-header">
                 <div>
                     <span class="section-kicker" style="background: var(--pastel-lavender);">03. Interactive Sandbox</span>
                     <h2 class="section-title">Explore Trial Projects</h2>
                 </div>
-                <span class="section-count">03 LIVE TOOLS</span>
+                <span class="section-count">04 LIVE TOOLS</span>
             </div>
 
-            <div class="grid-3">
+            <div class="grid-2">
                 <article class="card">
                     <div>
                         <div class="card-top-row">
@@ -1999,6 +1980,22 @@
                     </div>
                     <a href="tool-client-onboarding.html" class="card-btn">
                         <span>Launch Tool</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </article>
+
+                <!-- NEW: MARKETING ATLAS INTERACTIVE 3D GLOBE PROJECT -->
+                <article class="card" style="background: var(--pastel-cream);">
+                    <div>
+                        <div class="card-top-row">
+                            <span class="tool-number" style="background: var(--pastel-pink);">04</span>
+                            <span class="tool-live-tag">3D Research Atlas</span>
+                        </div>
+                        <h3>4. Marketing Atlas (3D Globe)</h3>
+                        <p>An interactive 3D global marketing museum tracing chronological advertising histories and verified notable campaigns across borders.</p>
+                    </div>
+                    <a href="marketing-atlas.html" class="card-btn">
+                        <span>Launch Atlas</span>
                         <span class="arrow">&rarr;</span>
                     </a>
                 </article>
@@ -2057,17 +2054,12 @@
 
         <button type="button" class="buddy-btn" id="buddyBtn" aria-label="Interact with AI Tour Guide Bot" title="Click me!">
             <svg viewBox="0 0 68 74" width="54" height="58" fill="none">
-                <!-- Antenna -->
                 <line x1="34" y1="7" x2="34" y2="16" stroke="#18181B" stroke-width="2.6" stroke-linecap="round"/>
                 <circle cx="34" cy="6" r="4.2" fill="#FFB3E6" stroke="#18181B" stroke-width="2.2"/>
-                <!-- Ears -->
                 <rect x="6" y="27" width="6" height="12" rx="3" fill="#FFE66D" stroke="#18181B" stroke-width="2.2"/>
                 <rect x="56" y="27" width="6" height="12" rx="3" fill="#FFE66D" stroke="#18181B" stroke-width="2.2"/>
-                <!-- Main Body -->
                 <rect x="12" y="16" width="44" height="39" rx="13" fill="#B3ECFF" stroke="#18181B" stroke-width="2.6"/>
-                <!-- Screen Face -->
                 <rect x="18" y="23" width="32" height="22" rx="7" fill="#FFFFFF" stroke="#18181B" stroke-width="2.2"/>
-                <!-- Normal Blinking Eyes -->
                 <g class="buddy-eyes-normal">
                     <circle class="bot-eye-blink" cx="28" cy="32.5" r="2.6" fill="#18181B"/>
                     <circle class="bot-eye-blink" cx="40" cy="32.5" r="2.6" fill="#18181B"/>
@@ -2075,7 +2067,6 @@
                     <circle cx="44.5" cy="37" r="2" fill="#FFB3E6"/>
                     <path d="M30 37.5C31.8 40 36.2 40 38 37.5" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
                 </g>
-                <!-- Happy Eyes on Click (^ ^) -->
                 <g class="buddy-eyes-happy">
                     <path d="M24.5 34C26 30.5 29.5 30.5 31 34" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
                     <path d="M37 34C38.5 30.5 42 30.5 43.5 34" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
@@ -2083,7 +2074,6 @@
                     <circle cx="44.5" cy="37.5" r="2.2" fill="#FFB3E6"/>
                     <path d="M29.5 37.5C31.8 41 36.2 41 38.5 37.5" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
                 </g>
-                <!-- Walking Legs -->
                 <rect class="buddy-leg-l" x="22" y="55" width="9" height="12" rx="4.5" fill="#18181B"/>
                 <rect class="buddy-leg-r" x="37" y="55" width="9" height="12" rx="4.5" fill="#18181B"/>
             </svg>
@@ -2107,7 +2097,6 @@
                 const mobileToggle = document.getElementById('mobileToggle');
                 const mobileDrawer = document.getElementById('mobileDrawer');
 
-                // Walkthrough Buddy elements
                 const walkthroughBuddy = document.getElementById('walkthroughBuddy');
                 const buddyBubble = document.getElementById('buddyBubble');
                 const buddyText = document.getElementById('buddyText');
@@ -2121,23 +2110,19 @@
                     top: { text: "Hi! I'm Pratyusha's AI buddy—scroll down for a quick tour!", bg: "#FFFFFF" },
                     services: { text: "Watch my bot friends find GEO rankings & verify compliance!", bg: "#FFF7DF" },
                     writing: { text: "SEO + AEO + GEO—check out the thought leadership hub!", bg: "#FFEAF8" },
-                    projects: { text: "Try my 3 live AI cousins right here—click any tool!", bg: "#F3ECFF" },
+                    projects: { text: "Try all 4 live interactive tools—including the 3D Marketing Atlas!", bg: "#F3ECFF" },
                     contact: { text: "Ready to build something big? Let's say hi!", bg: "#F1FFCF" }
                 };
 
                 const buddyClickQuotes = [
                     "Beep boop! Everything here is 100% strategy + zero fluff.",
                     "My AEO buddy just found another #1 ranking!",
-                    "Compliance checked, workflows automated, coffee poured!",
-                    "Click any service or trial tool to see it in action!"
+                    "Spin the 3D globe in Marketing Atlas down in Trial Tools!",
+                    "Compliance checked, workflows automated, coffee poured!"
                 ];
 
                 let activeLink = null;
 
-                /**
-                 * Moves and resizes the sliding pastel pill behind a target nav link.
-                 * @param {HTMLElement|null} linkEl
-                 */
                 function movePillTo(linkEl) {
                     if (!navPill || !navLinksWrap) return;
                     if (!linkEl) {
@@ -2155,7 +2140,6 @@
                     navPill.classList.add('is-visible');
                 }
 
-                // Hover tracking for gliding pastel pill
                 navLinks.forEach((link) => {
                     link.addEventListener('mouseenter', () => movePillTo(link));
                     link.addEventListener('focus', () => movePillTo(link));
@@ -2167,7 +2151,6 @@
                     });
                 }
 
-                // Scroll handler: floating dock morph + reading progress + scroll-reactive bot tilt
                 function handleScroll() {
                     const scrollY = window.scrollY || window.pageYOffset;
                     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -2199,7 +2182,6 @@
                 });
                 handleScroll();
 
-                // Scroll-Spy via IntersectionObserver to automatically glide the nav pill
                 const sections = ['services', 'writing', 'projects']
                     .map((id) => document.getElementById(id))
                     .filter(Boolean);
@@ -2225,7 +2207,6 @@
                     sections.forEach((sec) => spyObserver.observe(sec));
                 }
 
-                // Clear active pill when scrolled back to very top hero
                 window.addEventListener(
                     'scroll',
                     () => {
@@ -2237,7 +2218,6 @@
                     { passive: true }
                 );
 
-                // Walkthrough Buddy section guide observer
                 const buddySections = ['top', 'services', 'writing', 'projects', 'contact']
                     .map((id) => document.getElementById(id))
                     .filter(Boolean);
@@ -2261,7 +2241,6 @@
                     buddySections.forEach((sec) => buddyObserver.observe(sec));
                 }
 
-                // Walkthrough Buddy interactive hop & bubble toggle
                 if (buddyBtn && walkthroughBuddy && buddyBubble && buddyText) {
                     buddyBtn.addEventListener('click', () => {
                         bubbleDismissed = false;
@@ -2286,7 +2265,6 @@
                     });
                 }
 
-                // Mobile drawer toggle
                 if (mobileToggle && mobileDrawer) {
                     mobileToggle.addEventListener('click', () => {
                         const isOpen = mobileDrawer.classList.toggle('is-open');
@@ -2301,7 +2279,6 @@
                     });
                 }
 
-                // Smooth scroll reveal for content sections
                 const revealEls = document.querySelectorAll('.reveal');
                 if ('IntersectionObserver' in window) {
                     const revealObserver = new IntersectionObserver(
