@@ -3,237 +3,912 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workflow Automation & Systems | Pratyusha Pal</title>
+    <title>Workflow Automation &amp; Systems | Pratyusha Pal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* ==========================================================================
+           1. PRATYUSHA PAL DESIGN TOKENS & BASE RESET
+           ========================================================================== */
         :root {
-            --bg-base: #07090e;
-            --bg-surface: #0f141d;
-            --border-subtle: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.15);
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--text-main);
-            background-color: var(--bg-base);
-            margin: 0;
-            padding: 0;
-        }
-        header {
-            background-color: var(--bg-base);
-            padding: 4.5rem 2rem 3rem 2rem;
-            text-align: center;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        h1 { 
-            margin: 0; 
-            font-size: 2.2rem; 
-            font-weight: 600; 
-            letter-spacing: -0.025em;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-        }
-        .btn-back {
-            display: inline-block;
-            background: transparent;
-            color: var(--text-muted);
-            border: 1px solid var(--border-subtle);
-            padding: 0.5rem 1.2rem;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-bottom: 2.5rem;
-            transition: color 0.2s, border-color 0.2s;
-        }
-        .btn-back:hover {
-            color: var(--text-main);
-            border-color: var(--accent);
-        }
-        .section-title {
-            font-size: 1.25rem;
-            font-weight: 500;
-            margin-bottom: 1.25rem;
-            color: var(--text-main);
-            border-left: 3px solid var(--accent);
-            padding-left: 0.75rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.75rem;
-            margin-bottom: 3.5rem;
-        }
-        .project-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 2.25rem;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-        }
-        .project-card:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 0 25px var(--accent-glow);
-            transform: translateY(-2px);
-        }
-        .project-card h3 { 
-            margin-top: 0; 
-            font-size: 1.15rem; 
-            font-weight: 500;
-            letter-spacing: -0.01em;
-        }
-        .project-card p { 
-            color: var(--text-muted); 
-            font-size: 0.9rem; 
-            font-weight: 300;
-            line-height: 1.6;
+            --bg-paper: #FAF9F4;
+            --bg-card: #FFFFFF;
+            --grid-line: rgba(24, 24, 27, 0.065);
+            --ink: #18181B;
+            --ink-muted: #52525B;
+
+            /* Signature Pastel Palette */
+            --pastel-pink: #FFB3E6;
+            --pastel-lime: #CCF782;
+            --pastel-yellow: #FFE66D;
+            --pastel-lavender: #D6B8FF;
+            --pastel-sky: #B3ECFF;
+            --pastel-cream: #FFF7DF;
+
+            /* Neo-Brutalist Borders & Shadows */
+            --border-w: 2px;
+            --shadow-sm: 3px 3px 0px var(--ink);
+            --shadow-md: 5px 5px 0px var(--ink);
+            --shadow-lg: 8px 8px 0px var(--ink);
+
+            /* Typography */
+            --font-serif: 'Fraunces', Georgia, serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+            /* Motion */
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Modern Contact Banner */
-        .contact-banner {
-            background: linear-gradient(135deg, rgba(15, 20, 29, 0.9) 0%, rgba(56, 189, 248, 0.05) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 16px;
-            padding: 2.5rem;
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-            box-shadow: 0 0 40px var(--accent-glow);
+            font-family: var(--font-sans);
+            color: var(--ink);
+            background-color: var(--bg-paper);
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: top center;
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        .contact-banner h3 {
-            margin: 0;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-main);
+
+        a {
+            color: inherit;
+            text-decoration: none;
         }
-        .contact-banner p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            max-width: 600px;
+
+        /* ==========================================================================
+           2. FLOATING NAVIGATION BAR
+           ========================================================================== */
+        .nav-shell {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.15rem 1.5rem;
+            transition: padding 0.4s var(--ease-smooth);
+            pointer-events: none;
         }
-        .contact-actions {
+
+        .nav-shell.is-scrolled {
+            padding: 0.75rem 1.5rem;
+        }
+
+        .nav-bar {
+            pointer-events: auto;
+            max-width: 1120px;
+            margin: 0 auto;
             display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 0.5rem;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.65rem 1.15rem;
+            border-radius: 16px;
+            background: rgba(250, 249, 244, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: var(--border-w) solid transparent;
+            position: relative;
+            overflow: hidden;
+            transition:
+                max-width 0.45s var(--ease-smooth),
+                background-color 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease,
+                border-radius 0.4s var(--ease-smooth);
         }
-        .contact-btn {
+
+        .nav-shell.is-scrolled .nav-bar {
+            max-width: 920px;
+            background: rgba(255, 255, 255, 0.96);
+            border-color: var(--ink);
+            box-shadow: var(--shadow-sm);
+            border-radius: 999px;
+            padding: 0.55rem 0.9rem 0.55rem 1.15rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.02rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .brand-bot {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s var(--ease-spring);
+        }
+
+        .brand:hover .brand-bot {
+            transform: scale(1.12) rotate(-6deg);
+        }
+
+        .bot-eye-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: botBlink 4.2s infinite;
+        }
+
+        @keyframes botBlink {
+            0%, 46%, 50%, 100% { transform: scaleY(1); }
+            48% { transform: scaleY(0.12); }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-link {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--pastel-yellow);
+            border-color: var(--ink);
+        }
+
+        .nav-link.is-active {
+            background: var(--pastel-lavender);
+            border-color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            font-weight: 600;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--pastel-lime);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.55rem 1.05rem;
+            border-radius: 10px;
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-shell.is-scrolled .nav-cta {
+            border-radius: 999px;
+        }
+
+        .nav-cta:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--ink);
+            background: #d9ff99;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            border-radius: 10px;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .mobile-drawer {
+            display: none;
+            pointer-events: auto;
+            max-width: 920px;
+            margin: 0.65rem auto 0;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            box-shadow: var(--shadow-md);
+            border-radius: 18px;
+            padding: 0.9rem;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .mobile-drawer.is-open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+        }
+
+        .mobile-drawer a:hover {
+            background: var(--pastel-yellow);
+            border-color: var(--ink);
+        }
+
+        /* ==========================================================================
+           3. MAIN PAGE CONTAINER & SERVICE HERO
+           ========================================================================== */
+        main.container {
+            flex: 1;
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 7.5rem 1.5rem 4rem;
+        }
+
+        .top-breadcrumbs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .btn-back {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--bg-surface);
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.55rem 1.05rem;
+            background: var(--bg-card);
+            color: var(--ink);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
         }
+
+        .btn-back:hover {
+            background: var(--pastel-lime);
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .page-hero {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .service-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.3rem 0.75rem;
+            background: var(--pastel-lavender);
+            border: 1.5px solid var(--ink);
+            border-radius: 8px;
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.15rem, 4.8vw, 3.35rem);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .highlight-lavender {
+            display: inline-block;
+            position: relative;
+            padding: 0.02em 0.18em;
+            z-index: 1;
+        }
+
+        .highlight-lavender::before {
+            content: "";
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            bottom: 0.08em;
+            top: 0.14em;
+            background: var(--pastel-lavender);
+            z-index: -1;
+            transform: rotate(-0.5deg);
+            border-radius: 4px;
+        }
+
+        /* Signature Automation Bot Emblem */
+        .hero-bot-emblem {
+            width: 82px;
+            height: 82px;
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bot-gear-spin {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: slowSpin 7s linear infinite;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           4. OVERVIEW & FRAMEWORK CARDS
+           ========================================================================== */
+        .overview-card {
+            background: var(--pastel-cream);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 22px;
+            padding: 2.25rem 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3.75rem;
+            position: relative;
+        }
+
+        .overview-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem;
+            background: var(--bg-card);
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .overview-card h2 {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 600;
+            margin: 0 0 0.75rem;
+            line-height: 1.2;
+        }
+
+        .overview-card p {
+            margin: 0;
+            font-size: 1.02rem;
+            color: #27272A;
+            max-width: 780px;
+            line-height: 1.72;
+        }
+
+        .section-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 10px;
+            height: 26px;
+            border-radius: 4px;
+            background: var(--pastel-lime);
+            border: 1.5px solid var(--ink);
+            flex-shrink: 0;
+        }
+
+        .section-title.accent-sky::before {
+            background: var(--pastel-sky);
+        }
+
+        .section-count {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.65rem;
+            margin-bottom: 4rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.65rem;
+            margin-bottom: 4.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring);
+        }
+
+        .project-card:hover {
+            transform: translate(-3px, -5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .card-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 8px;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .card-pill {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.22rem 0.6rem;
+            background: var(--bg-paper);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            color: var(--ink-muted);
+        }
+
+        .project-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.38rem;
+            font-weight: 600;
+            margin: 0 0 0.75rem;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+        }
+
+        .project-card p {
+            color: var(--ink-muted);
+            font-size: 0.94rem;
+            margin: 0;
+            line-height: 1.68;
+        }
+
+        /* ==========================================================================
+           5. SIGNATURE PINK CONTACT BANNER & FOOTER
+           ========================================================================== */
+        .contact-banner {
+            background: var(--pastel-pink);
+            border: var(--border-w) solid var(--ink);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .contact-banner h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+            font-weight: 600;
+            margin: 0 0 0.85rem;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+
+        .contact-banner p {
+            font-size: 0.98rem;
+            color: var(--ink);
+            opacity: 0.86;
+            margin: 0 auto 2rem;
+            max-width: 580px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: var(--bg-card);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.82rem 1.35rem;
+            border: var(--border-w) solid var(--ink);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring), background-color 0.2s ease;
+        }
+
         .contact-btn:hover {
-            border-color: var(--accent);
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
+            transform: translate(-2px, -3px);
+            box-shadow: var(--shadow-md);
+            background: var(--pastel-yellow);
         }
 
         footer {
-            text-align: center;
-            padding: 2.5rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.85rem;
-            font-weight: 300;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-top: var(--border-w) solid var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-muted);
         }
-        a { color: var(--text-main); text-decoration: none; }
+
+        /* ==========================================================================
+           6. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+            .mobile-toggle {
+                display: inline-flex;
+            }
+            main.container {
+                padding: 6.25rem 1.15rem 3rem;
+            }
+            .overview-card,
+            .project-card {
+                padding: 1.65rem 1.4rem;
+                border-radius: 18px;
+            }
+            .contact-banner {
+                padding: 2.25rem 1.25rem;
+            }
+            .hero-bot-emblem {
+                width: 68px;
+                height: 68px;
+            }
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>Workflow Automation & Systems</h1>
-</header>
+    <!-- ======================================================================
+         FLOATING NAVIGATION BAR
+         ====================================================================== -->
+    <div class="nav-shell" id="navShell">
+        <nav class="nav-bar" aria-label="Primary Navigation">
+            <a href="index.html" class="brand" aria-label="Pratyusha Pal Home">
+                <span class="brand-bot" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                        <line x1="20" y1="4" x2="20" y2="10" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="20" cy="4" r="2.8" fill="#FFB3E6" stroke="#18181B" stroke-width="1.8"/>
+                        <rect x="6" y="10" width="28" height="23" rx="8" fill="#CCF782" stroke="#18181B" stroke-width="2.2"/>
+                        <rect x="10.5" y="15" width="19" height="12.5" rx="4.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                        <circle class="bot-eye-blink" cx="16.5" cy="20.5" r="2" fill="#18181B"/>
+                        <circle class="bot-eye-blink" cx="23.5" cy="20.5" r="2" fill="#18181B"/>
+                        <path d="M17.5 24.5C18.8 26 21.2 26 22.5 24.5" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>Pratyusha Pal</span>
+            </a>
 
-<div class="container">
-    <a href="index.html" class="btn-back">&larr; Back to Home</a>
-    
-    <div class="project-card" style="margin-bottom: 2.5rem;">
-        <div>
-            <h3>Operational Overview</h3>
+            <div class="nav-links">
+                <a href="index.html#services" class="nav-link is-active">Services</a>
+                <a href="articles.html" class="nav-link">Writing</a>
+                <a href="index.html#projects" class="nav-link">Trial Tools</a>
+            </div>
+
+            <a href="#contact" class="nav-cta">
+                Let's Connect &rarr;
+            </a>
+
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+            </button>
+        </nav>
+
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="index.html">Home &amp; Portfolio</a>
+            <a href="index.html#services" style="background: var(--pastel-lavender); border-color: var(--ink); font-weight: 600;">Services &amp; Frameworks</a>
+            <a href="articles.html">Articles Hub</a>
+            <a href="index.html#projects">Trial Tools &amp; Atlas</a>
+            <a href="#contact" style="background: var(--pastel-lime); border-color: var(--ink); font-weight: 600;">Let's Connect &rarr;</a>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MAIN SERVICE PROFILE CONTENT
+         ====================================================================== -->
+    <main class="container">
+        <div class="top-breadcrumbs">
+            <a href="index.html" class="btn-back">&larr; Back to Home</a>
+        </div>
+
+        <header class="page-hero">
+            <div>
+                <span class="service-kicker">Service Profile &bull; Systems</span>
+                <h1>Workflow Automation &amp; <span class="highlight-lavender">Systems</span></h1>
+            </div>
+
+            <!-- Matching Systems Automation Bot Emblem -->
+            <div class="hero-bot-emblem" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="58" height="58" fill="none">
+                    <line x1="29" y1="10" x2="29" y2="17" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="29" cy="9" r="3" fill="#D6B8FF" stroke="#18181B" stroke-width="1.8"/>
+                    <rect x="11" y="17" width="36" height="30" rx="10" fill="#D6B8FF" stroke="#18181B" stroke-width="2.2"/>
+                    <rect x="16" y="23" width="26" height="17" rx="5.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+                    <circle class="bot-eye-blink" cx="24" cy="30.5" r="2" fill="#18181B"/>
+                    <circle class="bot-eye-blink" cx="34" cy="30.5" r="2" fill="#18181B"/>
+                    <circle cx="20" cy="34.5" r="1.7" fill="#FFB3E6"/>
+                    <circle cx="38" cy="34.5" r="1.7" fill="#FFB3E6"/>
+                    <path d="M26 34.5C27.5 37 30.5 37 32 34.5" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+                    <rect x="19" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                    <rect x="33" y="47" width="6" height="6" rx="3" fill="#18181B"/>
+                    <g class="bot-gear-spin">
+                        <circle cx="51" cy="45" r="7" fill="#B3ECFF" stroke="#18181B" stroke-width="1.8" stroke-dasharray="3.5 2.2"/>
+                        <circle cx="51" cy="45" r="2.6" fill="#FFFFFF" stroke="#18181B" stroke-width="1.6"/>
+                    </g>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Operational Overview Card -->
+        <section class="overview-card" aria-labelledby="overview-heading">
+            <span class="overview-tag">Executive Summary</span>
+            <h2 id="overview-heading">Operational Overview</h2>
             <p>Eliminating operational bottlenecks by engineering structured tracking workflows, implementing strict corporate communication frameworks, and deploying AI-driven asset generation systems.</p>
-        </div>
-    </div>
+        </section>
 
-    <div class="section-title">Core Systems & Automation Frameworks</div>
-    <div class="grid">
-        <div class="project-card">
-            <div>
-                <h3>AI Multimedia & Asset Generation</h3>
-                <p>Engineered precise prompt architectures to generate custom vector art, training module mockups, and visual assets, drastically reducing external design dependencies.</p>
+        <!-- Core Systems & Automation Frameworks -->
+        <section aria-labelledby="core-systems-heading">
+            <div class="section-heading-row">
+                <h2 class="section-title" id="core-systems-heading">Core Systems &amp; Automation Frameworks</h2>
+                <span class="section-count">03 CORE PILLARS</span>
             </div>
-        </div>
-        <div class="project-card">
-            <div>
-                <h3>Pipeline & Candidate Tracking</h3>
-                <p>Designed standardized tracking logs and automated checklist protocols using Google Workspace to manage high-volume daily portfolio audits seamlessly.</p>
-            </div>
-        </div>
-        <div class="project-card">
-            <div>
-                <h3>Communication Boundary Enforcement</h3>
-                <p>Migrated remote team task requests from unstructured personal apps to formal platforms like Zoho Cliq, establishing clear queues and accelerating delivery timelines.</p>
-            </div>
-        </div>
-    </div>
 
-    <div class="section-title">Advanced Operational Assets</div>
-    <div class="grid">
-        <div class="project-card">
-            <div>
-                <h3>Brand-Aligned AI Master Prompts</h3>
-                <p>Engineered master prompt templates designed to maintain strict visual brand consistency across custom-generated marketing assets, vector illustrations, and instructional mockups.</p>
+            <div class="grid-3">
+                <article class="project-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="card-num" style="background: var(--pastel-lime);">01</span>
+                            <span class="card-pill">AI Assets</span>
+                        </div>
+                        <h3>AI Multimedia &amp; Asset Generation</h3>
+                        <p>Engineered precise prompt architectures to generate custom vector art, training module mockups, and visual assets, drastically reducing external design dependencies.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="card-num" style="background: var(--pastel-yellow);">02</span>
+                            <span class="card-pill">Tracking</span>
+                        </div>
+                        <h3>Pipeline &amp; Candidate Tracking</h3>
+                        <p>Designed standardized tracking logs and automated checklist protocols using Google Workspace to manage high-volume daily portfolio audits seamlessly.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="card-num" style="background: var(--pastel-lavender);">03</span>
+                            <span class="card-pill">Governance</span>
+                        </div>
+                        <h3>Communication Boundary Enforcement</h3>
+                        <p>Migrated remote team task requests from unstructured personal apps to formal platforms like Zoho Cliq, establishing clear queues and accelerating delivery timelines.</p>
+                    </div>
+                </article>
             </div>
-        </div>
-        <div class="project-card">
-            <div>
-                <h3>Token-Optimized Markdown Research</h3>
-                <p>Created structured .md files to break down complex compliance courses, streamlining regulatory research and auditing criteria for maximum efficiency and minimal token consumption.</p>
+        </section>
+
+        <!-- Advanced Operational Assets -->
+        <section aria-labelledby="advanced-assets-heading">
+            <div class="section-heading-row">
+                <h2 class="section-title accent-sky" id="advanced-assets-heading">Advanced Operational Assets</h2>
+                <span class="section-count">02 SYSTEMS ASSETS</span>
             </div>
-        </div>
-    </div>
 
-    <!-- Contact Banner -->
-    <div class="contact-banner">
-        <h3>Let's Build Something Impactful Together</h3>
-        <p>Whether you need scalable SEO frameworks, robust operational compliance systems, or custom automated workflows, let's connect.</p>
-        <div class="contact-actions">
-            <a href="tel:7864049024" class="contact-btn">&#128222; Call 7864049024</a>
-            <a href="mailto:pratyushapal7@gmail.com" class="contact-btn">&#9993; pratyushapal7@gmail.com</a>
-            <a href="https://www.linkedin.com/in/pratyusha-pal-69b064303/" target="_blank" class="contact-btn">&#128100; LinkedIn Profile</a>
-        </div>
-    </div>
-</div>
+            <div class="grid-2">
+                <article class="project-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="card-num" style="background: var(--pastel-pink);">04</span>
+                            <span class="card-pill">Prompt Architecture</span>
+                        </div>
+                        <h3>Brand-Aligned AI Master Prompts</h3>
+                        <p>Engineered master prompt templates designed to maintain strict visual brand consistency across custom-generated marketing assets, vector illustrations, and instructional mockups.</p>
+                    </div>
+                </article>
 
-<footer>
-    <p>&copy; 2026 Pratyusha Pal. All rights reserved.</p>
-</footer>
+                <article class="project-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="card-num" style="background: var(--pastel-sky);">05</span>
+                            <span class="card-pill">Markdown Systems</span>
+                        </div>
+                        <h3>Token-Optimized Markdown Research</h3>
+                        <p>Created structured .md files to break down complex compliance courses, streamlining regulatory research and auditing criteria for maximum efficiency and minimal token consumption.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
+        <!-- Contact Banner -->
+        <section class="contact-banner" id="contact">
+            <div class="contact-inner">
+                <h3>Let's Build Something Impactful Together</h3>
+                <p>Whether you need scalable SEO frameworks, robust operational compliance systems, or custom automated workflows, let's connect.</p>
+                <div class="contact-actions">
+                    <a href="tel:7864049024" class="contact-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        Call 7864049024
+                    </a>
+                    <a href="mailto:pratyushapal7@gmail.com" class="contact-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        pratyushapal7@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/pratyusha-pal-69b064303/" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                        LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer>
+        <span>&copy; 2026 Pratyusha Pal. All rights reserved.</span>
+        <span>Content Strategy &amp; Operational Management</span>
+    </footer>
+
+    <!-- ======================================================================
+         SCROLL MORPH & MOBILE NAV SCRIPT
+         ====================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+            try {
+                const navShell = document.getElementById('navShell');
+                const mobileToggle = document.getElementById('mobileToggle');
+                const mobileDrawer = document.getElementById('mobileDrawer');
+
+                function onScroll() {
+                    const scrollY = window.scrollY || window.pageYOffset;
+                    if (navShell) navShell.classList.toggle('is-scrolled', scrollY > 32);
+                }
+
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+
+                if (mobileToggle && mobileDrawer) {
+                    mobileToggle.addEventListener('click', () => {
+                        const isOpen = mobileDrawer.classList.toggle('is-open');
+                        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+                    });
+                }
+            } catch (err) {
+                console.error('Automation page navigation script error:', err);
+            }
+        })();
+    </script>
 </body>
 </html>
